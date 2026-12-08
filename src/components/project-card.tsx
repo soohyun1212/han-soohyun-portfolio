@@ -12,6 +12,13 @@ export function ProjectCover({ project, large = false }: { project: Project; lar
   </div>;
 }
 
+function CardHonors({ project }: { project: Project }) {
+  if (!project.awards?.length) return null;
+  return <ul className="card-honors" aria-label="수상 및 선정 내역">
+    {project.awards.map(award => <li key={award.name}><span>{award.name}</span><strong>{award.distinction}</strong></li>)}
+  </ul>;
+}
+
 export function ProjectCard({ project, featured = false }: { project: Project; featured?: boolean }) {
   if (featured && project.slug === 'aqui') {
     return <Link prefetch={false} href="/projects/aqui" className={`featured-card aqui-feature ${styles.feature}`} data-layout="aqui-side-by-side-v2">
@@ -20,6 +27,7 @@ export function ProjectCard({ project, featured = false }: { project: Project; f
         <h3>{project.title}</h3>
         <div className={styles.category}><PortfolioIcon name="layers"/><span>{project.category}</span></div>
         <p>{project.cardSummary}</p>
+        <CardHonors project={project}/>
         <span className={styles.cta}>프로젝트 보기 <Arrow diagonal/></span>
       </div>
     </Link>;
@@ -27,7 +35,7 @@ export function ProjectCard({ project, featured = false }: { project: Project; f
   return <Link prefetch={false} href={`/projects/${project.slug}`} className={`project-card ${featured ? 'featured-card' : ''}`}>
     <ProjectCover project={project}/>
     <h3>{project.title}</h3>
-    <div className="card-category"><div className="card-category-copy"><PortfolioIcon name={project.category === '신규 서비스 기획' ? 'layers' : 'target'}/><span>{project.category}</span></div><Arrow diagonal/></div>
+    <div className="card-category"><div className="card-category-copy"><div className="card-category-label"><PortfolioIcon name={project.category === '신규 서비스 기획' ? 'layers' : 'target'}/><span>{project.category}</span></div><CardHonors project={project}/></div><Arrow diagonal/></div>
     <p>{project.cardSummary}</p>
   </Link>;
 }

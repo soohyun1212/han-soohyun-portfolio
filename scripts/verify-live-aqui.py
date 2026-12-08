@@ -11,7 +11,7 @@ with sync_playwright() as p:
         for attempt in range(8):
             page.goto(URL + "?layout-check=" + str(time.time_ns()), wait_until="networkidle", timeout=45000)
             lead = page.locator('[data-layout="aqui-side-by-side-v2"]')
-            if lead.count() == 1:
+            if lead.count() == 1 and lead.locator('.card-honors li').count() == 2:
                 break
             time.sleep(5)
         assert lead.count() == 1, "Public URL is not serving the new Aqui component"
@@ -29,6 +29,10 @@ with sync_playwright() as p:
             assert abs(title["x"] - desc["x"]) <= 2, (width, title, desc)
         else:
             assert cover["y"] + cover["height"] <= copy["y"], (width, cover, copy)
+        assert lead.locator(".card-honors li").count() == 2
+        assert "PT 우수작 선정" in lead.locator(".card-honors").inner_text()
+        assert "우수상" in lead.locator(".card-honors").inner_text()
+        assert page.locator('.featured-project-grid > a[href*="/medi-bridge"] .card-honors li').count() == 1
         assert lead.locator("p").evaluate("(el) => getComputedStyle(el).textIndent") == "0px"
         assert page.locator(".featured-project-grid > .featured-card").first.get_attribute("data-layout") == "aqui-side-by-side-v2"
         print(f"Published Aqui layout verified at {width}px: cover={cover}, copy={copy}", flush=True)
