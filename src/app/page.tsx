@@ -5,7 +5,7 @@ import { HeroVisual } from '@/components/hero-visual';
 import { ProjectCard } from '@/components/project-card';
 import { ProjectFilter } from '@/components/project-filter';
 import { ContactActions } from '@/components/contact';
-import { projects } from '@/data/projects';
+import { featuredProjects, otherProjects } from '@/data/projects';
 import { PrintBand } from '@/components/print-band';
 import { AiProduction } from '@/components/ai-production';
 import { PersonalDownloads } from '@/components/personal-downloads';
@@ -46,15 +46,15 @@ export default function Home() {
     <section id="competencies" className="competency-section"><div className="page-wrap section"><SectionHeader index="02" label="CORE COMPETENCIES" title="CLAW" koreanTitle="집게발" description="사용자 문제를 붙잡고, 근거를 확인하며 방향을 구체화하는 핵심 역량입니다."/><div className="competency-grid">{competencies.map(([name,...methods],i) => <article key={name} className="competency"><span className="competency-number">0{i+1}</span><h3>{name}</h3><ul>{methods.map(m => <li key={m}>{m}</li>)}</ul></article>)}</div></div></section>
 
     <PrintBand/>
-    <section id="projects" className="section page-wrap projects-section"><SectionHeader index="03" label="PROJECTS" title="CARAPACE" koreanTitle="등딱지" description="검증과 수정을 반복하며, 한 단계씩 완성도를 높여 온 프로젝트입니다."/><div className="subsection-heading"><h3>대표 프로젝트</h3><span>03 PROJECTS</span></div><div className="featured-project-grid">{[projects[0],projects[1],projects[4]].map(p => <ProjectCard key={p.slug} project={p} featured/>)}</div>
-      <div className="all-projects"><div id="all-projects" className="subsection-heading"><div><h3>전체 프로젝트</h3></div><span>ALL WORKS / 08</span></div><ProjectFilter/></div>
+    <section id="projects" className="section page-wrap projects-section"><SectionHeader index="03" label="PROJECTS" title="CARAPACE" koreanTitle="등딱지" description="검증과 수정을 반복하며, 한 단계씩 완성도를 높여 온 프로젝트입니다."/><div className="subsection-heading"><h3>대표 프로젝트</h3><span>03 PROJECTS</span></div><div className="featured-project-grid">{featuredProjects.map(p => <ProjectCard key={p.slug} project={p} featured/>)}</div>
+      <div className="all-projects"><div id="all-projects" className="subsection-heading"><div><h3>프로젝트</h3></div><span>PROJECTS / {String(otherProjects.length).padStart(2, '0')}</span></div><ProjectFilter/></div>
     </section>
 
-    <section id="tools-and-skills" className="tools-section"><img className="tools-screen-transition" src={withBasePath('/graphics/screened-transition.svg')} width="1600" height="90" alt="" aria-hidden="true" loading="lazy" decoding="async"/><div className="page-wrap section"><SectionHeader index="04" label="TOOLS & SKILLS" title="TAIL FAN" koreanTitle="꼬리부채" description="생각을 실제 기획 결과물로 구체화하는 데 활용하는 도구입니다."/><div className="tools-table">{[['기획·설계 및 협업','Figma · FigJam · Notion'],['문서·발표','PowerPoint · Excel · Word · Google Docs · 한글'],['생성형 AI','ChatGPT · Gemini · Claude · Perplexity']].map(([label,tools],i) => <div className="tool-row" key={label}><span className="tool-number">0{i+1}</span><h3>{label}</h3><p>{tools}</p></div>)}</div></div></section>
+    <section id="planning-approach" className="section page-wrap planning-section"><SectionHeader index="04" label="PLANNING APPROACH" title="COMPOUND EYES" koreanTitle="겹눈" description="하나의 답을 고집하기보다, 확인한 근거를 바탕으로 방향을 조정합니다."/><div className="planning-grid">{planning.map(([title,body],i) => <article key={title}><span className="planning-number">0{i+1}</span><h3>{title}</h3><p>{body}</p></article>)}</div></section>
+
+    <section id="tools-and-skills" className="tools-section"><img className="tools-screen-transition" src={withBasePath('/graphics/screened-transition.svg')} width="1600" height="90" alt="" aria-hidden="true" loading="lazy" decoding="async"/><div className="page-wrap section"><SectionHeader index="05" label="TOOLS & SKILLS" title="TAIL FAN" koreanTitle="꼬리부채" description="생각을 실제 기획 결과물로 구체화하는 데 활용하는 도구입니다."/><div className="tools-table">{[['기획·설계 및 협업','Figma · FigJam · Notion'],['문서·발표','PowerPoint · Excel · Word · Google Docs · 한글'],['생성형 AI','ChatGPT · Gemini · Claude · Perplexity']].map(([label,tools],i) => <div className="tool-row" key={label}><span className="tool-number">0{i+1}</span><h3>{label}</h3><p>{tools}</p></div>)}</div></div></section>
 
     <AiProduction/>
-
-    <section id="planning-approach" className="section page-wrap planning-section"><SectionHeader index="06" label="PLANNING APPROACH" title="COMPOUND EYES" koreanTitle="겹눈" description="하나의 답을 고집하기보다, 확인한 근거를 바탕으로 방향을 조정합니다."/><div className="planning-grid">{planning.map(([title,body],i) => <article key={title}><span className="planning-number">0{i+1}</span><h3>{title}</h3><p>{body}</p></article>)}</div></section>
 
     <PrintBand inverse/>
     <section id="contact" className="contact-section"><div className="page-wrap section"><SectionHeader index="07" label="CONTACT" title="ANTENNAE" koreanTitle="더듬이" description="프로젝트 또는 협업에 관한 연락은 아래 연락처로 부탁드립니다." variant="contact"/><p className="contact-invitation">새로운 기회와 만남을,<br/>기다리고 있습니다.</p><ContactActions/><Footer/></div></section>

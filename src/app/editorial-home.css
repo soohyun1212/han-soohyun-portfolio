@@ -145,3 +145,17 @@
 @media print {
   .portfolio-home .planning-number { color: var(--ink); background: none; }
 }
+
+/* Balance the remaining projects without inserting empty or duplicate cards. */
+@media (min-width: 1001px) {
+  .portfolio-home .all-project-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .portfolio-home .all-project-grid > .project-card { grid-column: span 2; }
+  .portfolio-home .all-project-grid > .project-card:nth-child(3n + 1):nth-last-child(2) { grid-column: 2 / span 2; }
+  .portfolio-home .all-project-grid > .project-card:nth-child(3n + 2):last-child { grid-column: 4 / span 2; }
+  .portfolio-home .all-project-grid > .project-card:nth-child(3n + 1):last-child { grid-column: 3 / span 2; }
+}
+@media (min-width: 761px) and (max-width: 1000px) {
+  .portfolio-home .all-project-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .portfolio-home .all-project-grid > .project-card { grid-column: span 2; }
+  .portfolio-home .all-project-grid > .project-card:nth-child(2n + 1):last-child { grid-column: 2 / span 2; }
+}

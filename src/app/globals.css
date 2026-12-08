@@ -554,3 +554,6 @@ body { font-size: 16px; }
 .detail-award-label { color: var(--muted); font-family: var(--font-meta); font-size: 13px; letter-spacing: .4px; }
 .detail-award strong { font-weight: 600; }
 @media (max-width: 760px) { .detail-award { gap: 6px 13px; padding-bottom: 19px; margin: -8px 0 25px; font-size: 14px; } .detail-award-label { width: 100%; font-size: 12px; } }
+
+/* Show a readable confirmation after either contact value is copied. */
+.copy-status:not(:empty) { color: inherit; font-weight: 500; }

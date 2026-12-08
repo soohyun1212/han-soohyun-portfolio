@@ -28,7 +28,7 @@ export function AiProduction() {
   return (
     <section id="built-with-ai" className="section page-wrap ai-production" aria-labelledby="ai-production-title">
       <header className="section-header">
-        <div className="section-kicker"><span>05</span><span aria-hidden="true">/</span><span>BUILT WITH AI</span></div>
+        <div className="section-kicker"><span>06</span><span aria-hidden="true">/</span><span>BUILT WITH AI</span></div>
         <h2 id="ai-production-title"><span className="section-title-en">WALKING LEGS</span>{' '}<span className="section-anatomy-name">걷는다리</span></h2>
         <p>ChatGPT를 활용해 기획을 구조화하고, Codex로 구현한 뒤 직접 검수·개선하여 GitHub Pages에 배포했습니다.</p>
       </header>
