@@ -52,7 +52,7 @@ export function StatChart({title,values,note,noteDetails,context='result'}:{
       played=false;
       setElapsed(null);
       observer.disconnect();
-      if(!motion.matches) observer.observe(el);
+      if(!motion.matches && el) observer.observe(el);
     }
     motion.addEventListener('change',onMotion);
     return ()=>{observer.disconnect();cancelAnimationFrame(frame);motion.removeEventListener('change',onMotion);};
