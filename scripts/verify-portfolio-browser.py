@@ -51,6 +51,7 @@ with tempfile.TemporaryDirectory() as temp:
             lead = cards.first
             assert "/aqui" in lead.get_attribute("href")
             assert lead.get_attribute("data-layout") == "aqui-side-by-side-v2"
+            assert lead.locator('[data-icon-source="tabler-paw"] path').count() == 5
             assert lead.locator(":scope > .aqui-feature-copy").count() == 1
             assert lead.locator(":scope > .project-cover").count() == 1
             assert any("/hanatour" in c.get_attribute("href") for c in cards.all())
