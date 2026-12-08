@@ -28,3 +28,5 @@
 Original Lucide SVG geometry (ISC / MIT license terms), pinned to [upstream commit e284334dbe0a2d4ec1d6656f829b9c86355b9d8a](https://github.com/lucide-icons/lucide/tree/e284334dbe0a2d4ec1d6656f829b9c86355b9d8a/icons). License text: [LUCIDE-LICENSE.txt](./LUCIDE-LICENSE.txt).
 
 - Aqui paw icon: [Tabler Icons outline paw](https://github.com/tabler/tabler-icons/blob/main/icons/outline/paw.svg), MIT license; see [TABLER-LICENSE.txt](./TABLER-LICENSE.txt).
+
+- Current Aqui paw: original rounded outline drawn to match the user's supplied shape reference; replaces the earlier Tabler paw.

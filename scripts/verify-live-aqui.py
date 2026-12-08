@@ -11,11 +11,11 @@ with sync_playwright() as p:
         for attempt in range(8):
             page.goto(URL + "?layout-check=" + str(time.time_ns()), wait_until="networkidle", timeout=45000)
             lead = page.locator('[data-layout="aqui-side-by-side-v2"]')
-            if lead.count() == 1 and lead.locator('.card-honors li').count() == 2 and page.locator('.portfolio-icon[data-icon="paw"][data-icon-source="tabler-paw"]').count() == 1:
+            if lead.count() == 1 and lead.locator('.card-honors li').count() == 2 and page.locator('.portfolio-icon[data-icon="paw"][data-icon-source="rounded-paw"]').count() == 1:
                 break
             time.sleep(5)
         assert lead.count() == 1, "Public URL is not serving the new Aqui component"
-        assert lead.locator('[data-icon-source="tabler-paw"] path').count() == 5, "Public page is still using the old paw"
+        assert lead.locator('[data-icon-source="rounded-paw"] ellipse').count() == 4 and lead.locator('[data-icon-source="rounded-paw"] path').count() == 1, "Public page is still using the old paw"
         page.evaluate("document.fonts.ready")
         names = page.locator(".portfolio-home .portfolio-icon").evaluate_all("(icons) => icons.map(icon => icon.dataset.icon)")
         assert len(names) == 30 and len(set(names)) == 30, names
