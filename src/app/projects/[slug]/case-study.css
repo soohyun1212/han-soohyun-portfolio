@@ -293,8 +293,9 @@ html:has(.case-study) { scroll-padding-top:calc(var(--portfolio-header-height,76
   margin:0; font-size:clamp(18px,1.5vw,21px); font-weight:600;
   line-height:1.5; letter-spacing:-.03em; word-break:keep-all; overflow-wrap:anywhere;
 }
-.case-study #decisions .case-decision-columns { display:grid; gap:18px; min-width:0; }
+.case-study #decisions .case-decision-columns { display:grid; grid-template-columns:minmax(0,1fr); gap:18px; min-width:0; }
 .case-study #decisions .case-decision-columns > div { min-width:0; }
+.case-study #decisions .case-decision-columns > div + div { border-left:0; padding-left:0; }
 .case-study #decisions .case-decision-columns h4 {
   font-size:12px; line-height:1.5; font-weight:550; color:var(--muted); margin:0 0 6px;
 }
