@@ -63,6 +63,11 @@ jobs:
           assert 'planning-mark' in home and 'competency-mark' in home and 'portfolio-icon' in home
           print('Verified: five Weverse presentation figures and homepage icon markup')
           PY
+      - name: Browser regression checks (desktop and mobile)
+        run: |
+          /tmp/portfolio-pdf-metadata/bin/pip install --quiet playwright==1.56.0
+          /tmp/portfolio-pdf-metadata/bin/python -m playwright install --with-deps chromium
+          /tmp/portfolio-pdf-metadata/bin/python scripts/verify-portfolio-browser.py
       - uses: actions/upload-pages-artifact@v4
         with:
           path: out

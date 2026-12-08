@@ -126,3 +126,79 @@
 .portfolio-home .card-honors li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 7px; word-break: keep-all; overflow-wrap: anywhere; }
 .portfolio-home .card-honors strong { color: var(--coral); font-weight: 650; }
 .portfolio-home .card-category .arrow { flex-shrink: 0; margin-top: 3px; }
+
+/* Regression fix: give the number/icon group a real intrinsic-width grid track. */
+.portfolio-home .competency-grid > article.competency {
+  display:grid; grid-template-columns:max-content minmax(0,1fr);
+  grid-template-rows:auto auto; column-gap:clamp(20px,2vw,32px); row-gap:0; align-content:start;
+}
+.portfolio-home .competency-grid > article.competency .competency-mark {
+  grid-column:1; grid-row:1 / span 2; display:flex; align-items:center;
+  justify-content:flex-start; align-self:start; gap:clamp(12px,1.4vw,22px); margin:0;
+}
+.portfolio-home .competency-grid > article.competency .competency-number { flex:none; }
+.portfolio-home .competency-grid > article.competency .competency-mark .portfolio-icon {
+  flex:none; width:clamp(28px,2.6vw,40px); height:clamp(28px,2.6vw,40px);
+}
+.portfolio-home .competency-grid > article.competency h3 {
+  grid-column:2; grid-row:1; align-self:center; min-width:0; margin:0 0 13px; word-break:keep-all;
+}
+.portfolio-home .competency-grid > article.competency ul {
+  grid-column:2; grid-row:2; min-width:0; margin:0; padding:0;
+}
+.portfolio-home .tools-table > .tool-row {
+  grid-template-columns:minmax(76px,max-content) minmax(155px,235px) minmax(0,1fr);
+}
+.portfolio-home .tools-table > .tool-row .tool-mark { justify-content:flex-start; min-width:0; }
+.portfolio-home .project-card .card-category .card-category-copy { display:flex; align-items:center; gap:9px; }
+
+/* Restore the original editorial lead: large Aqui image, text alongside it. */
+.portfolio-home .projects-section .featured-project-grid {
+  grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:clamp(24px,3vw,46px);
+  row-gap:clamp(34px,4vw,56px); margin-bottom:0;
+}
+.portfolio-home .projects-section .featured-project-grid > .featured-card {
+  display:flex; flex-direction:column; grid-row:auto; padding-bottom:0; row-gap:0;
+}
+.portfolio-home .projects-section .featured-project-grid > .featured-card > * { align-self:stretch; min-width:0; }
+.portfolio-home .projects-section .featured-project-grid > .featured-card:first-child {
+  grid-column:1/-1; display:grid; grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);
+  grid-template-rows:auto auto auto 1fr; column-gap:clamp(28px,4vw,64px);
+  padding:24px 0 30px; border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+}
+.portfolio-home .projects-section .featured-project-grid > .featured-card:first-child .project-cover {
+  grid-column:1; grid-row:1/5; align-self:start; width:100%;
+}
+.portfolio-home .projects-section .featured-project-grid > .featured-card:first-child h3 {
+  grid-column:2; grid-row:1; margin:clamp(8px,2vw,30px) 0 16px;
+  font-size:clamp(24px,2.7vw,42px); line-height:1.24; letter-spacing:-.045em; word-break:keep-all;
+}
+.portfolio-home .projects-section .featured-project-grid > .featured-card:first-child .card-category {
+  grid-column:2; grid-row:2;
+}
+.portfolio-home .projects-section .featured-project-grid > .featured-card:first-child > p {
+  grid-column:2; grid-row:3; margin:18px 0 0; padding:0; text-indent:0;
+  text-align:left; width:100%; max-width:none; font-size:clamp(15px,1.25vw,18px);
+}
+@media(max-width:850px) {
+  .portfolio-home .projects-section .featured-project-grid > .featured-card:first-child {
+    display:flex; flex-direction:column; gap:0; padding-top:0; border-top:0;
+  }
+  .portfolio-home .projects-section .featured-project-grid > .featured-card:first-child h3 {
+    margin-top:20px; font-size:clamp(22px,4vw,30px);
+  }
+  .portfolio-home .projects-section .featured-project-grid > .featured-card:first-child > p { margin-top:12px; }
+}
+@media(max-width:760px) {
+  .portfolio-home .competency-grid > article.competency { column-gap:16px; }
+  .portfolio-home .competency-grid > article.competency .competency-mark { gap:10px; }
+  .portfolio-home .competency-grid > article.competency .competency-mark .portfolio-icon { width:28px; height:28px; }
+  .portfolio-home .tools-table > .tool-row { grid-template-columns:minmax(64px,max-content) minmax(0,1fr); gap:12px; }
+  .portfolio-home .tools-table > .tool-row p { grid-column:2; }
+  .portfolio-home .planning-grid > article { grid-template-columns:minmax(0,1fr); grid-template-rows:auto auto auto; gap:14px; }
+  .portfolio-home .planning-grid > article > * { grid-column:1; }
+  .portfolio-home .planning-grid > article .planning-mark { grid-row:1; }
+  .portfolio-home .planning-grid > article h3 { grid-row:2; }
+  .portfolio-home .planning-grid > article p { grid-row:3; }
+  .portfolio-home .projects-section .featured-project-grid { grid-template-columns:minmax(0,1fr); }
+}

@@ -1,0 +1,74 @@
+"""Browser regression checks on the actual static export, before deploying."""
+import contextlib
+import functools
+import http.server
+from pathlib import Path
+import tempfile
+import threading
+from playwright.sync_api import sync_playwright
+
+ROOT = Path(__file__).resolve().parents[1]
+BASE = "/han-soohyun-portfolio/"
+with tempfile.TemporaryDirectory() as temp:
+    (Path(temp) / BASE.strip("/")).symlink_to(ROOT / "out", target_is_directory=True)
+    handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=temp)
+    server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    origin = f"http://127.0.0.1:{server.server_port}"
+    with sync_playwright() as p:
+        browser = p.chromium.launch()
+        context = browser.new_context(reduced_motion="reduce", permissions=["clipboard-read", "clipboard-write"])
+        page = context.new_page()
+        for width in (1920, 1024, 390):
+            page.set_viewport_size({"width": width, "height": 1080 if width > 1000 else 844})
+            page.goto(origin + BASE, wait_until="networkidle")
+            page.evaluate("document.fonts.ready")
+            assert page.locator(".competency").count() == 6
+            for card in page.locator(".competency").all():
+                number = card.locator(".competency-number").bounding_box()
+                icon = card.locator(".portfolio-icon").bounding_box()
+                heading = card.locator("h3").bounding_box()
+                assert number and icon and heading
+                assert number["x"] + number["width"] <= icon["x"] - 4, (width, number, icon)
+                assert icon["x"] + icon["width"] <= heading["x"] - 8, (width, icon, heading)
+            cards = page.locator(".featured-project-grid > .featured-card")
+            assert cards.count() == 3
+            lead = cards.first
+            assert "/aqui" in lead.get_attribute("href")
+            assert any("/hanatour" in c.get_attribute("href") for c in cards.all())
+            cover = lead.locator(".project-cover").bounding_box()
+            heading = lead.locator("h3").bounding_box()
+            body = lead.locator("p").bounding_box()
+            assert cover and heading and body
+            if width > 850:
+                assert cover["x"] + cover["width"] <= heading["x"] - 12, (width, cover, heading)
+                assert abs(heading["x"] - body["x"]) <= 2, (width, heading, body)
+            else:
+                assert cover["y"] + cover["height"] <= heading["y"] + 2
+            assert lead.locator("p").evaluate("(el) => getComputedStyle(el).textIndent") == "0px"
+            assert page.locator(".copy-status").count() == 0
+            assert page.locator(".all-project-grid .project-card").count() == 5
+            print(f"Home layout verified at {width}px", flush=True)
+        dialogs = []
+        def on_dialog(dialog):
+            dialogs.append((dialog.type, dialog.message))
+            dialog.accept()
+        page.on("dialog", on_dialog)
+        for button, label in zip(page.locator(".contact-action").all(), ("이메일 주소", "전화번호")):
+            button.click()
+            assert dialogs[-1] == ("alert", label + " 복사 완료"), dialogs
+        assert len(dialogs) == 2
+        print("Both clipboard actions produce native browser alerts", flush=True)
+        for slug in ("aqui", "medi-bridge", "hanatour", "jeju-emergency", "weverse", "momoa", "rocket-fresh", "kaywon"):
+            page.goto(origin + BASE + "projects/" + slug + "/", wait_until="networkidle")
+            assert page.locator(".case-lead h1").count() == 1
+            images = page.locator("#process .evidence-figure img")
+            assert images.count() >= 4, slug
+            for img in images.all():
+                assert img.evaluate("(im) => { im.loading='eager'; return im.decode().then(()=>im.naturalWidth>0,()=>false); }"), slug
+            if slug == "weverse":
+                assert images.count() == 5
+                assert all("weverse-presentation.pdf#page=" in a.get_attribute("href") for a in page.locator("#process .evidence-figure figcaption a").all())
+            print(f"Project images and route verified: {slug}", flush=True)
+        browser.close()
+    server.shutdown()
