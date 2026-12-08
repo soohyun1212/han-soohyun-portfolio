@@ -15,7 +15,7 @@ with sync_playwright() as p:
     response = page.goto(URL, wait_until='domcontentloaded', timeout=90000)
     assert response and response.ok, 'Published site did not load'
     page.locator('#device_service_sequence').wait_for(state='attached', timeout=60000)
-    page.evaluate('document.fonts.ready')
+    page.evaluate('() => document.fonts.ready')
     page.evaluate("document.documentElement.style.scrollBehavior='auto'")
     page.wait_for_timeout(2000)
     for key, title, fragment in [('care','사별 전 케어로그','#before-service'),('archive','사별 후 아카이브','#after-service')]:
@@ -24,7 +24,7 @@ with sync_playwright() as p:
         else:
             page.evaluate("""() => { const el=document.querySelector('.after-service_archive_overview'); window.scrollTo(0, el.getBoundingClientRect().top+scrollY); }""")
         page.wait_for_timeout(3500)
-        page.evaluate("""async () => { const media=[...document.querySelectorAll('video')].filter(v=>{const r=v.getBoundingClientRect();return r.width>20&&r.height>20&&r.bottom>0&&r.top<innerHeight;}); await Promise.all(media.map(async v=>{try{v.muted=true; await v.play();}catch(e){}})); }""")
+        page.evaluate("""async () => { const media=[...document.querySelectorAll('video')].filter(v=>{const r=v.getBoundingClientRect();return r.width>20&&r.height>20&&r.bottom>0&&r.top<innerHeight;}); await Promise.all(media.map(async v=>{try{v.muted=true; await Promise.race([v.play(),new Promise(resolve=>setTimeout(resolve,2500))]);}catch(e){}})); }""")
         page.wait_for_timeout(2000)
         page.evaluate("() => { const el=document.querySelector('#topBtn'); if(el) el.style.visibility='hidden'; }")
         raw=page.screenshot(timeout=60000, animations='allow')
@@ -43,6 +43,6 @@ with sync_playwright() as p:
     browser.close()
 manifest=json.loads(MANIFEST.read_text(encoding='utf-8'))
 assert len(items)==2
-manifest['aqui'][3]=items
+manifest['aqui'][2]=items
 MANIFEST.write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
 print('Two actual website screenshots added to the Aqui case study',flush=True)
