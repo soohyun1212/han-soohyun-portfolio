@@ -6,7 +6,7 @@ export type Evidence = { image: string; document: string; page: number; width: n
 export type EvidenceStage = Evidence | Evidence[] | null;
 export type EvidenceManifest = Record<string, EvidenceStage[]>;
 
-export function ProcessEvidence({ steps, evidence }: { steps: { title: string; body: string }[]; evidence: EvidenceStage[] }) {
+export function ProcessEvidence({ steps, evidence, gallery = [] }: { steps: { title: string; body: string }[]; evidence: EvidenceStage[]; gallery?: Evidence[] }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const trigger = useRef<HTMLButtonElement | null>(null);
   const [selected, setSelected] = useState<Evidence | null>(null);
@@ -15,7 +15,8 @@ export function ProcessEvidence({ steps, evidence }: { steps: { title: string; b
     const stage = evidence[i];
     return (Array.isArray(stage) ? stage : stage ? [stage] : []).filter(item => !failed.includes(item.image));
   });
-  const all = groups.flat();
+  const standalone = [...gallery].sort((a,b) => a.page - b.page).filter(item => !failed.includes(item.image));
+  const all = [...groups.flat(), ...standalone];
   const active = selected ? all.findIndex(item => item.image === selected.image) : -1;
   function move(delta: number) {
     const next = all[active + delta];
@@ -48,6 +49,18 @@ export function ProcessEvidence({ steps, evidence }: { steps: { title: string; b
         </article>;
       })}
     </div>
+    {standalone.length > 0 && <section className="source-gallery" aria-label="원본 프로젝트 자료">
+      <div className="source-gallery-heading"><span className="evidence-step-number">PROJECT MATERIALS</span><h3>원본 기획 자료</h3><p>기획서 및 화면설계서의 일부 페이지를 원본 순서대로 확인할 수 있습니다.</p></div>
+      <div className="source-gallery-grid">
+        {standalone.map(item => <figure className="evidence-figure" key={item.image}>
+          <button type="button" className="evidence-image-button" aria-label={'PDF ' + item.page + '쪽 확대 보기'} onClick={e => show(item, e.currentTarget)}>
+            <img src={withBasePath(item.image)} width={item.width} height={item.height} alt={'프로젝트 원본 PDF ' + item.page + '쪽'} loading="lazy" decoding="async" onError={() => setFailed(old => [...old, item.image])}/>
+            <span className="evidence-expand" aria-hidden="true">＋</span>
+          </button>
+          <figcaption><span>PDF {item.page}쪽</span><a href={withBasePath(item.document) + '#page=' + item.page} target="_blank" rel="noreferrer">원본 ↗</a></figcaption>
+        </figure>)}
+      </div>
+    </section>}
     <dialog ref={dialog} className="evidence-dialog" aria-label="프로젝트 자료 확대" onKeyDown={e => { if(e.key === 'ArrowLeft') { e.preventDefault(); move(-1); } if(e.key === 'ArrowRight') { e.preventDefault(); move(1); } }} onClick={e => { if (e.target === e.currentTarget) dialog.current?.close(); }} onClose={() => { setSelected(null); trigger.current?.focus({preventScroll:true}); }}>
       {selected && <div className="evidence-dialog-content">
         <header><span>프로젝트 자료 · {active + 1} / {all.length} · PDF {selected.page}쪽</span><button type="button" onClick={() => dialog.current?.close()} aria-label="자료 닫기" autoFocus>닫기 ×</button></header>
