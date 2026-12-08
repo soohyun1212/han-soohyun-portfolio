@@ -339,3 +339,9 @@ html:has(.case-study) { scroll-padding-top:calc(var(--portfolio-header-height,76
 .case-study #process .outcome-stats.process-survey { margin:0 0 24px; }
 .case-study .outcome-stat > span { line-height:1.6; overflow-wrap:anywhere; }
 .case-study .outcome-stat strong { white-space:nowrap; }
+
+/* Keep each elapsed-time comparison together; wrap between comparisons only. */
+.case-study .outcome-stat-note { min-width:0; line-height:1.6; }
+.case-study .outcome-stat-note > p { margin:0; font:inherit; color:inherit; }
+.case-study .outcome-stat-note-details { display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 12px; margin-top:4px; }
+.case-study .outcome-stat-note-value { white-space:nowrap; }

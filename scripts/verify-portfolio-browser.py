@@ -155,7 +155,11 @@ with tempfile.TemporaryDirectory() as temp:
                 assert page.locator("#result .outcome-stat[data-accent='true']").count() == 2
                 assert page.locator("#result .outcome-track").first.evaluate("(el)=>getComputedStyle(el).height") == "13px"
                 assert page.locator('#process a[href$="#page=98"]').count() >= 1
-                assert "v.0.3" in page.locator("#result").inner_text()
+                assert "v.0.3" not in page.locator("main").inner_text()
+                assert "화면설계서에 반영했습니다" in page.locator("#overview").inner_text()
+                assert page.locator("#result .outcome-stat-note-value").count() == 2
+                for note_value in page.locator("#result .outcome-stat-note-value").all():
+                    assert note_value.evaluate("(el)=>getComputedStyle(el).whiteSpace") == "nowrap"
             images = page.locator("#process .evidence-figure img")
             assert images.count() == (7 if slug == 'hanatour' else 5), (slug, images.count())
             for row in page.locator("#overview .case-roles article").all():

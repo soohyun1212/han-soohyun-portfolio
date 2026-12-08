@@ -3,7 +3,7 @@ import { StatChart } from './stat-chart';
 type Stat = {label:string; value:number; unit?:string};
 type Outcome = {
   headline:string; outputs:{label:string; title:string; detail:string}[];
-  takeaway:string; next?:string; stats?:{title:string; values:Stat[]; note:string};
+  takeaway:string; next?:string; stats?:{title:string; values:Stat[]; note:string; noteDetails?:string[]};
 };
 const outcomes: Record<string,Outcome> = {
   'medi-bridge': {
@@ -29,9 +29,9 @@ const outcomes: Record<string,Outcome> = {
     outputs:[
       {label:'추가 인터뷰',title:'5명 전원 이해',detail:'보험 항공+호텔의 상품 구성을 정확히 예상'},
       {label:'화면 비교 설문',title:'16명 전원 선택',detail:'국내·해외 전환 영역 개선안 v.2 선택'},
-      {label:'설계 산출물',title:'화면설계서 v.0.3',detail:'추가 검증 반영 · IA 및 운영 정의 구체화'},
+      {label:'설계 산출물',title:'화면설계서',detail:'추가 검증 반영 · IA 및 운영 정의 구체화'},
     ],
-    stats:{title:'1·2차 사용성 평가 · 메뉴 진입 성공률',values:[{label:'숙박 기존',value:50},{label:'숙박 개선',value:95},{label:'항공 기존',value:85},{label:'항공 개선',value:95}],note:'동일 참가자 5명 · 보고서의 가중 성공 점수 기준. 평균 진입 시간: 국내숙박 26초 → 5.2초, 항공 10.8초 → 7초.'},
+    stats:{title:'1·2차 사용성 평가 · 메뉴 진입 성공률',values:[{label:'숙박 기존',value:50},{label:'숙박 개선',value:95},{label:'항공 기존',value:85},{label:'항공 개선',value:95}],note:'동일 참가자 5명 · 보고서의 가중 성공 점수 기준',noteDetails:['평균 진입 시간','국내숙박 26초 → 5.2초','항공 10.8초 → 7초']},
     takeaway:'검증하려는 문제에 따라 평가 방법을 구분해야 했습니다.',
     next:'기간한정과 결제/적립 혜택의 변경 레이블, 세그먼트의 최종 시각적 강조안은 추가 확인이 필요합니다.',
   },
@@ -88,14 +88,14 @@ export function CaseOutcome({slug, result}:{slug:string; result:string}) {
   if (!item) return <p className="case-outcome">{result}</p>;
   return <div className="outcome-editorial">
     <h3 className="outcome-headline">{item.headline}</h3>
-    {item.stats && <StatChart title={item.stats.title} note={item.stats.note} values={item.stats.values.map((stat,i)=>({...stat,accent:slug==='weverse'?i===item.stats!.values.length-1:slug==='hanatour'&&i%2===1}))}/>}
+    {item.stats && <StatChart title={item.stats.title} note={item.stats.note} noteDetails={item.stats.noteDetails} values={item.stats.values.map((stat,i)=>({...stat,accent:slug==='weverse'?i===item.stats!.values.length-1:slug==='hanatour'&&i%2===1}))}/>}
     <div className="outcome-output-list" data-count={item.outputs.length}>
       {item.outputs.map(output=><article className="outcome-output" key={output.title}>
         <span className="outcome-output-label">{output.label}</span><h4>{output.title}</h4><p>{output.detail}</p>
       </article>)}
     </div>
     {slug==='jeju-emergency' && <p className="outcome-context">데이터가 만료되거나 연계가 중단되는 상황까지 고려한 제안서입니다. 실제 구축 및 현장 검증은 완료하지 않았습니다.</p>}
-    {slug==='hanatour' && <p className="outcome-context">11주차 상태 보고 기준, 추가 검증과 v.0.3 반영은 완료되었으며 최종 화면설계서 작성 및 문서 논리 점검은 진행 중입니다. 실제 앱 출시 성과는 아닙니다.</p>}
+    {slug==='hanatour' && <p className="outcome-context">추가 검증 결과를 화면설계서에 반영했습니다. 실제 앱 출시 성과는 아닙니다.</p>}
   </div>;
 }
 
