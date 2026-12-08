@@ -26,6 +26,14 @@ def content_ok(page, title, body):
         return False
     if any(x in norm(body[:120]) for x in ("목차","tableofcontents","contents")):
         return False
+    # Exclude covers and revision-history pages, including covers inside merged PDFs.
+    nt, nb = norm(title), norm(body)
+    if "표지" in nt or "개정이력" in nt or "revisionhistory" in nt:
+        return False
+    if sum(t in nb for t in ("소속", "작성자", "제출일", "버전")) >= 3 and len(nb) < 350:
+        return False
+    if not nt and ("화면설계서" in nb or "스토리보드" in nb) and len(nb) < 350:
+        return False
     # Avoid almost-empty section dividers even when their title matches.
     area=abs(page.rect)
     imgs=page.get_image_info()
@@ -78,7 +86,7 @@ for slug, spec in specs.items():
                     if add(stage,n,label,[label],True): break
         # Inventory is diagnostic, not shown on the website.
         for n,(title,body) in info.items():
-            if title and (n in used or any(norm(k) in norm(title) for k in ("인터뷰","설문","화면설계","스토리보드","정보구조","와이어프레임","페르소나","벤치마킹","사용성평가","핵심기능","flow","gazeplot"))):
+            if title and (slug in ("aqui", "medi-bridge", "rocket-fresh", "jeju-emergency") or n in used or any(norm(k) in norm(title) for k in ("인터뷰","설문","화면설계","스토리보드","정보구조","와이어프레임","페르소나","벤치마킹","사용성평가","핵심기능","flow","gazeplot"))):
                 print(f"[heading] {slug} {n}: {title[:170]}")
     manifest[slug]=stages
     print(f"[project] {slug}: {sum(len(s) for s in stages)} images")
