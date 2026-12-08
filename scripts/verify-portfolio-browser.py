@@ -36,6 +36,8 @@ with tempfile.TemporaryDirectory() as temp:
                 assert abs(b["w"]-b["h"]) <= 1, (width,b)
                 assert b["ratio"] == "xMidYMid meet", b
                 assert b["x"] >= 0 and b["y"] >= 0 and b["x"]+b["bw"] <= 24.05 and b["y"]+b["bh"] <= 24.05, b
+            for icon in page.locator(".planning-mark .portfolio-icon").all():
+                assert float(icon.evaluate("(el)=>getComputedStyle(el).strokeWidth.replace('px','')")) <= 1.1
             assert page.locator(".competency").count() == 6
             for card in page.locator(".competency").all():
                 number = card.locator(".competency-number").bounding_box()
@@ -116,6 +118,10 @@ with tempfile.TemporaryDirectory() as temp:
                 page.wait_for_function("document.querySelector('.case-jump-nav a[href=\"#decisions\"]').getAttribute('aria-current') === 'location'")
                 page.wait_for_function("document.querySelector('#decisions h2').getBoundingClientRect().top >= document.querySelector('.site-header').getBoundingClientRect().bottom - 1")
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), (slug, width)
+            for step in page.locator("#process .evidence-step:has(.evidence-gallery)").all():
+                copy = step.locator(".evidence-step-copy").bounding_box()
+                gallery = step.locator(".evidence-gallery").bounding_box()
+                assert copy and gallery and gallery["y"] - copy["y"] - copy["height"] >= 26, (slug, width, copy, gallery)
             images = page.locator("#process .evidence-figure img")
             assert images.count() >= 4, slug
             for img in images.all():

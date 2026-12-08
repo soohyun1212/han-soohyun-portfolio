@@ -185,3 +185,43 @@
   .portfolio-home .aqui-feature .card-honors { font-size:13px; margin-top:16px; }
   .portfolio-home .project-card .card-honors { font-size:12px; }
 }
+
+/* Final spacing rhythm: shared page gutters, intentional group gaps and fine icons. */
+.portfolio-home .section-header:not(.section-header--contact) { margin-bottom:clamp(42px,4.3vw,64px); }
+.portfolio-home .profile-section .section-header { margin-bottom:clamp(36px,4vw,54px); }
+.portfolio-home .profile-grid { margin-bottom:0; }
+.portfolio-home .profile-history { margin-top:clamp(42px,5vw,66px); }
+.portfolio-home .profile-history li { margin-top:22px; }
+.portfolio-home .competency-grid > article.competency { padding-block:32px 36px; }
+.portfolio-home .competency-grid > article.competency h3 { margin-bottom:14px; }
+.portfolio-home .competency-grid > article.competency ul { line-height:1.9; }
+.portfolio-home .planning-grid { column-gap:clamp(30px,3.5vw,52px); }
+.portfolio-home .planning-grid > article { padding-top:30px; }
+.portfolio-home .planning-grid > article .planning-mark { align-items:center; gap:24px; }
+.portfolio-home .planning-grid > article .planning-number { font-size:clamp(88px,8vw,128px); line-height:1.08; }
+.portfolio-home .planning-grid > article .planning-mark .portfolio-icon {
+  width:clamp(36px,3.5vw,52px); height:clamp(36px,3.5vw,52px);
+  stroke-width:1.05; margin-right:4px;
+}
+.portfolio-home .planning-grid > article h3 { font-size:clamp(19px,1.65vw,24px); line-height:1.55; margin:28px 0 20px; }
+.portfolio-home .planning-grid > article p { line-height:1.9; }
+.portfolio-home .competency-grid > article.competency .competency-mark .portfolio-icon { stroke-width:1.3; }
+.portfolio-home .tools-table > .tool-row { align-items:center; column-gap:clamp(20px,2.5vw,34px); padding-block:30px; }
+.portfolio-home .project-card .card-category-label { gap:10px; }
+.portfolio-home .project-card h3 { margin-top:18px; margin-bottom:12px; }
+.portfolio-home .project-card > p { margin-top:14px; line-height:1.8; }
+.portfolio-home .all-project-grid { --card-row-space:44px; }
+.portfolio-home .contact-grid { column-gap:clamp(40px,5vw,76px); }
+.portfolio-home .contact-grid > div { min-width:0; padding-top:26px; }
+@media(max-width:760px) {
+  .portfolio-home .section-header:not(.section-header--contact) { margin-bottom:38px; }
+  .portfolio-home .profile-section .section-header { margin-bottom:32px; }
+  .portfolio-home .profile-history { margin-top:36px; gap:32px; }
+  .portfolio-home .competency-grid > article.competency { padding-block:26px 30px; }
+  .portfolio-home .planning-grid > article { padding-top:22px; gap:16px; }
+  .portfolio-home .planning-grid > article .planning-number { font-size:68px; }
+  .portfolio-home .planning-grid > article .planning-mark .portfolio-icon { width:38px;height:38px; }
+  .portfolio-home .planning-grid > article h3 { margin:0; font-size:21px; }
+  .portfolio-home .tools-table > .tool-row { column-gap:12px; row-gap:12px; padding-block:24px; }
+  .portfolio-home .contact-grid { row-gap:34px; }
+}

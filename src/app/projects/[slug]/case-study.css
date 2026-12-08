@@ -222,3 +222,42 @@ html:has(.case-study) { scroll-padding-top:calc(var(--portfolio-header-height,76
   .case-study .case-reading-grid #result,.case-study .case-reading-grid #reflection { padding-block:34px; gap:18px; }
   .case-study #result .outcome-context { font-size:15px; }
 }
+
+/* Give the description and its evidence distinct space, without inflating headings. */
+.case-study .case-reading-grid .case-chapter { gap:clamp(28px,3vw,40px); }
+.case-study .case-reading-grid #result,.case-study .case-reading-grid #reflection { gap:22px; }
+.case-study .case-chapter-label h2 { font-size:clamp(26px,2.15vw,32px); line-height:1.4; }
+.case-study :is(#result,#reflection) .case-chapter-label h2 { font-size:clamp(24px,2vw,30px); }
+.case-study #process .evidence-step,.case-study #process .evidence-step:not(:has(.evidence-figure)) { padding:clamp(36px,4vw,56px) 0; }
+.case-study #process .evidence-step:first-child { padding-top:0; }
+.case-study #process .evidence-step:last-child { padding-bottom:0; }
+.case-study #process .evidence-step-copy { margin:0 0 clamp(32px,3.6vw,48px); }
+.case-study #process .evidence-step-copy h3 { font-size:clamp(20px,1.7vw,24px); line-height:1.5; margin:0 0 16px; }
+.case-study #process .evidence-step-copy p { line-height:1.9; font-size:clamp(15px,1.2vw,17px); }
+.case-study #process .evidence-gallery,.case-study #process .evidence-gallery[data-count] { gap:clamp(30px,3.5vw,44px); }
+.case-study #process .evidence-figure figcaption { margin-top:14px; }
+.case-study #process .evidence-step:not(:has(.evidence-gallery)) .evidence-step-copy { margin-bottom:0; }
+.case-study .case-role-title { margin:36px 0 20px; }
+.case-study .case-roles { gap:24px; }
+.case-study .case-roles article { column-gap:clamp(20px,3vw,34px); }
+.case-study .case-decision-title { margin-bottom:24px; }
+.case-study .case-design .case-decision { padding:30px 0 36px; }
+.case-study .case-design .case-decision:first-child { padding-top:0; }
+.case-study .case-design .case-decision:last-child { padding-bottom:0; }
+.case-study .case-decision-columns h4 { margin-bottom:12px; }
+.case-study .outcome-editorial { gap:24px; }
+.case-study .reflection-editorial { column-gap:clamp(28px,3.6vw,48px); }
+@media(max-width:760px) {
+  .case-study .case-reading-grid .case-chapter { gap:24px; }
+  .case-study .case-reading-grid #result,.case-study .case-reading-grid #reflection { gap:18px; }
+  .case-study #process .evidence-step,.case-study #process .evidence-step:not(:has(.evidence-figure)) { padding-block:32px; }
+  .case-study #process .evidence-step:first-child { padding-top:0; }
+  .case-study #process .evidence-step:last-child { padding-bottom:0; }
+  .case-study #process .evidence-step-copy { margin-bottom:28px; }
+  .case-study #process .evidence-step-copy h3 { margin-bottom:12px; }
+  .case-study #process .evidence-gallery,.case-study #process .evidence-gallery[data-count] { gap:28px; }
+  .case-study .case-roles { gap:20px; }
+  .case-study .case-roles article { row-gap:8px; }
+  .case-study .outcome-editorial { gap:20px; }
+  .case-study .reflection-editorial { gap:20px; }
+}

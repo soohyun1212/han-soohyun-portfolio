@@ -21,6 +21,7 @@ with sync_playwright() as p:
         assert page.locator(".portfolio-home .portfolio-icon").evaluate_all("(icons) => icons.every(i => {const r=i.getBoundingClientRect();return Math.abs(r.width-r.height)<=1 && i.getAttribute('preserveAspectRatio')==='xMidYMid meet'})")
         for selector, section in (("#competencies", "competencies"), ("#planning-approach", "planning"), ("#tools-and-skills", "tools"), ("#about", "profile")):
             page.locator(selector).screenshot(path=f"/tmp/aqui-public-{section}-{width}.png", animations="disabled")
+        assert page.locator(".planning-mark .portfolio-icon").evaluate_all("icons=>icons.every(i=>parseFloat(getComputedStyle(i).strokeWidth)<=1.1)")
         project_icons=page.locator(".featured-project-grid .portfolio-icon, .all-project-grid .portfolio-icon")
         assert project_icons.count() == 8
         assert project_icons.evaluate_all("""icons => icons.every(i => { const r=i.getBoundingClientRect(), b=i.getBBox(); return Math.abs(r.width-r.height)<1 && r.width>=16 && b.x>=0 && b.y>=0 && b.x+b.width<=24.05 && b.y+b.height<=24.05; })""")
@@ -49,6 +50,11 @@ with sync_playwright() as p:
         page.goto(URL+"projects/aqui/?layout-check="+str(time.time_ns()),wait_until="networkidle")
         assert page.locator("#result img").count()==0
         assert page.locator("#reflection .reflection-takeaway").evaluate("(el)=>parseFloat(getComputedStyle(el).fontSize)")<=20.1
+        for step in page.locator("#process .evidence-step:has(.evidence-gallery)").all():
+            copy=step.locator(".evidence-step-copy").bounding_box()
+            gallery=step.locator(".evidence-gallery").bounding_box()
+            assert copy and gallery and gallery["y"]-copy["y"]-copy["height"]>=26
+        page.locator("#process .evidence-step").nth(1).screenshot(path=f"/tmp/aqui-public-process-{width}.png",animations="disabled")
         page.locator("#result").screenshot(path=f"/tmp/aqui-public-result-{width}.png",animations="disabled")
         page.locator("#reflection").screenshot(path=f"/tmp/aqui-public-reflection-{width}.png",animations="disabled")
         context.close()
