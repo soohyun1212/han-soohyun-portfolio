@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        pdf: [aqui-planning-and-wireframes, hanatour-report-and-wireframes, jeju-emergency-presentation, weverse-report-and-wireframes, momoa-planning, kaywon-renewal-report, rocket-fresh-report, medi-bridge-plan-and-wireframes]
+        pdf: [weverse-presentation]
     steps:
       - uses: actions/checkout@v6
       - run: node scripts/prepare-pdfs.mjs
@@ -31,7 +31,7 @@ jobs:
                   canvas=Image.new('RGB',(1320,960),'#e5e5e5')
                   draw=ImageDraw.Draw(canvas)
                   for i in range(start,min(start+12,len(doc))):
-                      p=doc[i]; z=min(420/p.rect.width,210/p.rect.height)
+                      p=doc[i]; print('PAGE_TEXT',i+1,' '.join(p.get_text().split())[:1000],flush=True); z=min(420/p.rect.width,210/p.rect.height)
                       pix=p.get_pixmap(matrix=fitz.Matrix(z,z),colorspace=fitz.csRGB,alpha=False)
                       im=Image.frombytes('RGB',(pix.width,pix.height),pix.samples)
                       x=(i-start)%3*440; y=(i-start)//3*240
