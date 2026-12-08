@@ -37,6 +37,12 @@ jobs:
           /tmp/portfolio-pdf-metadata/bin/pip install --quiet "PyMuPDF==1.26.5" "Pillow==11.3.0"
           node scripts/prepare-pdfs.mjs
           /tmp/portfolio-pdf-metadata/bin/python scripts/extract-project-evidence.py
+      - name: Capture live Aqui website
+        continue-on-error: true
+        run: |
+          /tmp/portfolio-pdf-metadata/bin/pip install --quiet playwright==1.56.0
+          /tmp/portfolio-pdf-metadata/bin/python -m playwright install --with-deps chromium
+          /tmp/portfolio-pdf-metadata/bin/python scripts/capture-aqui-web.py
       - run: npm run build
       - name: Set readable Korean PDF titles in published files
         run: |
