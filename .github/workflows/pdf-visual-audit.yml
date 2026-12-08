@@ -1,18 +1,18 @@
 name: PDF visual audit
 on:
   push:
-    branches: [main]
+    branches: [audit-hanatour-20261208]
     paths: ['.github/workflows/pdf-visual-audit.yml']
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   audit:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:
-        pdf: [weverse-presentation]
+        pdf: [hanatour-report-and-wireframes]
     steps:
       - uses: actions/checkout@v6
       - run: node scripts/prepare-pdfs.mjs
@@ -31,7 +31,7 @@ jobs:
                   canvas=Image.new('RGB',(1320,960),'#e5e5e5')
                   draw=ImageDraw.Draw(canvas)
                   for i in range(start,min(start+12,len(doc))):
-                      p=doc[i]; print('PAGE_TEXT',i+1,' '.join(p.get_text().split())[:1000],flush=True); z=min(420/p.rect.width,210/p.rect.height)
+                      p=doc[i]; print('PAGE_TEXT',i+1,' '.join(p.get_text().split())[:2500],flush=True); z=min(420/p.rect.width,210/p.rect.height)
                       pix=p.get_pixmap(matrix=fitz.Matrix(z,z),colorspace=fitz.csRGB,alpha=False)
                       im=Image.frombytes('RGB',(pix.width,pix.height),pix.samples)
                       x=(i-start)%3*440; y=(i-start)//3*240
