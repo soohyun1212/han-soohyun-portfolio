@@ -85,3 +85,11 @@
 .case-study .case-metric-row:last-child i { background:var(--coral); }
 .case-study .case-big-metric { display:block; font-size:clamp(22px,3vw,39px); letter-spacing:-.04em; }
 @media(max-width:600px){.case-study .case-flow {grid-template-columns:1fr;gap:14px}.case-study .case-flow-arrow{display:none}.case-study .case-metrics{grid-template-columns:1fr}.case-study #process .evidence-step-copy{margin-bottom:18px}}
+
+/* Consistent source-slide canvas and spacing, without cropping PDF pages. */
+.case-study #process .evidence-gallery .evidence-image-button { aspect-ratio:16/9; height:auto; background:#f7f7f7; display:grid; place-items:center; }
+.case-study #process .evidence-gallery .evidence-image-button img { width:100%; height:100%; max-height:100%; object-fit:contain; }
+.case-study #process .evidence-figure { min-width:0; width:100%; margin:0; }
+.case-study #process .evidence-gallery { max-width:960px; }
+.case-study #process .evidence-step-copy { max-width:960px; margin:0 auto 24px; }
+.case-study #process .evidence-step-copy p { line-height:1.85; word-break:keep-all; }
