@@ -96,3 +96,6 @@
   .ai-production-stage h3 { font-size: 25px; }
   .ai-production-stage .ai-production-step { font-size: 10px; }
 }
+
+/* Match the softer, gray editorial palette of the header without resampling dots. */
+.ai-production-plate--noir img { aspect-ratio:3 / 2; object-position:center; filter:grayscale(1) contrast(.76) brightness(1.13); }

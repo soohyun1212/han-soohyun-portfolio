@@ -1,4 +1,5 @@
 import './ai-production.css';
+import { hasAiWalkingLegs, walkingLegsImage } from '@/lib/walking-legs';
 import { withBasePath } from '@/lib/site-path';
 
 const stages = [
@@ -33,12 +34,12 @@ export function AiProduction() {
         <p>ChatGPT를 활용해 기획을 구조화하고, Codex로 구현한 뒤 직접 검수·개선하여 GitHub Pages에 배포했습니다.</p>
       </header>
       <div className="ai-production-spread">
-        <figure className="ai-production-plate">
+        <figure className={hasAiWalkingLegs ? "ai-production-plate ai-production-plate--noir" : "ai-production-plate"}>
           <img
-            src={withBasePath('/images/crayfish-shore-usfws-print.png')}
-            alt="강가에 있는 가재의 등껍질과 걷는다리를 측면에서 보여주는 흑백 하프톤 사진"
-            width={1600}
-            height={1064}
+            src={withBasePath(walkingLegsImage.src)}
+            alt={walkingLegsImage.alt}
+            width={walkingLegsImage.width}
+            height={walkingLegsImage.height}
             loading="lazy"
             decoding="async"
           />
