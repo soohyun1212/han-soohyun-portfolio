@@ -3,7 +3,7 @@ import { StatChart } from './stat-chart';
 type Stat = {label:string; value:number; unit?:string};
 type Outcome = {
   headline:string; outputs:{label:string; title:string; detail:string}[];
-  takeaway:string; next?:string; stats?:{title:string; values:Stat[]; note:string; noteDetails?:string[]};
+  takeaway:string; stats?:{title:string; values:Stat[]; note:string; noteDetails?:string[]};
 };
 const outcomes: Record<string,Outcome> = {
   'medi-bridge': {
@@ -32,8 +32,7 @@ const outcomes: Record<string,Outcome> = {
       {label:'설계 산출물',title:'화면설계서',detail:'추가 검증 반영 · IA 및 운영 정의 구체화'},
     ],
     stats:{title:'1·2차 사용성 평가 · 메뉴 진입 성공률',values:[{label:'숙박 기존',value:50},{label:'숙박 개선',value:95},{label:'항공 기존',value:85},{label:'항공 개선',value:95}],note:'동일 참가자 5명 · 보고서의 가중 성공 점수 기준',noteDetails:['평균 진입 시간','국내숙박 26초 → 5.2초','항공 10.8초 → 7초']},
-    takeaway:'검증하려는 문제에 따라 평가 방법을 구분해야 했습니다.',
-    next:'기간한정과 결제/적립 혜택의 변경 레이블, 세그먼트의 최종 시각적 강조안은 추가 확인이 필요합니다.',
+    takeaway:'검증하려는 문제에 맞춰 평가 방법을 구분하고 보완했습니다.',
   },
   'jeju-emergency':{
     headline:'병상 수를 넘어 실제 수용 가능 여부를 판단하는 상황판을 제안했습니다.',
@@ -43,7 +42,6 @@ const outcomes: Record<string,Outcome> = {
       {label:'검증 계획',title:'현장 검증 시나리오',detail:'실제 구축이나 현장 검증을 완료한 단계는 아님'},
     ],
     takeaway:'응급의료 정보는 보기 쉬운 것뿐 아니라 판단 근거로 신뢰할 수 있어야 했습니다.',
-    next:'갱신 지연과 데이터 만료 표시가 실제 이송 판단에 미치는 영향을 현장에서 확인할 필요가 있습니다.',
   },
   weverse:{
     headline:'동일한 미디어 탐색 과업에서 성공률을 55%에서 92%로 높였습니다.',
@@ -102,7 +100,7 @@ export function CaseOutcome({slug, result}:{slug:string; result:string}) {
 const conciseReflections: Record<string,string> = {
   "aqui": "설문을 통해 장례 준비보다 일상의 돌봄을 우선했고, 수의사 인터뷰를 바탕으로 AI의 역할을 관찰 기록 정리로 제한했습니다. 보호자의 상황에 따라 기능의 우선순위와 개입 범위를 정하는 기준을 세웠습니다.",
   "medi-bridge": "현장 조사에서 의료기관 선택과 비용, 진료 절차에 대한 불확실성까지 확인했습니다. 개별 기능의 편의성보다 사용자가 다음 단계로 넘어가지 못하는 원인을 파악해 서비스 범위를 확장했습니다.",
-  "hanatour": "2차 UT로 진입 속도가 개선되더라도 메뉴의 의미나 분류 체계까지 충분히 검증되지는 않았습니다. 레이블 이해는 인터뷰, 정보구조는 트리 테스트, 시각적 인지는 화면 비교 설문으로 나누고 기존 참가자와 수업 수강생을 추가 검증에서 제외했습니다. 운영·마케팅 제약과 테스트 환경의 차이도 고려해 보완 범위를 결정했습니다.",
+  "hanatour": "2차 UT를 통해 메뉴 진입 속도 개선 효과를 확인하고, 메뉴의 의미와 분류 체계는 별도의 평가 방법으로 검증했습니다. 레이블 이해는 인터뷰, 정보구조는 트리 테스트, 시각적 인지는 화면 비교 설문으로 구분했으며, 기존 참가자와 수업 수강생을 제외해 추가 검증을 진행했습니다. 운영·마케팅 제약과 테스트 환경의 차이를 고려해 최종 화면설계서의 반영 범위를 구체화했습니다.",
   "jeju-emergency": "갱신 지연과 데이터 만료 상황까지 화면설계에 포함하면서 정보의 신뢰성을 UX 요구사항으로 다루었습니다.",
   "weverse": "1차 UT의 태스크 수행 데이터와 아이트래킹을 함께 분석해 메뉴 명칭뿐 아니라 탐색 구조와 필터 피드백의 문제를 확인했습니다. 동일 과업으로 개선 전후를 비교해 설계의 타당성을 검토했습니다.",
   "momoa": "약속 준비 시점별로 필요한 정보를 기준으로 기능의 우선순위를 정했습니다. 지각 관리 방식도 긍정적인 참여 경험이라는 서비스 콘셉트에 맞는지 검토했습니다.",
@@ -116,7 +114,6 @@ export function CaseReflection({slug,reflection}:{slug:string; reflection:string
   return <div className="reflection-editorial">
     <h3 className="reflection-takeaway">{item.takeaway}</h3>
     <div className="reflection-body"><p>{conciseReflections[slug]??reflection}</p>
-      {item.next && <div className="reflection-next"><h4>추가 검증 과제</h4><p>{item.next}</p></div>}
     </div>
   </div>;
 }
