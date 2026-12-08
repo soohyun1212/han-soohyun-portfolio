@@ -152,7 +152,7 @@ with tempfile.TemporaryDirectory() as temp:
                 assert page.locator('#process a[href$="#page=98"]').count() >= 1
                 assert "v.0.3" in page.locator("#result").inner_text()
             images = page.locator("#process .evidence-figure img")
-            assert images.count() >= 4, slug
+            assert images.count() == (7 if slug == 'hanatour' else 5), (slug, images.count())
             for row in page.locator("#overview .case-roles article").all():
                 assert row.evaluate("(el)=>parseFloat(getComputedStyle(el).borderBottomWidth)") >= 1, slug
             if slug == "medi-bridge":
@@ -162,6 +162,21 @@ with tempfile.TemporaryDirectory() as temp:
                 assert page.locator("#process .evidence-step").nth(3).locator('a[href$="#page=77"]').count() == 1
                 assert "타운워칭" not in page.locator("main").inner_text()
                 assert "타운왓칭" in page.locator("#process").inner_text()
+            page.set_viewport_size({"width":1440,"height":900})
+            image_button = page.locator("#process .evidence-image-button").first
+            image_button.scroll_into_view_if_needed()
+            page.mouse.move(1,1)
+            page.wait_for_timeout(200)
+            resting_shadow = image_button.evaluate("(el)=>getComputedStyle(el).boxShadow")
+            image_button.hover()
+            page.wait_for_timeout(200)
+            hover_shadow = image_button.evaluate("(el)=>getComputedStyle(el).boxShadow")
+            assert resting_shadow != "none" and hover_shadow != "none" and hover_shadow != resting_shadow, (slug, resting_shadow, hover_shadow)
+            image_button.click()
+            assert page.locator(".evidence-dialog[open]").count() == 1, slug
+            assert page.locator(".evidence-dialog[open]").evaluate("(el)=>getComputedStyle(el).boxShadow") != "none", slug
+            page.keyboard.press("Escape")
+            assert page.locator(".evidence-dialog[open]").count() == 0, slug
             for img in images.all():
                 assert img.evaluate("(im) => { im.loading='eager'; return im.decode().then(()=>im.naturalWidth>0,()=>false); }"), slug
             if slug == "weverse":
