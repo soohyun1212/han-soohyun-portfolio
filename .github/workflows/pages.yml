@@ -34,7 +34,7 @@ jobs:
       - name: Render reviewed project evidence
         run: |
           python3 -m venv /tmp/portfolio-pdf-metadata
-          /tmp/portfolio-pdf-metadata/bin/pip install --quiet "PyMuPDF==1.26.5" "Pillow==11.3.0"
+          /tmp/portfolio-pdf-metadata/bin/pip install --quiet "PyMuPDF==1.26.5" "Pillow==11.3.0" "pikepdf>=9,<11"
           node scripts/prepare-pdfs.mjs
           /tmp/portfolio-pdf-metadata/bin/python scripts/extract-project-evidence.py
       - name: Capture live Aqui website
@@ -44,7 +44,7 @@ jobs:
           /tmp/portfolio-pdf-metadata/bin/python -m playwright install --with-deps chromium
           /tmp/portfolio-pdf-metadata/bin/python scripts/capture-aqui-web.py
       - run: npm run build
-      - name: Set readable Korean PDF titles in published files
+      - name: Optimize PDF delivery and set Korean document titles
         run: |
           /tmp/portfolio-pdf-metadata/bin/python scripts/set-pdf-titles.py out/documents
           /tmp/portfolio-pdf-metadata/bin/python scripts/optimize-public-images.py out/images
