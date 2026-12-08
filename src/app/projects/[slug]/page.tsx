@@ -50,14 +50,14 @@ export default async function ProjectDetail({ params }: { params: Promise<{ slug
         </div>
         <div className="case-hero-media"><ProjectCover project={project} large/></div>
       </header>
-      <dl className="case-meta">{[['역할',project.role],['팀 구성',project.team],['기간',project.period],['산출물',project.materials.join(' · ')]].map(([label,value]) => <div key={label}><dt>{label}</dt><dd><MetadataList value={value}/></dd></div>)}</dl>
+      <dl className="case-meta">{[['담당 역할',project.role],['팀 구성',project.team],['기간',project.period],['산출물',project.materials.join(' · ')]].map(([label,value]) => <div key={label}><dt>{label}</dt><dd><MetadataList value={value}/></dd></div>)}</dl>
       {project.awards?.length ? <div className="case-awards"><span>수상 및 선정</span><div>{project.awards.map(a => <p key={a.name}><span>{a.name} <strong>{a.distinction}</strong></span>{a.date && <small>{a.date}</small>}</p>)}</div></div> : null}
       <div className="case-article">
         <section className="case-chapter" id="overview">
           <div className="case-chapter-label"><h2>프로젝트 소개</h2></div>
           <div className="case-chapter-content">
             <p className="case-introduction">{project.overview}</p>
-            <h3 className="case-role-title">맡은 역할</h3>
+            <h3 className="case-role-title">담당 업무</h3>
             <div className="case-roles">{project.contributions.map(c => <article key={c.title}><h4>{c.title}</h4><p>{c.body}</p></article>)}</div>
           </div>
         </section>
