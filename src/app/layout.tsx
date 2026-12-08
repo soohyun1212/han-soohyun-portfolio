@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import localFont from 'next/font/local';
 import './globals.css';
 import { BackToTop } from '@/components/back-to-top';
+import { PortfolioInteractions } from '@/components/portfolio-interactions';
 
 const pretendard = localFont({
   src: '../../public/fonts/PretendardVariable.woff2',
@@ -27,5 +28,5 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="ko" className={`${pretendard.variable} ${oswald.variable}`}><body><a className="skip-link" href="#main">본문으로 이동</a>{children}<BackToTop/></body></html>;
+  return <html lang="ko" className={`${pretendard.variable} ${oswald.variable}`}><body><a className="skip-link" href="#main">본문으로 이동</a>{children}<BackToTop/><PortfolioInteractions/></body></html>;
 }
