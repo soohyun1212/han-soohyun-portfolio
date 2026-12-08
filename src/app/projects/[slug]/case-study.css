@@ -345,3 +345,13 @@ html:has(.case-study) { scroll-padding-top:calc(var(--portfolio-header-height,76
 .case-study .outcome-stat-note > p { margin:0; font:inherit; color:inherit; }
 .case-study .outcome-stat-note-details { display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 12px; margin-top:4px; }
 .case-study .outcome-stat-note-value { white-space:nowrap; }
+
+/* Make the deliverables metadata a direct, keyboard-accessible shortcut. */
+.case-study .case-meta-deliverables { position:relative; }
+.case-study .case-meta-deliverables-link { display:inline-flex; align-items:baseline; flex-wrap:wrap; gap:6px; color:inherit; text-decoration:underline; text-decoration-color:var(--line); text-underline-offset:4px; }
+.case-study .case-meta-deliverables-link::after { content:''; position:absolute; inset:0; }
+.case-study .case-meta-deliverables-arrow { color:var(--muted); font-size:.85em; transition:transform .2s ease,color .2s ease; }
+.case-study .case-meta-deliverables-link:is(:hover,:focus-visible) { color:var(--coral); text-decoration-color:currentColor; }
+.case-study .case-meta-deliverables-link:is(:hover,:focus-visible) .case-meta-deliverables-arrow { color:var(--coral); transform:translateY(3px); }
+.case-study .case-meta-deliverables-link:focus-visible { outline:2px solid var(--coral); outline-offset:4px; }
+@media(prefers-reduced-motion:reduce){.case-study .case-meta-deliverables-arrow{transition:none;transform:none!important;}}
