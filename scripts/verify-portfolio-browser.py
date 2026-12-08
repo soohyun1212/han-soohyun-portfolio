@@ -70,6 +70,18 @@ with tempfile.TemporaryDirectory() as temp:
         for slug in ("aqui", "medi-bridge", "hanatour", "jeju-emergency", "weverse", "momoa", "rocket-fresh", "kaywon"):
             page.goto(origin + BASE + "projects/" + slug + "/", wait_until="networkidle")
             assert page.locator(".case-lead h1").count() == 1
+            assert page.locator(".case-study .portfolio-icon").count() == 0, slug
+            assert page.locator(".case-finale").count() == 0, slug
+            assert page.locator("#decisions .case-decision-columns").count() >= 1, slug
+            assert page.locator(".case-article > #result").count() == 1
+            assert page.locator(".case-article > #reflection").count() == 1
+            assert page.locator(".case-article > #deliverables").count() == 1
+            for width in (1440, 390):
+                page.set_viewport_size({"width": width, "height": 900})
+                page.locator('.case-jump-nav a[href="#decisions"]').click()
+                page.wait_for_function("document.querySelector('.case-jump-nav a[href=\"#decisions\"]').getAttribute('aria-current') === 'location'")
+                page.wait_for_function("document.querySelector('#decisions h2').getBoundingClientRect().top >= document.querySelector('.site-header').getBoundingClientRect().bottom - 1")
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), (slug, width)
             images = page.locator("#process .evidence-figure img")
             assert images.count() >= 4, slug
             for img in images.all():
