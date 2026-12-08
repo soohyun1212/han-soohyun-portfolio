@@ -104,71 +104,75 @@ def candidate_score(title, keywords):
         score *= .65
     return score, matches
 
+# A source gallery is not a process-stage evidence map.
+# The original PDF pages retain their order and proportions. Only pages with
+# recognizable source headings and substantial visual content are eligible.
+def visual_weight(page):
+    area = max(1, page.rect.get_area())
+    images = page.get_image_info()
+    bitmap = sum((fitz.Rect(item["bbox"]) & page.rect).get_area() for item in images)
+    try:
+        drawings = page.get_drawings()
+        vectors = sum(1 for item in drawings if item.get("rect") and item["rect"].get_area() > area * .0005)
+    except Exception:
+        vectors = 0
+    return min(1, bitmap / area) + min(.8, vectors / 25)
+
+def useful_heading(title):
+    compact = norm(title)
+    return len(compact) >= 5 and not any(word in compact[:50] for word in ("목차", "tableofcontents", "contents", "index"))
+
 manifest = {}
 for slug, (filename, stages) in RULES.items():
     source = ROOT / "public/documents" / filename
     with fitz.open(source) as doc:
-        # Exclude cover and contents, including English/unlabelled tables of contents.
         titles = {n: title_text(doc[n]) for n in range(2, len(doc))}
-        # Outlined/vector Korean text is not machine-readable in some originals.
-        # OCR only where text extraction fails, using one upper-page raster per page.
-        missing = [n for n, t in titles.items() if not usable(t)]
+        missing = [n for n, title in titles.items() if not usable(title)]
         if len(missing) > len(titles) * .55:
-            # Render sequentially (PyMuPDF page objects are not thread-safe).
             inputs = []
             for n in missing:
                 page = doc[n]
                 rect = page.rect
-                clip = fitz.Rect(0, 0, rect.width, rect.height * .40)
-                scale = 1450 / max(1, rect.width)
+                clip = fitz.Rect(0, 0, rect.width, rect.height * .32)
+                scale = 1150 / max(1, rect.width)
                 inputs.append(page.get_pixmap(matrix=fitz.Matrix(scale, scale), clip=clip, colorspace=fitz.csGRAY, alpha=False).tobytes("png"))
             with ThreadPoolExecutor(max_workers=4) as pool:
                 for n, recognized in zip(missing, pool.map(ocr_title, inputs)):
-                    titles[n] = recognized if usable(recognized) else titles[n]
-            print(f"[evidence] {slug}: OCR used for {len(missing)} title areas")
-        # Reserve the best match for each stage before adding supporting pages.
-        # This prevents an early broad topic from taking every later stage's evidence.
-        ranked = []
-        for keywords in stages:
-            candidates = []
-            for n, title in titles.items():
-                score, matches = candidate_score(title, keywords)
-                if score > 0:
-                    candidates.append((score, n, matches))
-            ranked.append(sorted(candidates, key=lambda row: (-row[0], row[1])))
-        used = set()
-        groups = [[] for _ in stages]
-        for i, candidates in enumerate(ranked):
-            best = next((row for row in candidates if row[1] not in used), None)
-            if best:
-                groups[i].append(best)
-                used.add(best[1])
-        for i, candidates in enumerate(ranked):
-            if not groups[i]:
+                    if usable(recognized):
+                        titles[n] = recognized
+        eligible = []
+        for n, title in titles.items():
+            if not useful_heading(title):
                 continue
+            scores = [candidate_score(title, keywords)[0] for keywords in stages]
+            if max(scores) <= 0:
+                continue
+            weight = visual_weight(doc[n])
+            # Keep heavily graphical slides rather than dense textual reports.
+            if weight < .08:
+                continue
+            eligible.append((n, max(scores) + weight * 24, scores, title))
+        used = set()
+        chosen = []
+        for i in range(len(stages)):
+            candidates = sorted((row for row in eligible if row[2][i] > 0), key=lambda row: (-row[2][i] - row[1] * .25, row[0]))
             for row in candidates:
-                if len(groups[i]) >= 3:
+                if row[0] in used or any(norm(row[3])[:40] == norm(other[3])[:40] for other in chosen):
+                    continue
+                chosen.append(row)
+                used.add(row[0])
+                if sum(1 for item in chosen if item[2][i] > 0) >= 2:
                     break
-                if row[1] in used or row[0] < max(20, groups[i][0][0] * .40):
-                    continue
-                # Prefer pages whose best topic is the current stage.
-                if any(other != i and candidate_score(titles[row[1]], stages[other])[0] > row[0] for other in range(len(stages))):
-                    continue
-                groups[i].append(row)
-                used.add(row[1])
-        selected = []
-        for stage, group in enumerate(groups, start=1):
-            images = []
-            for j, (score, n, matches) in enumerate(group, start=1):
-                page = doc[n]
-                scale = min(1.9, 1800 / max(page.rect.width, page.rect.height))
-                pix = page.get_pixmap(matrix=fitz.Matrix(scale, scale), colorspace=fitz.csRGB, alpha=False)
-                img = Image.frombytes("RGB", (pix.width, pix.height), pix.samples)
-                name = f"{slug}-{stage:02d}-{j:02d}.webp"
-                img.save(OUT / name, "WEBP", quality=86, method=4)
-                images.append({"image": f"/images/evidence/{name}", "document": f"/documents/{filename}", "page": n+1, "width": pix.width, "height": pix.height})
-                print(f"[evidence] {slug} step {stage}, image {j}: PDF page {n+1}; matched {', '.join(matches)}; title: {' '.join(titles[n].split())[:180]}")
-            selected.append(images)
-        manifest[slug] = selected
+        gallery = []
+        for n, score, scores, title in sorted(chosen, key=lambda row: row[0]):
+            page = doc[n]
+            scale = min(2.0, 1900 / max(page.rect.width, page.rect.height))
+            pix = page.get_pixmap(matrix=fitz.Matrix(scale, scale), colorspace=fitz.csRGB, alpha=False)
+            img = Image.frombytes("RGB", (pix.width, pix.height), pix.samples)
+            name = f"{slug}-page-{n+1:03d}.webp"
+            img.save(OUT / name, "WEBP", quality=90, method=4)
+            gallery.append({"image": f"/images/evidence/{name}", "document": f"/documents/{filename}", "page": n+1, "width": pix.width, "height": pix.height})
+            print(f"[source gallery] {slug} PDF page {n+1}: {' '.join(title.split())[:180]}")
+        manifest[slug] = [gallery]
 (ROOT / "src/data/project-evidence.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-print(f"[evidence] Generated {sum(len(group) for groups in manifest.values() for group in groups)} original PDF page images.")
+print(f"[source gallery] Generated {sum(len(group) for groups in manifest.values() for group in groups)} original PDF images.")
