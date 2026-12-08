@@ -22,6 +22,12 @@ with tempfile.TemporaryDirectory() as temp:
             page.set_viewport_size({"width": width, "height": 1080 if width > 1000 else 844})
             page.goto(origin + BASE, wait_until="networkidle")
             page.evaluate("document.fonts.ready")
+            semantic_icons = page.locator(".portfolio-home .portfolio-icon")
+            names = semantic_icons.evaluate_all("(icons) => icons.map(icon => icon.dataset.icon)")
+            paths = semantic_icons.evaluate_all("(icons) => icons.map(icon => icon.querySelector('path').getAttribute('d'))")
+            assert len(names) == 30, names
+            assert len(names) == len(set(names)), names
+            assert len(paths) == len(set(paths)), paths
             assert page.locator(".competency").count() == 6
             for card in page.locator(".competency").all():
                 number = card.locator(".competency-number").bounding_box()

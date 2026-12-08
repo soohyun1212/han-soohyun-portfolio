@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Arrow, PortfolioIcon } from './icons';
+import { Arrow, PortfolioIcon, type IconName } from './icons';
 import { ImagePlaceholder } from './image-placeholder';
 import type { Project } from '@/data/projects';
 import styles from './aqui-feature.module.css';
@@ -11,6 +11,17 @@ export function ProjectCover({ project, large = false }: { project: Project; lar
       : <ImagePlaceholder label={`${project.title} 이미지 영역`}/>}
   </div>;
 }
+
+const projectIcons: Record<string, IconName> = {
+  aqui: 'paw',
+  'medi-bridge': 'medical',
+  hanatour: 'plane',
+  'jeju-emergency': 'ambulance',
+  weverse: 'play',
+  momoa: 'calendarcheck',
+  'rocket-fresh': 'basket',
+  kaywon: 'campus',
+};
 
 function CardHonors({ project }: { project: Project }) {
   if (!project.awards?.length) return null;
@@ -25,7 +36,7 @@ export function ProjectCard({ project, featured = false }: { project: Project; f
       <ProjectCover project={project}/>
       <div className={`aqui-feature-copy ${styles.copy}`}>
         <h3>{project.title}</h3>
-        <div className={styles.category}><PortfolioIcon name="layers"/><span>{project.category}</span></div>
+        <div className={styles.category}><PortfolioIcon name={projectIcons[project.slug] ?? "layers"}/><span>{project.category}</span></div>
         <p>{project.cardSummary}</p>
         <CardHonors project={project}/>
         <span className={styles.cta}>프로젝트 보기 <Arrow diagonal/></span>
@@ -35,7 +46,7 @@ export function ProjectCard({ project, featured = false }: { project: Project; f
   return <Link prefetch={false} href={`/projects/${project.slug}`} className={`project-card ${featured ? 'featured-card' : ''}`}>
     <ProjectCover project={project}/>
     <h3>{project.title}</h3>
-    <div className="card-category"><div className="card-category-copy"><div className="card-category-label"><PortfolioIcon name={project.category === '신규 서비스 기획' ? 'layers' : 'target'}/><span>{project.category}</span></div><CardHonors project={project}/></div><Arrow diagonal/></div>
+    <div className="card-category"><div className="card-category-copy"><div className="card-category-label"><PortfolioIcon name={projectIcons[project.slug] ?? 'layers'}/><span>{project.category}</span></div><CardHonors project={project}/></div><Arrow diagonal/></div>
     <p>{project.cardSummary}</p>
   </Link>;
 }
