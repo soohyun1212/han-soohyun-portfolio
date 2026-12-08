@@ -33,7 +33,7 @@ export function ProcessEvidence({ steps, evidence, gallery = [] }: { steps: { ti
         const items = groups[i];
         return <article className="evidence-step" key={step.title}>
           <div className="evidence-step-copy">
-            <span className="evidence-step-number">0{i + 1} / PROCESS</span>
+            
             <h3>{step.title}</h3>
             <p>{step.body}</p>
           </div>
@@ -43,7 +43,7 @@ export function ProcessEvidence({ steps, evidence, gallery = [] }: { steps: { ti
                 <img src={withBasePath(item.image)} width={item.width} height={item.height} alt={step.title + ' 관련 원본 장표 ' + item.page + '쪽'} loading="lazy" decoding="async" onError={() => setFailed(old => [...old, item.image])}/>
                 <span className="evidence-expand" aria-hidden="true">＋</span>
               </button>
-              <figcaption><span>원본 자료 · {String(j+1).padStart(2, '0')} / PDF {item.page}쪽</span><a href={withBasePath(item.document) + '#page=' + item.page} target="_blank" rel="noreferrer">원본 ↗</a></figcaption>
+              <figcaption><span>{item.heading || step.title} · PDF {item.page}쪽</span><a href={withBasePath(item.document) + '#page=' + item.page} target="_blank" rel="noreferrer">원본 ↗</a></figcaption>
             </figure>)}
           </div>}
         </article>;

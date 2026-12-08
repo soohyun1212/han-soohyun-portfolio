@@ -31,11 +31,10 @@ jobs:
           cache: npm
       - uses: actions/configure-pages@v5
       - run: npm ci
-      - name: Extract original project evidence
+      - name: Render reviewed project evidence
         run: |
           python3 -m venv /tmp/portfolio-pdf-metadata
           /tmp/portfolio-pdf-metadata/bin/pip install --quiet "PyMuPDF==1.26.5" "Pillow==11.3.0"
-          sudo apt-get update -qq && sudo apt-get install -y -qq tesseract-ocr tesseract-ocr-kor tesseract-ocr-eng || echo 'OCR unavailable; extract searchable PDF pages only'
           node scripts/prepare-pdfs.mjs
           /tmp/portfolio-pdf-metadata/bin/python scripts/extract-project-evidence.py
       - run: npm run build
