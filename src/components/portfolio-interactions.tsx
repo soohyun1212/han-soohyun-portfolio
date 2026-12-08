@@ -75,13 +75,20 @@ export function PortfolioInteractions() {
       if (!nav || !header) return;
       const offset = header.offsetHeight;
       document.documentElement.style.setProperty('--portfolio-header-height', offset + 'px');
-      const threshold = offset + nav.offsetHeight + 52;
-      let active: HTMLAnchorElement | undefined;
+      const compact = window.matchMedia('(max-width: 950px)').matches;
+      const threshold = offset + (compact ? nav.offsetHeight : 0) + 65;
+      let active: HTMLAnchorElement | undefined = links[0];
       for (const link of links) {
         const section = document.getElementById(link.hash.slice(1));
         if (section && section.getBoundingClientRect().top <= threshold) active = link;
       }
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 12) active = links.at(-1);
+      const changed = active && active.getAttribute('aria-current') !== 'location';
       links.forEach(link => link === active ? link.setAttribute('aria-current','location') : link.removeAttribute('aria-current'));
+      if (compact && changed && active) {
+        const nr=nav.getBoundingClientRect(), lr=active.getBoundingClientRect();
+        if(lr.left<nr.left || lr.right>nr.right) nav.scrollTo({left:nav.scrollLeft+lr.left-nr.left-(nr.width-lr.width)/2,behavior:'auto'});
+      }
       const article=document.querySelector('.case-article');
       if(article) {
         const rect=article.getBoundingClientRect();

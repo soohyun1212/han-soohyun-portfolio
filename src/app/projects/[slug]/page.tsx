@@ -52,12 +52,19 @@ export default async function ProjectDetail({ params }: { params: Promise<{ slug
       </header>
       <dl className="case-meta">{[['담당 역할',project.role],['팀 구성',project.team],['기간',project.period],['산출물',project.materials.join(' · ')]].map(([label,value]) => <div key={label}><dt>{label}</dt><dd><MetadataList value={value}/></dd></div>)}</dl>
       {project.awards?.length ? <div className="case-awards"><span>수상 및 선정</span><div>{project.awards.map(a => <p key={a.name}><span>{a.name} <strong>{a.distinction}</strong></span>{a.date && <small>{a.date}</small>}</p>)}</div></div> : null}
+      <div className="case-reading-grid">
       <nav className="case-jump-nav" aria-label="프로젝트 목차">
-        <a href="#overview">프로젝트 소개</a>
-        <a href="#process">기획 과정</a>
-        <a href="#decisions">설계 방향</a>
-        <a href="#result">프로젝트 결과</a>
-        {documents.length > 0 && <a href="#deliverables">프로젝트 자료</a>}
+        <p className="case-toc-heading">목차</p>
+        <ol>
+          {[
+            ['overview','프로젝트 소개'],
+            ['process','기획 과정'],
+            ['decisions','설계 방향'],
+            ['result','프로젝트 결과'],
+            ['reflection','프로젝트 회고'],
+            ...(documents.length > 0 ? [['deliverables','프로젝트 자료']] : [])
+          ].map(([id,label],i)=><li key={id}><a href={'#'+id}><span className="case-toc-number">{String(i+1).padStart(2,'0')}</span><span>{label}</span></a></li>)}
+        </ol>
       </nav>
       <div className="case-article">
         <section className="case-chapter" id="overview">
@@ -80,9 +87,11 @@ export default async function ProjectDetail({ params }: { params: Promise<{ slug
         </section>
         <section className="case-chapter" id="result">
           <div className="case-chapter-label"><h2>프로젝트 결과</h2></div>
-          <div className="case-chapter-content"><p className="case-outcome">{project.result}</p><div className="case-learning"><h3>배운 점</h3><p>{project.reflection}</p></div></div>
+          <div className="case-chapter-content"><p className="case-outcome">{project.result}</p></div>
         </section>
+        <section className="case-chapter" id="reflection"><div className="case-chapter-label"><h2>프로젝트 회고</h2></div><div className="case-chapter-content"><p>{project.reflection}</p></div></section>
         {documents.length > 0 && <section className="case-chapter case-files" id="deliverables"><div className="case-chapter-label"><h2>프로젝트 자료</h2></div><div className="case-chapter-content case-file-links">{documents.map(m => <DownloadButton key={m} label={m} href={project.downloads?.[m]} className="deliverable-button"/>)}</div></section>}
+      </div>
       </div>
     </div>
     <nav className="project-pagination page-wrap" aria-label="프로젝트 이동">{index>0 ? <Link prefetch={false} href={`/projects/${ordered[index-1].slug}`}><span>← 이전 프로젝트</span><strong>{ordered[index-1].name}</strong></Link> : <span className="pagination-disabled" aria-disabled="true">← 이전 프로젝트</span>}<Link className="project-list-link" href="/#projects">프로젝트 목록<span>↗</span></Link>{index<ordered.length-1 ? <Link prefetch={false} className="next-project" href={`/projects/${ordered[index+1].slug}`}><span>다음 프로젝트 →</span><strong>{ordered[index+1].name}</strong></Link> : <span className="pagination-disabled">다음 프로젝트 →</span>}</nav>

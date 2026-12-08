@@ -12,13 +12,6 @@
 .portfolio-home .hero-anatomy .anatomy-active [lang="en"] { color:var(--coral); }
 .portfolio-home .hero-anatomy-lines a.anatomy-active path:not(.hero-anatomy-hit-area):not(.hero-anatomy-halo) { stroke:var(--coral); stroke-width:2; }
 .portfolio-home .hero-anatomy-lines a.anatomy-active circle { fill:var(--coral); }
-.case-study .case-jump-nav { --case-progress:0; position:sticky; top:var(--portfolio-header-height,76px); z-index:21; display:flex; align-items:stretch; gap:clamp(22px,3vw,40px); margin-top:clamp(24px,3vw,42px); padding:0 0 2px; overflow-x:auto; scrollbar-width:none; border-bottom:1px solid var(--line); background:var(--paper); }
-.case-study .case-jump-nav::-webkit-scrollbar { display:none; }
-.case-study .case-jump-nav::after { content:''; position:absolute; left:0; right:0; bottom:0; height:2px; background:var(--coral); transform:scaleX(var(--case-progress)); transform-origin:left center; pointer-events:none; }
-.case-study .case-jump-nav a { flex:none; display:block; padding:14px 0; font-size:14px; font-weight:550; color:var(--muted); white-space:nowrap; }
-.case-study .case-jump-nav a:is(:hover,[aria-current="location"]) { color:var(--ink); }
-.case-study .case-jump-nav a[aria-current="location"] { color:var(--coral); }
-.case-study .case-article .case-chapter { scroll-margin-top:36px; }
 @media (hover:hover) and (prefers-reduced-motion:no-preference) {
   .portfolio-home .project-card .project-cover-image { transition:transform .5s cubic-bezier(.22,1,.36,1),filter .35s ease; }
   .portfolio-home .project-card .project-cover::after { content:'프로젝트 보기 ↗'; position:absolute; right:12px; bottom:12px; display:block; padding:9px 14px; font-size:12px; font-weight:550; line-height:1.5; color:#fff; background:#111; opacity:0; transform:translateY(6px); transition:opacity .2s ease,transform .3s cubic-bezier(.22,1,.36,1); pointer-events:none; }
@@ -37,7 +30,5 @@
 @media(max-width:600px) {
  .portfolio-home .featured-project-grid { grid-template-columns:minmax(0,1fr); row-gap:32px; }
  .portfolio-home .featured-project-grid > .featured-card:first-child { grid-column:1; padding-bottom:24px; }
- .case-study .case-jump-nav { gap:22px; }
- .case-study .case-jump-nav a { font-size:13px; padding:12px 0; }
 }
 @media(prefers-reduced-motion:reduce){ .portfolio-home .project-card .project-cover-image { transform:none!important; } }
