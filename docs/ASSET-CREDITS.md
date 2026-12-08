@@ -35,6 +35,6 @@ Original Lucide SVG geometry (ISC / MIT license terms), pinned to [upstream comm
 ## WALKING LEGS / 제작 과정 이미지
 
 - 기존 사용 이미지: [Crayfish on the shore](https://www.fws.gov/media/crayfish-shore), Ryan Hagerty / USFWS. 원본 사이트에 Public Domain 명시. 흑백 망점 편집본: `public/images/crayfish-shore-usfws-print.png`.
-- 교체 예정 이미지: 사용자가 ChatGPT에서 생성해 제공한 정면 가재 이미지 (2026-12-09, 1536×1024). 대상 파일: `public/images/crayfish-noir-ai.webp`. 사용자가 제공한 이미지 파일이 저장소에 실제 추가된 경우에만 빌드에서 선택하고, 그에 맞게 푸터 출처를 전환한다.
-- 편집: 기존 구도 및 망점 유지, CSS 명암 및 밝기 조절로 헤더의 옅은 회색 톤과 조화. [OpenAI 이용약관](https://openai.com/policies/terms-of-use/) 참조. AI 생성물에 대한 이용약관상의 권리는 제3자 저작권에 대한 보증이 아니다.
+- 현재 교체 이미지: 사용자가 ChatGPT에서 생성해 제공한 정면 가재 이미지 (2026-12-09, 1536×1024). 대상 파일: `public/images/crayfish-noir-ai.webp`. 원본 파일의 전송 제약으로 512×341 휘도맵을 저장하고 빌드 전 1536×1024 망점으로 복원한다. 구도는 유지되지만 세부 망점은 재처리된 버전이다. 재현 스크립트: `scripts/prepare-walking-legs.cjs`. 원본 파일을 직접 추가하면 원본을 우선 사용한다.
+- 편집: 기존 구도 유지, 45도 7px 망점 재처리, CSS 명암 및 밝기 조절로 헤더의 옅은 회색 톤과 조화. [OpenAI 이용약관](https://openai.com/policies/terms-of-use/) 참조. AI 생성물에 대한 이용약관상의 권리는 제3자 저작권에 대한 보증이 아니다.
 - 최초 누아르 구도 참고 이미지의 원저작자·원본 링크·라이선스는 확인하지 못했다. 해당 이미지의 직접 사용 허가나 Public Domain 여부를 주장하지 않는다. 구체적 표현을 재현한 경우 원본 권리 확인이 필요하다. 헤더의 기존 Herrick/BHL 출처는 유지한다.

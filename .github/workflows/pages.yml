@@ -59,7 +59,9 @@ jobs:
           assert len(figures)==5 and all(x['document']=='/documents/weverse-presentation.pdf' for x in figures)
           assert all((Path('out')/x['image'].lstrip('/')).is_file() for x in figures)
           assert all(x['page'] in [4,6,12,13,9] for x in figures)
+          assert Path('out/images/crayfish-noir-ai.webp').is_file(), 'Missing new Walking Legs image'
           home=Path('out/index.html').read_text()
+          assert 'crayfish-noir-ai.webp' in home and 'ChatGPT AI 생성 이미지' in home, 'Missing Walking Legs image or credit'
           assert 'planning-mark' in home and 'competency-mark' in home and 'portfolio-icon' in home
           print('Verified: five Weverse presentation figures and homepage icon markup')
           PY

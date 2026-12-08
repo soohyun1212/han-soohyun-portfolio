@@ -3,9 +3,9 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "predev": "node scripts/prepare-pdfs.mjs",
-    "prebuild": "node scripts/prepare-pdfs.mjs",
-    "preexport": "node scripts/prepare-pdfs.mjs",
+    "predev": "node scripts/prepare-pdfs.mjs && node scripts/prepare-walking-legs.cjs",
+    "prebuild": "node scripts/prepare-pdfs.mjs && node scripts/prepare-walking-legs.cjs",
+    "preexport": "node scripts/prepare-pdfs.mjs && node scripts/prepare-walking-legs.cjs",
     "dev": "next dev --hostname 127.0.0.1 --port 3000",
     "build": "next build",
     "start": "next start --hostname 127.0.0.1 --port 3000",
