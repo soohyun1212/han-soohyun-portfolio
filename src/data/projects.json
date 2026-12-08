@@ -74,7 +74,14 @@
     ],
     "downloads": {
       "기획서 및 화면설계서": "/documents/medi-bridge-plan-and-wireframes.download.json"
-    }
+    },
+    "awards": [
+      {
+        "name": "커뮤니케이션디자인 국제 공모전",
+        "distinction": "기획서 부문 입선",
+        "date": "2026.07"
+      }
+    ]
   },
   {
     "slug": "aqui",
@@ -94,7 +101,7 @@
     "downloads": {
       "기획서 및 화면설계서": "/documents/aqui-planning-and-wireframes.pdf"
     },
-    "award": false,
+    "award": true,
     "overview": "반려동물과의 이별을 앞둔 보호자가 돌봄과 필요한 준비를 이어가고, 사별 이후의 절차와 기록까지 자연스럽게 연결할 수 있도록 기획한 서비스입니다. 사별 전·후를 하나의 흐름으로 설계해 상황에 필요한 정보와 기능을 쉽게 확인하도록 구성했습니다.",
     "contributions": [
       {
@@ -150,6 +157,17 @@
       19,
       20,
       21
+    ],
+    "awards": [
+      {
+        "name": "제33회 계원예술대학교 조형예술제",
+        "distinction": "PT 우수작 선정"
+      },
+      {
+        "name": "2026 계원예술대학교 달란트 창업경진대회",
+        "distinction": "우수상",
+        "date": "2026"
+      }
     ]
   },
   {
