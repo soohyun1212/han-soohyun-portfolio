@@ -144,6 +144,13 @@ with tempfile.TemporaryDirectory() as temp:
                 assert page.locator("#process .process-survey-row").count() == 2
                 assert "65.6%" in page.locator("#process .process-survey").inner_text()
                 assert "12.5%" in page.locator("#process .process-survey").inner_text()
+            if slug == "hanatour":
+                assert page.locator("#process .evidence-step").count() == 6
+                assert "보험 항공+호텔" in page.locator("#process").inner_text()
+                assert "16명" in page.locator("#result").inner_text()
+                assert page.locator("#result .outcome-stat").count() == 4
+                assert page.locator('#process a[href$="#page=98"]').count() >= 1
+                assert "v.0.3" in page.locator("#result").inner_text()
             images = page.locator("#process .evidence-figure img")
             assert images.count() >= 4, slug
             for row in page.locator("#overview .case-roles article").all():
