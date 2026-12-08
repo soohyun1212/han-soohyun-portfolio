@@ -7,6 +7,7 @@ import { ProjectCover } from '@/components/project-card';
 import { MetadataList } from '@/components/metadata-list';
 import { DownloadButton } from '@/components/download-button';
 import { ProcessEvidence } from '@/components/process-evidence';
+import { CaseVisual } from '@/components/case-visual';
 import evidenceData from '@/data/project-evidence.json';
 import type { EvidenceManifest } from '@/components/process-evidence';
 import './case-study.css';
@@ -67,7 +68,7 @@ export default async function ProjectDetail({ params }: { params: Promise<{ slug
         </section>
         <section className="case-chapter" id="decisions">
           <div className="case-chapter-label"><h2>{designTitle}</h2></div>
-          <div className="case-chapter-content case-design">{project.decisions.map(d => <article key={d.title}>
+          <div className="case-chapter-content case-design"><CaseVisual slug={slug}/>{project.decisions.map(d => <article key={d.title}>
             <h3>{d.title}</h3><p>{d.initial} {d.evidence}</p><p className="case-design-change">{d.change}</p>
           </article>)}</div>
         </section>
