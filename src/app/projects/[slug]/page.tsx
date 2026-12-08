@@ -6,6 +6,7 @@ import { Header, Footer } from '@/components/site-chrome';
 import { ProjectCover } from '@/components/project-card';
 import { MetadataList } from '@/components/metadata-list';
 import { DownloadButton } from '@/components/download-button';
+import { PortfolioIcon, Arrow } from '@/components/icons';
 import { ProcessEvidence } from '@/components/process-evidence';
 import evidenceData from '@/data/project-evidence.json';
 import type { EvidenceManifest } from '@/components/process-evidence';
@@ -57,18 +58,18 @@ export default async function ProjectDetail({ params }: { params: Promise<{ slug
         <p className="case-toc-heading">목차</p>
         <ol>
           {[
-            ['overview','프로젝트 소개'],
-            ['process','기획 과정'],
-            ['decisions','설계 방향'],
-            ['result','프로젝트 결과'],
-            ['reflection','프로젝트 회고'],
-            ...(documents.length > 0 ? [['deliverables','프로젝트 자료']] : [])
-          ].map(([id,label],i)=><li key={id}><a href={'#'+id}><span className="case-toc-number">{String(i+1).padStart(2,'0')}</span><span>{label}</span></a></li>)}
+            ['overview','프로젝트 소개','layers'],
+            ['process','기획 과정','search'],
+            ['decisions','설계 방향','network'],
+            ['result','프로젝트 결과','check'],
+            ['reflection','프로젝트 회고','target'],
+            ...(documents.length > 0 ? [['deliverables','프로젝트 자료','document']] : [])
+          ].map(([id,label,icon],i)=><li key={id}><a href={'#'+id}><PortfolioIcon name={icon as Parameters<typeof PortfolioIcon>[0]['name']}/><span>{label}</span><span className="case-toc-number">{String(i+1).padStart(2,'0')}</span></a></li>)}
         </ol>
       </nav>
       <div className="case-article">
         <section className="case-chapter" id="overview">
-          <div className="case-chapter-label"><h2>프로젝트 소개</h2></div>
+          <div className="case-chapter-label"><PortfolioIcon name="layers"/><h2>프로젝트 소개</h2></div>
           <div className="case-chapter-content">
             <p className="case-introduction">{project.overview}</p>
             <h3 className="case-role-title">담당 업무</h3>
@@ -76,21 +77,32 @@ export default async function ProjectDetail({ params }: { params: Promise<{ slug
           </div>
         </section>
         <section className="case-chapter" id="process">
-          <div className="case-chapter-label"><h2>{processTitle}</h2></div>
+          <div className="case-chapter-label"><PortfolioIcon name="search"/><h2>{processTitle}</h2></div>
           <div className="case-chapter-content"><ProcessEvidence steps={project.process} evidence={evidence}/></div>
         </section>
         <section className="case-chapter" id="decisions">
-          <div className="case-chapter-label"><h2>{designTitle}</h2></div>
+          <div className="case-chapter-label"><PortfolioIcon name="network"/><h2>{designTitle}</h2></div>
           <div className="case-chapter-content case-design">{project.decisions.map(d => <article key={d.title}>
             <h3>{d.title}</h3><p>{d.change}</p>
           </article>)}</div>
         </section>
-        <section className="case-chapter" id="result">
-          <div className="case-chapter-label"><h2>프로젝트 결과</h2></div>
-          <div className="case-chapter-content"><p className="case-outcome">{project.result}</p></div>
-        </section>
-        <section className="case-chapter" id="reflection"><div className="case-chapter-label"><h2>프로젝트 회고</h2></div><div className="case-chapter-content"><p>{project.reflection}</p></div></section>
-        {documents.length > 0 && <section className="case-chapter case-files" id="deliverables"><div className="case-chapter-label"><h2>프로젝트 자료</h2></div><div className="case-chapter-content case-file-links">{documents.map(m => <DownloadButton key={m} label={m} href={project.downloads?.[m]} className="deliverable-button"/>)}</div></section>}
+        <div className="case-finale">
+          <section className="case-chapter case-finale-section" id="result">
+            <div className="case-chapter-label"><PortfolioIcon name="check"/><h2>프로젝트 결과</h2></div>
+            <div className="case-chapter-content">
+              {slug === 'weverse' && <div className="case-result-metric"><div><span>1차 UT 성공률</span><strong>55%</strong></div><Arrow/><div><span>2차 UT 성공률</span><strong>92%</strong></div></div>}
+              <p className="case-outcome">{project.result}</p>
+            </div>
+          </section>
+          <section className="case-chapter case-finale-section" id="reflection">
+            <div className="case-chapter-label"><PortfolioIcon name="target"/><h2>프로젝트 회고</h2></div>
+            <div className="case-chapter-content"><p>{project.reflection}</p></div>
+          </section>
+          {documents.length > 0 && <section className="case-chapter case-files case-finale-section" id="deliverables">
+            <div className="case-chapter-label"><PortfolioIcon name="document"/><h2>프로젝트 자료</h2></div>
+            <div className="case-chapter-content case-file-links">{documents.map(m => <div className="case-file-item" key={m}><PortfolioIcon name="document"/><DownloadButton label={m} href={project.downloads?.[m]} className="deliverable-button"/><span className="case-file-format" aria-hidden="true">PDF</span></div>)}</div>
+          </section>}
+        </div>
       </div>
       </div>
     </div>
