@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import localFont from 'next/font/local';
 import './globals.css';
+import './motion-polish.css';
 import { BackToTop } from '@/components/back-to-top';
 import { PortfolioInteractions } from '@/components/portfolio-interactions';
 

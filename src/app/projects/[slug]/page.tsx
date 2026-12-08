@@ -52,6 +52,13 @@ export default async function ProjectDetail({ params }: { params: Promise<{ slug
       </header>
       <dl className="case-meta">{[['담당 역할',project.role],['팀 구성',project.team],['기간',project.period],['산출물',project.materials.join(' · ')]].map(([label,value]) => <div key={label}><dt>{label}</dt><dd><MetadataList value={value}/></dd></div>)}</dl>
       {project.awards?.length ? <div className="case-awards"><span>수상 및 선정</span><div>{project.awards.map(a => <p key={a.name}><span>{a.name} <strong>{a.distinction}</strong></span>{a.date && <small>{a.date}</small>}</p>)}</div></div> : null}
+      <nav className="case-jump-nav" aria-label="프로젝트 목차">
+        <a href="#overview">프로젝트 소개</a>
+        <a href="#process">기획 과정</a>
+        <a href="#decisions">설계 방향</a>
+        <a href="#result">프로젝트 결과</a>
+        {documents.length > 0 && <a href="#deliverables">프로젝트 자료</a>}
+      </nav>
       <div className="case-article">
         <section className="case-chapter" id="overview">
           <div className="case-chapter-label"><h2>프로젝트 소개</h2></div>
