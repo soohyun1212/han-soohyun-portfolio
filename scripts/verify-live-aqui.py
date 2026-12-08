@@ -18,6 +18,9 @@ with sync_playwright() as p:
         page.evaluate("document.fonts.ready")
         names = page.locator(".portfolio-home .portfolio-icon").evaluate_all("(icons) => icons.map(icon => icon.dataset.icon)")
         assert len(names) == 30 and len(set(names)) == 30, names
+        assert page.locator(".portfolio-home .portfolio-icon").evaluate_all("(icons) => icons.every(i => {const r=i.getBoundingClientRect();return Math.abs(r.width-r.height)<=1 && i.getAttribute('preserveAspectRatio')==='xMidYMid meet'})")
+        for selector, section in (("#competencies", "competencies"), ("#planning-approach", "planning"), ("#tools-and-skills", "tools"), ("#about", "profile")):
+            page.locator(selector).screenshot(path=f"/tmp/aqui-public-{section}-{width}.png", animations="disabled")
         lead.locator("img").evaluate("(im) => im.decode()")
         lead.scroll_into_view_if_needed()
         lead.screenshot(path=f"/tmp/aqui-public-{width}.png", animations="disabled")

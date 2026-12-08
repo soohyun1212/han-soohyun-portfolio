@@ -22,3 +22,7 @@
 - IBM Plex Mono: https://github.com/google/fonts/tree/main/ofl/ibmplexmono — SIL Open Font License, `public/fonts/IBMPlexMono-LICENSE.txt`.
 
 프로젝트 및 프로필 이미지는 아직 제공되지 않았으므로 사용한 사진이나 생성 이미지가 없다.
+
+
+## Line icons
+Original Lucide SVG geometry (ISC / MIT license terms), pinned to [upstream commit e284334dbe0a2d4ec1d6656f829b9c86355b9d8a](https://github.com/lucide-icons/lucide/tree/e284334dbe0a2d4ec1d6656f829b9c86355b9d8a/icons). License text: [LUCIDE-LICENSE.txt](./LUCIDE-LICENSE.txt).

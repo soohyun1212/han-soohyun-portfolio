@@ -24,10 +24,18 @@ with tempfile.TemporaryDirectory() as temp:
             page.evaluate("document.fonts.ready")
             semantic_icons = page.locator(".portfolio-home .portfolio-icon")
             names = semantic_icons.evaluate_all("(icons) => icons.map(icon => icon.dataset.icon)")
-            paths = semantic_icons.evaluate_all("(icons) => icons.map(icon => icon.querySelector('path').getAttribute('d'))")
+            paths = semantic_icons.evaluate_all("(icons) => icons.map(icon => icon.innerHTML)")
             assert len(names) == 30, names
             assert len(names) == len(set(names)), names
             assert len(paths) == len(set(paths)), paths
+            boxes = semantic_icons.evaluate_all("""(icons) => icons.map(icon => {
+                const r = icon.getBoundingClientRect(), b = icon.getBBox();
+                return {name:icon.dataset.icon,w:r.width,h:r.height,x:b.x,y:b.y,bw:b.width,bh:b.height,ratio:icon.getAttribute('preserveAspectRatio')};
+            })""")
+            for b in boxes:
+                assert abs(b["w"]-b["h"]) <= 1, (width,b)
+                assert b["ratio"] == "xMidYMid meet", b
+                assert b["x"] >= 0 and b["y"] >= 0 and b["x"]+b["bw"] <= 24.05 and b["y"]+b["bh"] <= 24.05, b
             assert page.locator(".competency").count() == 6
             for card in page.locator(".competency").all():
                 number = card.locator(".competency-number").bounding_box()
