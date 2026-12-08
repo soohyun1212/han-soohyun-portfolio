@@ -27,9 +27,9 @@ const outcomes: Record<string,Outcome> = {
   hanatour:{
     headline:'숙박·항공 메뉴 진입 성공률을 모두 95%로 높였습니다.',
     outputs:[
-      {label:'추가 인터뷰',title:'5명 전원 이해',detail:'보험 항공+호텔의 상품 구성을 정확히 예상'},
+      {label:'레이블 검증 인터뷰',title:'5명 전원 이해',detail:'보험 항공+호텔의 상품 구성을 정확히 예상'},
       {label:'화면 비교 설문',title:'16명 전원 선택',detail:'국내·해외 전환 영역 개선안 v.2 선택'},
-      {label:'설계 산출물',title:'화면설계서',detail:'추가 검증 반영 · IA 및 운영 정의 구체화'},
+      {label:'설계 산출물',title:'화면설계서',detail:'사용자 검증 결과 반영 · IA 및 운영 정의 구체화'},
     ],
     stats:{title:'1·2차 사용성 평가 · 메뉴 진입 성공률',values:[{label:'숙박 기존',value:50},{label:'숙박 개선',value:95},{label:'항공 기존',value:85},{label:'항공 개선',value:95}],note:'동일 참가자 5명 · 보고서의 가중 성공 점수 기준',noteDetails:['평균 진입 시간','국내숙박 26초 → 5.2초','항공 10.8초 → 7초']},
     takeaway:'문제의 유형에 맞춰 평가 방법을 설계하고 개선 효과를 검증했습니다.',
