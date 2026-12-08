@@ -11,15 +11,15 @@ import evidenceData from '@/data/project-evidence.json';
 import type { EvidenceManifest } from '@/components/process-evidence';
 import './case-study.css';
 
-const sectionNames: Record<string, [string, string, string]> = {
-  aqui: ['보호자의 경험을 이해하는 과정', '돌봄과 이별을 잇는 서비스', '완성된 서비스'],
-  'medi-bridge': ['의료 이용의 어려움을 찾다', '병원 방문 전부터 진료 이후까지', '서비스 설계 결과'],
-  hanatour: ['여행 상품 탐색 과정 분석', '이용 목적에 맞는 탐색 구조', '개선 결과'],
-  'jeju-emergency': ['응급의료 정보와 사용자 분석', '이송 판단을 돕는 정보 설계', '제안 화면과 검증 계획'],
-  weverse: ['미디어 탐색 문제 검증', '카테고리와 필터 개선', '사용성 평가와 개선 결과'],
-  momoa: ['약속을 준비하는 사용자 경험', '약속에 필요한 핵심 기능', '서비스 설계 결과'],
-  'rocket-fresh': ['장보기 서비스와 사용자 분석', '장보기 흐름 개선', '서비스 개선안'],
-  kaywon: ['학교 웹사이트 이용 경험 분석', '정보 탐색과 학교 콘텐츠 개선', '웹사이트 개편안'],
+const sectionNames: Record<string, [string, string]> = {
+  aqui: ['보호자의 경험을 이해하는 과정', '돌봄과 이별을 잇는 서비스'],
+  'medi-bridge': ['의료 이용의 어려움을 찾다', '병원 방문 전부터 진료 이후까지'],
+  hanatour: ['여행 상품 탐색 과정 분석', '이용 목적에 맞는 탐색 구조'],
+  'jeju-emergency': ['응급의료 정보와 사용자 분석', '이송 판단을 돕는 정보 설계'],
+  weverse: ['미디어 탐색 문제 검증', '카테고리와 필터 개선'],
+  momoa: ['약속을 준비하는 사용자 경험', '약속에 필요한 핵심 기능'],
+  'rocket-fresh': ['장보기 서비스와 사용자 분석', '장보기 흐름 개선'],
+  kaywon: ['학교 웹사이트 이용 경험 분석', '정보 탐색과 학교 콘텐츠 개선'],
 };
 export const dynamicParams = false;
 export function generateStaticParams() { return projects.map(p => ({ slug: p.slug })); }
@@ -35,7 +35,7 @@ export default async function ProjectDetail({ params }: { params: Promise<{ slug
   if (!project) notFound();
   const ordered = [...featuredProjects, ...otherProjects];
   const index = ordered.findIndex(p => p.slug === slug);
-  const [processTitle, designTitle, resultTitle] = sectionNames[slug] ?? ['기획 과정', '설계 방향', '프로젝트 결과'];
+  const [processTitle, designTitle] = sectionNames[slug] ?? ['기획 과정', '설계 방향'];
   const evidence = (evidenceData as EvidenceManifest)[slug] ?? [];
   const documents = project.materials.filter(m => !!project.downloads?.[m]);
   return <div id="top" className="detail-page case-study"><Header detail/><main id="main">
@@ -72,7 +72,7 @@ export default async function ProjectDetail({ params }: { params: Promise<{ slug
           </article>)}</div>
         </section>
         <section className="case-chapter" id="result">
-          <div className="case-chapter-label"><h2>{resultTitle}</h2></div>
+          <div className="case-chapter-label"><h2>프로젝트 결과</h2></div>
           <div className="case-chapter-content"><p className="case-outcome">{project.result}</p><div className="case-learning"><h3>배운 점</h3><p>{project.reflection}</p></div></div>
         </section>
         {documents.length > 0 && <section className="case-chapter case-files" id="deliverables"><div className="case-chapter-label"><h2>프로젝트 자료</h2></div><div className="case-chapter-content case-file-links">{documents.map(m => <DownloadButton key={m} label={m} href={project.downloads?.[m]} className="deliverable-button"/>)}</div></section>}
