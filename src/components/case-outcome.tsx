@@ -25,7 +25,7 @@ const outcomes: Record<string,Outcome> = {
     takeaway:'사용자에게 필요한 도움과 서비스가 책임질 수 있는 범위를 함께 고려해야 했습니다.',
   },
   hanatour:{
-    headline:'숙박·항공 진입 성공률을 모두 95%로 높였습니다.',
+    headline:'숙박·항공 메뉴 진입 성공률을 모두 95%로 높였습니다.',
     outputs:[
       {label:'추가 인터뷰',title:'5명 전원 이해',detail:'보험 항공+호텔의 상품 구성을 정확히 예상'},
       {label:'화면 비교 설문',title:'16명 전원 선택',detail:'국내·해외 전환 영역 개선안 v.2 선택'},
@@ -95,7 +95,7 @@ export function CaseOutcome({slug, result}:{slug:string; result:string}) {
       </article>)}
     </div>
     {slug==='jeju-emergency' && <p className="outcome-context">데이터가 만료되거나 연계가 중단되는 상황까지 고려한 제안서입니다. 실제 구축 및 현장 검증은 완료하지 않았습니다.</p>}
-    {slug==='hanatour' && <p className="outcome-context">추가 검증 결과를 화면설계서에 반영했습니다. 실제 앱 출시 성과는 아닙니다.</p>}
+    {slug==='hanatour' && <p className="outcome-context">프로토타입을 활용한 사용성 평가 결과이며, 추가 검증 내용을 최종 화면설계서에 반영했습니다.</p>}
   </div>;
 }
 
