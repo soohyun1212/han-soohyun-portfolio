@@ -49,7 +49,20 @@ jobs:
           /tmp/portfolio-pdf-metadata/bin/python scripts/set-pdf-titles.py out/documents
           /tmp/portfolio-pdf-metadata/bin/python scripts/optimize-public-images.py out/images
       - name: Verify static export
-        run: test -f out/index.html && touch out/.nojekyll
+        run: |
+          test -f out/index.html && touch out/.nojekyll
+          /tmp/portfolio-pdf-metadata/bin/python - <<'PY'
+          import json
+          from pathlib import Path
+          manifest=json.loads(Path('src/data/project-evidence.json').read_text())
+          figures=[x for group in manifest['weverse'] for x in group]
+          assert len(figures)==5 and all(x['document']=='/documents/weverse-presentation.pdf' for x in figures)
+          assert all((Path('out')/x['image'].lstrip('/')).is_file() for x in figures)
+          assert all(x['page'] in [4,6,12,13,9] for x in figures)
+          home=Path('out/index.html').read_text()
+          assert 'planning-mark' in home and 'competency-mark' in home and 'portfolio-icon' in home
+          print('Verified: five Weverse presentation figures and homepage icon markup')
+          PY
       - uses: actions/upload-pages-artifact@v4
         with:
           path: out

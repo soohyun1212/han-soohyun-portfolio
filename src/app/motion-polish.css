@@ -65,3 +65,20 @@
 .portfolio-home .profile-basics dt { display:flex; align-items:center; gap:8px; }
 .portfolio-home .profile-basics dt .portfolio-icon { width:16px;height:16px;color:var(--coral); }
 @media(max-width:760px) { .portfolio-home .featured-project-grid { grid-template-columns:minmax(0,1fr); } .portfolio-home .featured-project-grid > .featured-card:first-child h3 { font-size:24px; } .portfolio-home .planning-mark .portfolio-icon { width:48px;height:48px; } .portfolio-home .competency-mark .portfolio-icon { width:32px;height:32px; } }
+
+/* Existing grid rules predate the icon wrappers; explicitly allocate their own track. */
+.portfolio-home .competency-grid .competency { grid-template-columns:minmax(0,1fr); grid-template-rows:auto auto auto; row-gap:0; }
+.portfolio-home .competency-grid .competency-mark { grid-column:1; grid-row:1; margin-bottom:18px; }
+.portfolio-home .competency-grid .competency h3,.portfolio-home .competency-grid .competency ul { grid-column:1; }
+.portfolio-home .competency-grid .competency h3 { grid-row:2; }
+.portfolio-home .competency-grid .competency ul { grid-row:3; }
+.portfolio-home .project-card .card-category-copy { display:flex; align-items:center; gap:8px; }
+.portfolio-home .project-card .card-category-copy .portfolio-icon { width:18px;height:18px;color:var(--coral); }
+.portfolio-home .profile-basics > div { grid-template-columns:minmax(94px,.35fr) minmax(0,1fr); }
+@media(max-width:760px) {
+ .portfolio-home .planning-grid article { display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;gap:14px; }
+ .portfolio-home .planning-grid article>* { grid-column:1; }
+ .portfolio-home .planning-grid .planning-mark { grid-row:1; }
+ .portfolio-home .planning-grid h3 { grid-row:2; }
+ .portfolio-home .planning-grid p { grid-row:3; }
+}

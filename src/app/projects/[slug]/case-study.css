@@ -166,3 +166,6 @@
 
 .case-study .case-meta dt,.case-study .case-awards-label { display:flex;align-items:center;gap:8px; }
 .case-study .case-meta dt .portfolio-icon,.case-study .case-awards-label .portfolio-icon { width:19px;height:19px;color:var(--coral); }
+
+.case-study .case-role-title,.case-study .case-design h3 { display:flex; align-items:center; gap:10px; }
+.case-study .case-role-title .portfolio-icon,.case-study .case-design h3 .portfolio-icon { width:19px;height:19px;color:var(--coral); }

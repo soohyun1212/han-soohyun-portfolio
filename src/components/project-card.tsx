@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Arrow } from './icons';
+import { Arrow, PortfolioIcon } from './icons';
 import { ImagePlaceholder } from './image-placeholder';
 import type { Project } from '@/data/projects';
 
@@ -15,7 +15,7 @@ export function ProjectCard({ project, featured = false }: { project: Project; f
   return <Link prefetch={false} href={`/projects/${project.slug}`} className={`project-card ${featured ? 'featured-card' : ''}`}>
     <ProjectCover project={project}/>
     <h3>{project.title}</h3>
-    <div className="card-category"><div className="card-category-copy"><span>{project.category}</span></div><Arrow diagonal/></div>
+    <div className="card-category"><div className="card-category-copy"><PortfolioIcon name={project.category === '신규 서비스 기획' ? 'layers' : 'target'}/><span>{project.category}</span></div><Arrow diagonal/></div>
     <p>{project.cardSummary}</p>
   </Link>;
 }

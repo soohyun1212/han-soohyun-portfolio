@@ -72,7 +72,7 @@ export default async function ProjectDetail({ params }: { params: Promise<{ slug
           <div className="case-chapter-label"><PortfolioIcon name="layers"/><h2>프로젝트 소개</h2></div>
           <div className="case-chapter-content">
             <p className="case-introduction">{project.overview}</p>
-            <h3 className="case-role-title">담당 업무</h3>
+            <h3 className="case-role-title"><PortfolioIcon name="users"/>담당 업무</h3>
             <div className="case-roles">{project.contributions.map(c => <article key={c.title}><h4>{c.title}</h4><p>{c.body}</p></article>)}</div>
           </div>
         </section>
@@ -83,7 +83,7 @@ export default async function ProjectDetail({ params }: { params: Promise<{ slug
         <section className="case-chapter" id="decisions">
           <div className="case-chapter-label"><PortfolioIcon name="network"/><h2>{designTitle}</h2></div>
           <div className="case-chapter-content case-design">{project.decisions.map(d => <article key={d.title}>
-            <h3>{d.title}</h3><p>{d.change}</p>
+            <h3><PortfolioIcon name="check"/>{d.title}</h3><p>{d.change}</p>
           </article>)}</div>
         </section>
         <div className="case-finale">
