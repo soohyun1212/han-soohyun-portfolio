@@ -6,13 +6,11 @@ the static Next.js build; unmatched stages remain text-only.
 """
 import json
 import re
-import io
-import base64
 import subprocess
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import fitz
-from PIL import Image, ImageDraw
+from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "public/images/evidence"
@@ -128,47 +126,49 @@ for slug, (filename, stages) in RULES.items():
                 for n, recognized in zip(missing, pool.map(ocr_title, inputs)):
                     titles[n] = recognized if usable(recognized) else titles[n]
             print(f"[evidence] {slug}: OCR used for {len(missing)} title areas")
-        used = set()
-        selected = []
-        previews = []
-        for stage, keywords in enumerate(stages, start=1):
+        # Reserve the best match for each stage before adding supporting pages.
+        # This prevents an early broad topic from taking every later stage's evidence.
+        ranked = []
+        for keywords in stages:
             candidates = []
             for n, title in titles.items():
-                if n in used:
-                    continue
                 score, matches = candidate_score(title, keywords)
                 if score > 0:
                     candidates.append((score, n, matches))
-            if not candidates:
-                print(f"[evidence] {slug} step {stage}: no matching heading; kept text only")
-                selected.append(None)
+            ranked.append(sorted(candidates, key=lambda row: (-row[0], row[1])))
+        used = set()
+        groups = [[] for _ in stages]
+        for i, candidates in enumerate(ranked):
+            best = next((row for row in candidates if row[1] not in used), None)
+            if best:
+                groups[i].append(best)
+                used.add(best[1])
+        for i, candidates in enumerate(ranked):
+            if not groups[i]:
                 continue
-            score, n, matches = max(candidates, key=lambda item: (item[0], -item[1]))
-            used.add(n)
-            page = doc[n]
-            scale = min(1.9, 1800 / max(page.rect.width, page.rect.height))
-            pix = page.get_pixmap(matrix=fitz.Matrix(scale, scale), colorspace=fitz.csRGB, alpha=False)
-            img = Image.frombytes("RGB", (pix.width, pix.height), pix.samples)
-            name = f"{slug}-{stage:02d}.webp"
-            img.save(OUT / name, "WEBP", quality=88, method=4)
-            selected.append({"image": f"/images/evidence/{name}", "document": f"/documents/{filename}", "page": n+1, "width": pix.width, "height": pix.height})
-            print(f"[evidence] {slug} step {stage}: PDF page {n+1}; matched {', '.join(matches)}; title: {' '.join(titles[n].split())[:180]}")
-            thumb = img.copy()
-            thumb.thumbnail((560, 315))
-            previews.append((stage, n+1, thumb))
+            for row in candidates:
+                if len(groups[i]) >= 3:
+                    break
+                if row[1] in used or row[0] < max(20, groups[i][0][0] * .40):
+                    continue
+                # Prefer pages whose best topic is the current stage.
+                if any(other != i and candidate_score(titles[row[1]], stages[other])[0] > row[0] for other in range(len(stages))):
+                    continue
+                groups[i].append(row)
+                used.add(row[1])
+        selected = []
+        for stage, group in enumerate(groups, start=1):
+            images = []
+            for j, (score, n, matches) in enumerate(group, start=1):
+                page = doc[n]
+                scale = min(1.9, 1800 / max(page.rect.width, page.rect.height))
+                pix = page.get_pixmap(matrix=fitz.Matrix(scale, scale), colorspace=fitz.csRGB, alpha=False)
+                img = Image.frombytes("RGB", (pix.width, pix.height), pix.samples)
+                name = f"{slug}-{stage:02d}-{j:02d}.webp"
+                img.save(OUT / name, "WEBP", quality=86, method=4)
+                images.append({"image": f"/images/evidence/{name}", "document": f"/documents/{filename}", "page": n+1, "width": pix.width, "height": pix.height})
+                print(f"[evidence] {slug} step {stage}, image {j}: PDF page {n+1}; matched {', '.join(matches)}; title: {' '.join(titles[n].split())[:180]}")
+            selected.append(images)
         manifest[slug] = selected
-        # One compact contact sheet for visual QA, not part of the public website.
-        if previews:
-            sheet = Image.new("RGB", (1120, 700), "white")
-            draw = ImageDraw.Draw(sheet)
-            for i, (stage, n, thumb) in enumerate(previews):
-                x, y = (i % 2) * 560, (i // 2) * 350
-                draw.text((x+6, y+5), f"Step {stage} / PDF {n}", fill="black")
-                sheet.paste(thumb, (x, y+23))
-            buf = io.BytesIO()
-            sheet.save(buf, format="JPEG", quality=60)
-            encoded = base64.b64encode(buf.getvalue()).decode("ascii")
-            for i in range(0, len(encoded), 3500):
-                print(f"[preview:{slug}:{i//3500:03d}] {encoded[i:i+3500]}")
 (ROOT / "src/data/project-evidence.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-print(f"[evidence] Generated {sum(item is not None for items in manifest.values() for item in items)} original PDF page images.")
+print(f"[evidence] Generated {sum(len(group) for groups in manifest.values() for group in groups)} original PDF page images.")
