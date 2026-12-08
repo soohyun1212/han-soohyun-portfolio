@@ -107,6 +107,6 @@ export default async function ProjectDetail({ params }: { params: Promise<{ slug
       </div>
       </div>
     </div>
-    <nav className="project-pagination page-wrap" aria-label="프로젝트 이동">{index>0 ? <Link prefetch={false} href={`/projects/${ordered[index-1].slug}`}><span>← 이전 프로젝트</span><strong>{ordered[index-1].name}</strong></Link> : <span className="pagination-disabled" aria-disabled="true">← 이전 프로젝트</span>}<Link className="project-list-link" href="/#projects">프로젝트 목록<span>↗</span></Link>{index<ordered.length-1 ? <Link prefetch={false} className="next-project" href={`/projects/${ordered[index+1].slug}`}><span>다음 프로젝트 →</span><strong>{ordered[index+1].name}</strong></Link> : <span className="pagination-disabled">다음 프로젝트 →</span>}</nav>
+    <nav className="project-pagination page-wrap" aria-label="프로젝트 이동">{index>0 ? <Link prefetch={false} href={`/projects/${ordered[index-1].slug}`}><span>← 이전 프로젝트</span><strong>{ordered[index-1].name}</strong></Link> : <span aria-hidden="true"/>}<Link className="project-list-link" href="/#projects">프로젝트 목록<span>↗</span></Link>{index<ordered.length-1 ? <Link prefetch={false} className="next-project" href={`/projects/${ordered[index+1].slug}`}><span>다음 프로젝트 →</span><strong>{ordered[index+1].name}</strong></Link> : <span aria-hidden="true"/>}</nav>
   </main><div className="detail-footer page-wrap"><Footer detail/></div></div>;
 }
