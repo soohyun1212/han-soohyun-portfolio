@@ -1,6 +1,6 @@
 type Visual = { heading: string; groups: { label: string; items: string[] }[] };
 const visuals: Record<string,Visual> = {
- aqui: {heading:'사별 전후를 잇는 서비스 구조',groups:[{label:'사별 전',items:['돌봄 기록','필요한 정보']},{label:'기록 연결',items:['케어로그','아카이브']},{label:'사별 후',items:['에필로그','기록 다시 보기']}]},
+ aqui: {heading:'반려동물 상태에 따른 메뉴 변화',groups:[{label:'함께 생활 중',items:['홈 · 케어로그','아카이브 · 마이']},{label:'이별 날짜 저장',items:['기존 돌봄 기록 유지','사별 후 화면으로 전환']},{label:'이별한 이후',items:['홈 · 에필로그','아카이브 · 마이']}]},
  'medi-bridge': {heading:'진료 전·중·후 이용 흐름',groups:[{label:'진료 전',items:['증상 기반 병원 추천','번역 문진표','예상 비용 안내']},{label:'진료 중',items:['진료 과정 가시화','진료 내용 번역']},{label:'진료 후',items:['복약 안내','재방문']}]},
  hanatour: {heading:'여행 상품 탐색 구조의 개선 방향',groups:[{label:'탐색 진입',items:['국내·해외 구분']},{label:'여행 목적',items:['여행 유형별 그룹','레이블 정리']},{label:'상품 탐색',items:['홈·카테고리','목적에 맞는 상품 탐색']}]},
  'jeju-emergency': {heading:'이송 판단에 필요한 정보 구조',groups:[{label:'제주 전체',items:['응급의료 현황','중증응급질환 현황']},{label:'의료기관',items:['기관 상세','인근 의료기관 비교']},{label:'데이터 신뢰',items:['출처·갱신 시각','데이터 만료 경고']}]},
