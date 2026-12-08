@@ -1,6 +1,7 @@
 'use client';
 import { Fragment, useRef, useState } from 'react';
 import { withBasePath } from '@/lib/site-path';
+import { StatChart } from './stat-chart';
 
 export type Evidence = { image: string; document: string; page: number; width: number; height: number; heading?: string; source?: 'web' };
 export type EvidenceStage = Evidence | Evidence[] | null;
@@ -32,12 +33,10 @@ function Emphasis({text, phrases}:{text:string;phrases:string[]}) {
 }
 
 function CareSurvey() {
-  return <figure className="process-survey" aria-label="보호자 64명 대상 설문 결과">
-    <figcaption>보호자 64명 대상 설문조사</figcaption>
-    {[{label:'집에서 할 수 있는 돌봄 방법',value:65.6},{label:'장례 절차 및 업체 정보',value:12.5}].map((item,i)=><div className="process-survey-row" key={item.label}>
-      <span>{item.label}</span><div className="process-survey-track"><span style={{width:item.value+'%'}} className={i===0?'process-survey-accent':''}/></div><strong>{item.value}%</strong>
-    </div>)}
-  </figure>;
+  return <StatChart context="survey" title="보호자 64명 대상 설문조사" values={[
+    {label:'집에서 할 수 있는 돌봄 방법',value:65.6,accent:true},
+    {label:'장례 절차 및 업체 정보',value:12.5},
+  ]}/>;
 }
 
 export function ProcessEvidence({ slug = '', steps, evidence, gallery = [] }: { slug?: string; steps: { title: string; body: string }[]; evidence: EvidenceStage[]; gallery?: Evidence[] }) {

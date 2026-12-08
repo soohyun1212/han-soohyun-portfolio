@@ -1,3 +1,5 @@
+import { StatChart } from './stat-chart';
+
 type Stat = {label:string; value:number; unit?:string};
 type Outcome = {
   headline:string; outputs:{label:string; title:string; detail:string}[];
@@ -86,13 +88,7 @@ export function CaseOutcome({slug, result}:{slug:string; result:string}) {
   if (!item) return <p className="case-outcome">{result}</p>;
   return <div className="outcome-editorial">
     <h3 className="outcome-headline">{item.headline}</h3>
-    {item.stats && <figure className="outcome-stats">
-      <figcaption>{item.stats.title}</figcaption>
-      {item.stats.values.map((stat,i)=><div className="outcome-stat" key={stat.label}>
-        <span>{stat.label}</span><div className="outcome-track"><div className={((i===item.stats!.values.length-1 && slug==='weverse') || (slug==='hanatour' && i%2===1))?'outcome-bar outcome-bar-accent':'outcome-bar'} style={{width:stat.value+'%'}}/></div><strong>{stat.value}{stat.unit??'%'}</strong>
-      </div>)}
-      <p className="outcome-stat-note">{item.stats.note}</p>
-    </figure>}
+    {item.stats && <StatChart title={item.stats.title} note={item.stats.note} values={item.stats.values.map((stat,i)=>({...stat,accent:slug==='weverse'?i===item.stats!.values.length-1:slug==='hanatour'&&i%2===1}))}/>}
     <div className="outcome-output-list" data-count={item.outputs.length}>
       {item.outputs.map(output=><article className="outcome-output" key={output.title}>
         <span className="outcome-output-label">{output.label}</span><h4>{output.title}</h4><p>{output.detail}</p>
