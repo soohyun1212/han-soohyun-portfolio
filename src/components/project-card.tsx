@@ -15,7 +15,7 @@ export function ProjectCard({ project, featured = false }: { project: Project; f
   return <Link prefetch={false} href={`/projects/${project.slug}`} className={`project-card ${featured ? 'featured-card' : ''}`}>
     <ProjectCover project={project}/>
     <h3>{project.title}</h3>
-    <div className="card-category"><div className="card-category-copy"><span>{project.category}</span>{!!project.awards?.length && <ul className="card-honors" aria-label="수상 및 선정 내역">{project.awards.map(a => <li key={a.name}><span>{a.name}</span><strong>{a.distinction}</strong></li>)}</ul>}</div><Arrow diagonal/></div>
+    <div className="card-category"><div className="card-category-copy"><span>{project.category}</span></div><Arrow diagonal/></div>
     <p>{project.cardSummary}</p>
   </Link>;
 }
