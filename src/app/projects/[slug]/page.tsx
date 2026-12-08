@@ -46,7 +46,7 @@ export default async function ProjectDetail({ params }: { params: Promise<{ slug
           <p className="case-category">{project.category}</p>
           <h1>{project.title}</h1>
           <p className="case-summary">{project.summary}</p>
-          {slug === 'aqui' && <a className="case-external" href="https://yaeichemil.github.io/aqui/" target="_blank" rel="noreferrer">웹 쇼잉 보기 ↗</a>}
+          {slug === 'aqui' && <a className="case-external" href="https://yaeichemil.github.io/aqui/" target="_blank" rel="noreferrer">서비스 소개 웹사이트 보기 ↗</a>}
         </div>
         <div className="case-hero-media"><ProjectCover project={project} large/></div>
       </header>
