@@ -13,7 +13,7 @@ import type { EvidenceManifest } from '@/components/process-evidence';
 import './case-study.css';
 
 const sectionNames: Record<string, [string, string]> = {
-  aqui: ['보호자의 경험을 이해하는 과정', '돌봄과 이별을 잇는 서비스'],
+  aqui: ['보호자의 경험을 이해하는 과정', '마지막 돌봄부터 사별 이후까지 이어지는 서비스'],
   'medi-bridge': ['의료 이용의 어려움을 찾다', '병원 방문 전부터 진료 이후까지'],
   hanatour: ['여행 상품 탐색 과정 분석', '이용 목적에 맞는 탐색 구조'],
   'jeju-emergency': ['응급의료 정보와 사용자 분석', '이송 판단을 돕는 정보 설계'],
