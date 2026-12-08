@@ -184,6 +184,9 @@ with tempfile.TemporaryDirectory() as temp:
             assert page.locator(".evidence-dialog[open]").count() == 0, slug
             for img in images.all():
                 assert img.evaluate("(im) => { im.loading='eager'; return im.decode().then(()=>im.naturalWidth>0,()=>false); }"), slug
+            if slug == "momoa":
+                assert page.locator('#process .evidence-step').nth(3).locator('a[href$="#page=57"]').count() == 1
+                assert page.locator('#process a[href$="#page=67"]').count() == 0
             if slug == "weverse":
                 assert images.count() == 5
                 assert all("weverse-presentation.pdf#page=" in a.get_attribute("href") for a in page.locator("#process .evidence-figure figcaption a").all())
