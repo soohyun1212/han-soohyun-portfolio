@@ -594,3 +594,15 @@ body { font-size: 16px; }
   .evidence-step-number, .evidence-figure figcaption { font-size: 12px; }
   .evidence-figure { margin-top: 18px; }
 }
+
+/* Keep the image and its explanation together, rather than stacking giant slides. */
+.detail-page .evidence-step { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.65fr); align-items: start; gap: 28px; padding-block: 30px; }
+.detail-page .evidence-step:not(:has(.evidence-figure)) { grid-template-columns: 1fr; }
+.detail-page .evidence-step-copy h3 { font-size: clamp(19px, 1.5vw, 24px); }
+.detail-page .evidence-step-copy p { font-size: 16px; }
+.detail-page .evidence-figure { margin: 0; min-width: 0; }
+.detail-page .evidence-figure figcaption { font-size: 12px; }
+@media (max-width: 1000px) {
+  .detail-page .evidence-step { grid-template-columns: 1fr; gap: 18px; }
+  .detail-page .evidence-step-copy p { font-size: 15px; }
+}

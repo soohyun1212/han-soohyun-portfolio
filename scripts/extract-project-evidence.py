@@ -6,9 +6,13 @@ the static Next.js build; unmatched stages remain text-only.
 """
 import json
 import re
+import io
+import base64
+import subprocess
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import fitz
-from PIL import Image
+from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "public/images/evidence"
@@ -61,53 +65,82 @@ RULES = {
 def norm(text):
     return re.sub(r"[^0-9a-z가-힣]", "", text.lower())
 
-def read_page(page):
-    text = page.get_text("text")
-    lines = [line.strip() for line in text.splitlines() if line.strip()]
-    # Prefer the visible top area and early text lines, not incidental body matches.
-    top = page.get_text("text", clip=fitz.Rect(0, 0, page.rect.width, page.rect.height * .34))
-    heading = norm(top + " " + " ".join(lines[:8]))
-    return norm(text), heading, lines
+def title_text(page):
+    rect = page.rect
+    blocks = page.get_text("dict", clip=fitz.Rect(0, 0, rect.width, rect.height * .40))["blocks"]
+    rows = []
+    for block in blocks:
+        for line in block.get("lines", []):
+            spans = line.get("spans", [])
+            txt = "".join(span["text"] for span in spans).strip()
+            if txt:
+                size = max((span["size"] for span in spans), default=0)
+                rows.append((size, txt))
+    rows.sort(key=lambda row: -row[0])
+    return " ".join(txt for size, txt in rows[:8])
+
+def ocr_title(data):
+    try:
+        return subprocess.run(["tesseract", "stdin", "stdout", "-l", "kor+eng", "--psm", "11"],
+                              input=data, capture_output=True, timeout=18, check=True).stdout.decode("utf-8", "replace")
+    except (OSError, subprocess.SubprocessError):
+        return ""
+
+def usable(title):
+    return len(re.findall(r"[가-힣]", title)) >= 4
+
+def candidate_score(title, keywords):
+    compact = norm(title)
+    if not compact or any(term in compact[:35] for term in ("목차", "contents", "index", "tableofcontents")):
+        return (0, [])
+    matches = []
+    score = 0
+    for j, word in enumerate(keywords):
+        term = norm(word)
+        hit = bool(re.search(r"\b" + re.escape(word) + r"\b", title, re.I)) if len(term) <= 2 and term.isascii() else term in compact
+        if hit:
+            matches.append(word)
+            score += 12 + max(0, 7-j)*3 + min(len(term), 12)
+    # A single exact topic is useful, a dense list of unrelated headings is not.
+    if len(title) > 250:
+        score *= .65
+    return score, matches
 
 manifest = {}
 for slug, (filename, stages) in RULES.items():
     source = ROOT / "public/documents" / filename
     with fitz.open(source) as doc:
-        pages = []
-        for n in range(1, len(doc)):
-            page = doc[n]
-            text, heading, lines = read_page(page)
-            if len(text) < 12 or ("목차" in heading[:20]) or ("tableofcontents" in heading[:40]):
-                continue
-            pages.append((n, text, heading, lines))
+        # Exclude cover and contents, including English/unlabelled tables of contents.
+        titles = {n: title_text(doc[n]) for n in range(2, len(doc))}
+        # Outlined/vector Korean text is not machine-readable in some originals.
+        # OCR only where text extraction fails, using one upper-page raster per page.
+        missing = [n for n, t in titles.items() if not usable(t)]
+        if len(missing) > len(titles) * .55:
+            # Render sequentially (PyMuPDF page objects are not thread-safe).
+            inputs = []
+            for n in missing:
+                page = doc[n]
+                rect = page.rect
+                clip = fitz.Rect(0, 0, rect.width, rect.height * .40)
+                scale = 1450 / max(1, rect.width)
+                inputs.append(page.get_pixmap(matrix=fitz.Matrix(scale, scale), clip=clip, colorspace=fitz.csGRAY, alpha=False).tobytes("png"))
+            with ThreadPoolExecutor(max_workers=4) as pool:
+                for n, recognized in zip(missing, pool.map(ocr_title, inputs)):
+                    titles[n] = recognized if usable(recognized) else titles[n]
+            print(f"[evidence] {slug}: OCR used for {len(missing)} title areas")
         used = set()
         selected = []
+        previews = []
         for stage, keywords in enumerate(stages, start=1):
             candidates = []
-            for n, text, heading, lines in pages:
+            for n, title in titles.items():
                 if n in used:
                     continue
-                matches = []
-                score = 0
-                for j, word in enumerate(keywords):
-                    term = norm(word)
-                    if not term:
-                        continue
-                    # Short Latin acronyms require a standalone match.
-                    if len(term) <= 2 and term.isascii():
-                        if not re.search(r"\b" + re.escape(word) + r"\b", " ".join(lines[:12]), re.I):
-                            continue
-                        in_heading = True
-                    else:
-                        in_heading = term in heading
-                        if not in_heading:
-                            continue
-                    matches.append(word)
-                    score += 12 + max(0, 5-j)*2 + min(len(term), 9)
-                if matches:
+                score, matches = candidate_score(title, keywords)
+                if score > 0:
                     candidates.append((score, n, matches))
             if not candidates:
-                print(f"[evidence] {slug} step {stage}: no confidently matching text; kept text only")
+                print(f"[evidence] {slug} step {stage}: no matching heading; kept text only")
                 selected.append(None)
                 continue
             score, n, matches = max(candidates, key=lambda item: (item[0], -item[1]))
@@ -119,7 +152,23 @@ for slug, (filename, stages) in RULES.items():
             name = f"{slug}-{stage:02d}.webp"
             img.save(OUT / name, "WEBP", quality=88, method=4)
             selected.append({"image": f"/images/evidence/{name}", "document": f"/documents/{filename}", "page": n+1, "width": pix.width, "height": pix.height})
-            print(f"[evidence] {slug} step {stage}: PDF page {n+1}; matched {', '.join(matches)}")
+            print(f"[evidence] {slug} step {stage}: PDF page {n+1}; matched {', '.join(matches)}; title: {' '.join(titles[n].split())[:180]}")
+            thumb = img.copy()
+            thumb.thumbnail((560, 315))
+            previews.append((stage, n+1, thumb))
         manifest[slug] = selected
+        # One compact contact sheet for visual QA, not part of the public website.
+        if previews:
+            sheet = Image.new("RGB", (1120, 700), "white")
+            draw = ImageDraw.Draw(sheet)
+            for i, (stage, n, thumb) in enumerate(previews):
+                x, y = (i % 2) * 560, (i // 2) * 350
+                draw.text((x+6, y+5), f"Step {stage} / PDF {n}", fill="black")
+                sheet.paste(thumb, (x, y+23))
+            buf = io.BytesIO()
+            sheet.save(buf, format="JPEG", quality=60)
+            encoded = base64.b64encode(buf.getvalue()).decode("ascii")
+            for i in range(0, len(encoded), 3500):
+                print(f"[preview:{slug}:{i//3500:03d}] {encoded[i:i+3500]}")
 (ROOT / "src/data/project-evidence.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 print(f"[evidence] Generated {sum(item is not None for items in manifest.values() for item in items)} original PDF page images.")
