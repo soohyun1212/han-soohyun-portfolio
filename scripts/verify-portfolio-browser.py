@@ -156,11 +156,11 @@ with tempfile.TemporaryDirectory() as temp:
             for row in page.locator("#overview .case-roles article").all():
                 assert row.evaluate("(el)=>parseFloat(getComputedStyle(el).borderBottomWidth)") >= 1, slug
             if slug == "medi-bridge":
-                assert page.locator(".medical-journey-stage").count() == 3
-                assert page.locator(".medical-journey-stage li").count() == 8
+                assert page.locator("#process .evidence-step").nth(2).locator('a[href$="#page=57"]').count() == 1
+                assert page.locator('#process a[href$="#page=43"]').count() == 0
+                assert page.locator("#process .evidence-step").nth(3).locator('a[href$="#page=77"]').count() == 1
                 assert "타운워칭" not in page.locator("main").inner_text()
                 assert "타운왓칭" in page.locator("#process").inner_text()
-                assert page.locator(".medical-journey-heading a").get_attribute("href").endswith("#page=43")
             for img in images.all():
                 assert img.evaluate("(im) => { im.loading='eager'; return im.decode().then(()=>im.naturalWidth>0,()=>false); }"), slug
             if slug == "weverse":
