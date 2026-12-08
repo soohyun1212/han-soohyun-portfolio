@@ -267,7 +267,8 @@
       "제안서"
     ],
     "downloads": {
-      "발표자료": "/documents/jeju-emergency-presentation.pdf"
+      "발표자료": "/documents/jeju-emergency-presentation.pdf",
+      "제안서": "/documents/jeju-emergency-proposal.download.json"
     },
     "award": false,
     "overview": "구급대원은 병상 현황을 확인하고도 실제로 환자를 받을 수 있는지 병원에 다시 전화해야 합니다. 기존 화면에서는 병상 정보가 언제 갱신됐는지, 수용불가 메시지가 언제까지 유효한지 알기 어려웠기 때문입니다. 실제 제안요청서(RFP)를 바탕으로 제주 6개 응급의료기관의 병상·인력·혼잡도와 수용 제한 정보를 함께 확인하는 상황판을 제안했습니다. 수업에서 진행한 모의 제안 프로젝트입니다.",
