@@ -10,7 +10,7 @@ export function StatChart({title,values,note,noteDetails,context='result'}:{
   const survey=context==='survey';
   const figure=useRef<HTMLElement>(null);
   const [elapsed,setElapsed]=useState<number|null>(null);
-  const duration=850, stagger=90;
+  const duration=1250, stagger=120;
   const count=values.length;
   useEffect(()=>{
     const el=figure.current;
@@ -18,11 +18,11 @@ export function StatChart({title,values,note,noteDetails,context='result'}:{
     const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
     if(motion.matches) return;
     let frame=0;
+    let played=false;
     const total=duration+Math.max(0,count-1)*stagger;
-    const observer=new IntersectionObserver(entries=>{
-      if(!entries.some(entry=>entry.isIntersecting)) return;
-      observer.disconnect();
-      if(motion.matches) return;
+    function play(){
+      played=true;
+      cancelAnimationFrame(frame);
       setElapsed(0);
       let start:number|undefined;
       function tick(now:number) {
@@ -32,11 +32,30 @@ export function StatChart({title,values,note,noteDetails,context='result'}:{
         if(time<total) frame=requestAnimationFrame(tick);
       }
       frame=requestAnimationFrame(tick);
-    },{threshold:0.12});
+    }
+    const observer=new IntersectionObserver(entries=>{
+      for(const entry of entries){
+        if(motion.matches){cancelAnimationFrame(frame);setElapsed(null);continue;}
+        if(!entry.isIntersecting){
+          // Reset only after the whole chart leaves the viewport.
+          cancelAnimationFrame(frame);
+          played=false;
+          setElapsed(0);
+        } else if(!played && entry.intersectionRatio>=0.45) {
+          play();
+        }
+      }
+    },{threshold:[0,0.45]});
     observer.observe(el);
-    function stop(){if(motion.matches){observer.disconnect();cancelAnimationFrame(frame);setElapsed(null);}}
-    motion.addEventListener('change',stop);
-    return ()=>{observer.disconnect();cancelAnimationFrame(frame);motion.removeEventListener('change',stop);};
+    function onMotion(){
+      cancelAnimationFrame(frame);
+      played=false;
+      setElapsed(null);
+      observer.disconnect();
+      if(!motion.matches) observer.observe(el);
+    }
+    motion.addEventListener('change',onMotion);
+    return ()=>{observer.disconnect();cancelAnimationFrame(frame);motion.removeEventListener('change',onMotion);};
   },[count]);
   function progress(i:number){
     if(elapsed===null) return 1;
