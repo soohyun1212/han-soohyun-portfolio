@@ -1,0 +1,45 @@
+name: PDF visual audit
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/pdf-visual-audit.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        pdf: [aqui-planning-and-wireframes, hanatour-report-and-wireframes, jeju-emergency-presentation, weverse-report-and-wireframes, momoa-planning, kaywon-renewal-report, rocket-fresh-report, medi-bridge-plan-and-wireframes]
+    steps:
+      - uses: actions/checkout@v6
+      - run: node scripts/prepare-pdfs.mjs
+      - run: python3 -m venv /tmp/audit && /tmp/audit/bin/pip install --quiet PyMuPDF==1.26.5 Pillow==11.3.0
+      - name: Render original PDF pages for visual inspection
+        env:
+          PDF_NAME: ${{ matrix.pdf }}
+        run: |
+          /tmp/audit/bin/python - <<'PY'
+          import os, io, base64, fitz
+          from PIL import Image, ImageDraw
+          name=os.environ['PDF_NAME']
+          with fitz.open('public/documents/'+name+'.pdf') as doc:
+              print('PAGECOUNT',len(doc),flush=True)
+              for start in range(0,len(doc),12):
+                  canvas=Image.new('RGB',(1320,960),'#e5e5e5')
+                  draw=ImageDraw.Draw(canvas)
+                  for i in range(start,min(start+12,len(doc))):
+                      p=doc[i]; z=min(420/p.rect.width,210/p.rect.height)
+                      pix=p.get_pixmap(matrix=fitz.Matrix(z,z),colorspace=fitz.csRGB,alpha=False)
+                      im=Image.frombytes('RGB',(pix.width,pix.height),pix.samples)
+                      x=(i-start)%3*440; y=(i-start)//3*240
+                      draw.text((x+8,y+5),str(i+1),fill='black')
+                      canvas.paste(im,(x+(440-im.width)//2,y+24))
+                  buf=io.BytesIO(); canvas.save(buf,format='JPEG',quality=68,optimize=True)
+                  s=base64.b64encode(buf.getvalue()).decode()
+                  print('SHEET_START',start+1,flush=True)
+                  for k in range(0,len(s),1500): print('SHEET_DATA '+s[k:k+1500],flush=True)
+                  print('SHEET_END',flush=True)
+          PY
