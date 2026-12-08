@@ -1,0 +1,36 @@
+"""Check the deployed public page with a fresh browser and record actual screenshots."""
+import time
+from playwright.sync_api import sync_playwright
+
+URL = "https://soohyun1212.github.io/han-soohyun-portfolio/"
+with sync_playwright() as p:
+    browser = p.chromium.launch()
+    for width in (1920, 1440, 1024, 390):
+        context = browser.new_context(viewport={"width":width,"height":900}, reduced_motion="reduce")
+        page = context.new_page()
+        for attempt in range(8):
+            page.goto(URL + "?layout-check=" + str(time.time_ns()), wait_until="networkidle", timeout=45000)
+            lead = page.locator('[data-layout="aqui-side-by-side-v2"]')
+            if lead.count() == 1:
+                break
+            time.sleep(5)
+        assert lead.count() == 1, "Public URL is not serving the new Aqui component"
+        page.evaluate("document.fonts.ready")
+        lead.locator("img").evaluate("(im) => im.decode()")
+        lead.scroll_into_view_if_needed()
+        lead.screenshot(path=f"/tmp/aqui-public-{width}.png", animations="disabled")
+        cover = lead.locator(":scope > .project-cover").bounding_box()
+        copy = lead.locator(":scope > .aqui-feature-copy").bounding_box()
+        title = lead.locator("h3").bounding_box()
+        desc = lead.locator("p").bounding_box()
+        assert cover and copy and title and desc
+        if width > 850:
+            assert cover["x"] + cover["width"] <= copy["x"] - 12, (width, cover, copy)
+            assert abs(title["x"] - desc["x"]) <= 2, (width, title, desc)
+        else:
+            assert cover["y"] + cover["height"] <= copy["y"], (width, cover, copy)
+        assert lead.locator("p").evaluate("(el) => getComputedStyle(el).textIndent") == "0px"
+        assert page.locator(".featured-project-grid > .featured-card").first.get_attribute("data-layout") == "aqui-side-by-side-v2"
+        print(f"Published Aqui layout verified at {width}px: cover={cover}, copy={copy}", flush=True)
+        context.close()
+    browser.close()

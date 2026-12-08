@@ -18,7 +18,7 @@ with tempfile.TemporaryDirectory() as temp:
         browser = p.chromium.launch()
         context = browser.new_context(reduced_motion="reduce", permissions=["clipboard-read", "clipboard-write"])
         page = context.new_page()
-        for width in (1920, 1024, 390):
+        for width in (1920, 1440, 1024, 390):
             page.set_viewport_size({"width": width, "height": 1080 if width > 1000 else 844})
             page.goto(origin + BASE, wait_until="networkidle")
             page.evaluate("document.fonts.ready")
@@ -34,6 +34,9 @@ with tempfile.TemporaryDirectory() as temp:
             assert cards.count() == 3
             lead = cards.first
             assert "/aqui" in lead.get_attribute("href")
+            assert lead.get_attribute("data-layout") == "aqui-side-by-side-v2"
+            assert lead.locator(":scope > .aqui-feature-copy").count() == 1
+            assert lead.locator(":scope > .project-cover").count() == 1
             assert any("/hanatour" in c.get_attribute("href") for c in cards.all())
             cover = lead.locator(".project-cover").bounding_box()
             heading = lead.locator("h3").bounding_box()
