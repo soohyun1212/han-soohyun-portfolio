@@ -175,22 +175,17 @@ html:has(.case-study) { scroll-padding-top:calc(var(--portfolio-header-height,76
 
 /* Results read as an editorial spread, not a wall of prose or a generic card panel. */
 .case-study .case-reading-grid #result,.case-study .case-reading-grid #reflection { gap:clamp(20px,2vw,30px); }
-.case-study .outcome-editorial { display:grid; gap:clamp(22px,3vw,36px); }
-.case-study .outcome-headline { max-width:32em; margin:0; font-size:clamp(23px,2.4vw,35px); font-weight:600; line-height:1.45; letter-spacing:-.045em; word-break:keep-all; }
+.case-study .outcome-editorial { display:grid; gap:clamp(18px,2vw,26px); }
+.case-study .outcome-headline { max-width:32em; margin:0; font-size:clamp(19px,1.6vw,24px); font-weight:600; line-height:1.5; letter-spacing:-.045em; word-break:keep-all; }
 .case-study .outcome-output-list { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); border-block:1px solid var(--line); }
 .case-study .outcome-output-list[data-count="2"] { grid-template-columns:repeat(2,minmax(0,1fr)); }
 .case-study .outcome-output { min-width:0; padding:20px 20px 24px 0; }
 .case-study .outcome-output + .outcome-output { border-left:1px solid var(--line); padding-left:20px; }
 .case-study .outcome-output:last-child { padding-right:0; }
 .case-study .outcome-output-label { display:block; color:var(--coral); font-weight:600; font-size:13px; line-height:1.5; margin-bottom:12px; }
-.case-study .outcome-output h4 { font-size:clamp(17px,1.65vw,23px); font-weight:650; line-height:1.4; letter-spacing:-.03em; margin:0 0 8px; word-break:keep-all; }
+.case-study .outcome-output h4 { font-size:clamp(17px,1.35vw,20px); font-weight:650; line-height:1.4; letter-spacing:-.03em; margin:0 0 8px; word-break:keep-all; }
 .case-study .outcome-output p { font-size:14px; line-height:1.7; color:var(--muted); word-break:keep-all; }
 .case-study .outcome-context { max-width:54em; color:var(--muted); font-size:clamp(15px,1.2vw,17px); }
-.case-study .outcome-preview { margin:0; min-width:0; max-width:760px; }
-.case-study .outcome-preview > a { display:block; border:1px solid var(--line); background:#fff; }
-.case-study .outcome-preview img { display:block; width:100%; height:auto; max-height:none; }
-.case-study .outcome-preview figcaption { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:8px; font-size:13px; color:var(--muted); margin-top:10px; }
-.case-study .outcome-preview figcaption a { color:var(--ink); }
 .case-study .outcome-stats { margin:0; padding:24px 0 8px; border-top:1px solid var(--ink); max-width:720px; display:grid; gap:15px; }
 .case-study .outcome-stats figcaption { margin:0 0 5px; font-size:14px; font-weight:600; }
 .case-study .outcome-stat { display:grid; grid-template-columns:minmax(96px,122px) minmax(0,1fr) 64px; gap:14px; align-items:center; }
@@ -201,10 +196,10 @@ html:has(.case-study) { scroll-padding-top:calc(var(--portfolio-header-height,76
 .case-study .outcome-bar-accent { background:var(--coral); }
 .case-study .outcome-stat:last-of-type:has(.outcome-bar-accent) strong { color:var(--coral); }
 .case-study .outcome-stat-note { font-size:13px; color:var(--muted); margin:3px 0 0; }
-.case-study .reflection-editorial { display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); gap:clamp(24px,4vw,56px); align-items:start; }
-.case-study .reflection-takeaway { margin:0; padding:0 0 0 18px; border-left:3px solid var(--coral); font-size:clamp(20px,2vw,29px); line-height:1.55; letter-spacing:-.04em; font-weight:600; word-break:keep-all; }
+.case-study .reflection-editorial { display:grid; grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr); gap:clamp(24px,3vw,40px); align-items:start; }
+.case-study .reflection-takeaway { margin:0; padding:0 0 0 14px; border-left:2px solid var(--coral); font-size:clamp(17px,1.35vw,20px); line-height:1.65; letter-spacing:-.025em; font-weight:600; word-break:keep-all; }
 .case-study .reflection-body { min-width:0; }
-.case-study .reflection-body > p { font-size:clamp(15px,1.2vw,17px); line-height:1.9; }
+.case-study .reflection-body > p { font-size:clamp(15px,1.15vw,17px); line-height:1.8; }
 .case-study .reflection-next { margin-top:22px; border-top:1px solid var(--line); padding-top:16px; }
 .case-study .reflection-next h4 { font-size:14px; margin:0 0 8px; font-weight:650; }
 .case-study .reflection-next p { color:var(--muted); font-size:14px; }
@@ -216,4 +211,14 @@ html:has(.case-study) { scroll-padding-top:calc(var(--portfolio-header-height,76
   .case-study .reflection-editorial { grid-template-columns:minmax(0,1fr); gap:19px; }
   .case-study .outcome-stat { grid-template-columns:minmax(74px,90px) minmax(0,1fr) 48px; gap:9px; }
   .case-study .outcome-stat > span { font-size:12px; }
+}
+
+/* Keep closing-section hierarchy compact and consistent at wide desktop sizes. */
+.case-study .case-reading-grid #result,.case-study .case-reading-grid #reflection { padding-block:clamp(36px,4vw,56px); gap:22px; }
+.case-study :is(#result,#reflection) .case-chapter-label h2 { font-size:clamp(24px,2vw,30px); line-height:1.4; }
+.case-study #result .outcome-context { max-width:none; margin:0; font-size:16px; line-height:1.8; }
+.case-study #reflection .reflection-body > p { margin:0; }
+@media(max-width:760px) {
+  .case-study .case-reading-grid #result,.case-study .case-reading-grid #reflection { padding-block:34px; gap:18px; }
+  .case-study #result .outcome-context { font-size:15px; }
 }

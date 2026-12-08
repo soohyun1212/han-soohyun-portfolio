@@ -1,10 +1,7 @@
-import type { EvidenceStage, Evidence } from './process-evidence';
-import { withBasePath } from '@/lib/site-path';
-
 type Stat = {label:string; value:number; unit?:string};
 type Outcome = {
   headline:string; outputs:{label:string; title:string; detail:string}[];
-  takeaway:string; next?:string; stats?:{title:string; values:Stat[]; note:string}; preview?:boolean;
+  takeaway:string; next?:string; stats?:{title:string; values:Stat[]; note:string};
 };
 const outcomes: Record<string,Outcome> = {
   'medi-bridge': {
@@ -15,7 +12,6 @@ const outcomes: Record<string,Outcome> = {
       {label:'최종 산출물',title:'모바일 화면설계서',detail:'주요 기능별 화면 구성 및 동작 설계'},
     ],
     takeaway:'언어 장벽만 해결해서는 의료 이용의 어려움을 해소할 수 없었습니다.',
-    preview:true,
   },
   aqui:{
     headline:'돌봄 기록에서 이별 이후의 추억까지 이어지는 경험을 설계했습니다.',
@@ -25,7 +21,6 @@ const outcomes: Record<string,Outcome> = {
       {label:'전시 경험',title:'참여형 아카이브',detail:'실제 보호자의 반려동물 기록을 전시장에 배치'},
     ],
     takeaway:'사용자에게 필요한 도움과 서비스가 책임질 수 있는 범위를 함께 고려해야 했습니다.',
-    preview:true,
   },
   hanatour:{
     headline:'탐색 구조를 개선한 뒤에도 메뉴의 의미를 전달하는 과제가 남았습니다.',
@@ -46,7 +41,6 @@ const outcomes: Record<string,Outcome> = {
     ],
     takeaway:'응급의료 정보는 보기 쉬운 것뿐 아니라 판단 근거로 신뢰할 수 있어야 했습니다.',
     next:'갱신 지연과 데이터 만료 표시가 실제 이송 판단에 미치는 영향을 현장에서 확인할 필요가 있습니다.',
-    preview:true,
   },
   weverse:{
     headline:'동일한 미디어 탐색 과업에서 성공률을 55%에서 92%로 높였습니다.',
@@ -65,7 +59,6 @@ const outcomes: Record<string,Outcome> = {
       {label:'핵심 경험 03',title:'친구 도착 현황',detail:'서로의 상태를 확인하며 함께 준비'},
     ],
     takeaway:'기능의 개수보다 사용자가 필요한 시점에 필요한 정보를 제공하는 것이 중요했습니다.',
-    preview:true,
   },
   'rocket-fresh':{
     headline:'시간이 부족한 사용자가 장보기 목적에 맞춰 상품을 탐색하도록 설계했습니다.',
@@ -75,7 +68,6 @@ const outcomes: Record<string,Outcome> = {
       {label:'최종 산출물',title:'3개 기기별 스토리보드',detail:'PC · 태블릿 · 모바일'},
     ],
     takeaway:'사용자 정의는 정보 구조와 콘텐츠의 우선순위까지 이어져야 했습니다.',
-    preview:true,
   },
   kaywon:{
     headline:'재학생의 정보 탐색과 입시생의 학교 이해를 모두 고려한 화면을 설계했습니다.',
@@ -85,19 +77,12 @@ const outcomes: Record<string,Outcome> = {
       {label:'최종 산출물',title:'기기별 화면설계서',detail:'PC · 태블릿 · 모바일'},
     ],
     takeaway:'시각적인 변화보다 방문 목적과 콘텐츠의 역할을 먼저 정의해야 했습니다.',
-    preview:true,
   },
 };
 
-function lastEvidence(evidence: EvidenceStage[]): Evidence | undefined {
-  const last = evidence[evidence.length - 1];
-  return Array.isArray(last) ? last[last.length - 1] : last ?? undefined;
-}
-
-export function CaseOutcome({slug, result, evidence}:{slug:string; result:string; evidence:EvidenceStage[]}) {
+export function CaseOutcome({slug, result}:{slug:string; result:string}) {
   const item=outcomes[slug];
   if (!item) return <p className="case-outcome">{result}</p>;
-  const preview=item.preview ? lastEvidence(evidence) : undefined;
   return <div className="outcome-editorial">
     <h3 className="outcome-headline">{item.headline}</h3>
     {item.stats && <figure className="outcome-stats">
@@ -113,12 +98,6 @@ export function CaseOutcome({slug, result, evidence}:{slug:string; result:string
       </article>)}
     </div>
     <p className="outcome-context">{result}</p>
-    {preview && <figure className="outcome-preview">
-      <a href={preview.source==='web'?preview.document:withBasePath(preview.document)+'#page='+preview.page} target="_blank" rel="noreferrer">
-        <img src={withBasePath(preview.image)} width={preview.width} height={preview.height} loading="lazy" decoding="async" alt={preview.heading??'최종 기획 산출물'}/>
-      </a>
-      <figcaption><span>{preview.heading??'최종 기획 산출물'}</span><a href={preview.source==='web'?preview.document:withBasePath(preview.document)+'#page='+preview.page} target="_blank" rel="noreferrer">원본 보기 ↗</a></figcaption>
-    </figure>}
   </div>;
 }
 

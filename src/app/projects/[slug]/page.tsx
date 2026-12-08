@@ -93,7 +93,7 @@ export default async function ProjectDetail({ params }: { params: Promise<{ slug
           <section className="case-chapter" id="result">
             <div className="case-chapter-label"><h2>프로젝트 결과</h2></div>
             <div className="case-chapter-content">
-              <CaseOutcome slug={slug} result={project.result} evidence={evidence}/>
+              <CaseOutcome slug={slug} result={project.result}/>
             </div>
           </section>
           <section className="case-chapter" id="reflection">

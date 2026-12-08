@@ -21,6 +21,11 @@ with sync_playwright() as p:
         assert page.locator(".portfolio-home .portfolio-icon").evaluate_all("(icons) => icons.every(i => {const r=i.getBoundingClientRect();return Math.abs(r.width-r.height)<=1 && i.getAttribute('preserveAspectRatio')==='xMidYMid meet'})")
         for selector, section in (("#competencies", "competencies"), ("#planning-approach", "planning"), ("#tools-and-skills", "tools"), ("#about", "profile")):
             page.locator(selector).screenshot(path=f"/tmp/aqui-public-{section}-{width}.png", animations="disabled")
+        project_icons=page.locator(".featured-project-grid .portfolio-icon, .all-project-grid .portfolio-icon")
+        assert project_icons.count() == 8
+        assert project_icons.evaluate_all("""icons => icons.every(i => { const r=i.getBoundingClientRect(), b=i.getBBox(); return Math.abs(r.width-r.height)<1 && r.width>=16 && b.x>=0 && b.y>=0 && b.x+b.width<=24.05 && b.y+b.height<=24.05; })""")
+        print("Eight project icons verified: "+str(project_icons.evaluate_all("icons=>icons.map(i=>i.dataset.icon)")),flush=True)
+        page.locator("#projects").screenshot(path=f"/tmp/aqui-public-project-icons-{width}.png",animations="disabled")
         lead.locator("img").evaluate("(im) => im.decode()")
         lead.scroll_into_view_if_needed()
         lead.screenshot(path=f"/tmp/aqui-public-{width}.png", animations="disabled")
@@ -41,5 +46,10 @@ with sync_playwright() as p:
         assert lead.locator("p").evaluate("(el) => getComputedStyle(el).textIndent") == "0px"
         assert page.locator(".featured-project-grid > .featured-card").first.get_attribute("data-layout") == "aqui-side-by-side-v2"
         print(f"Published Aqui layout verified at {width}px: cover={cover}, copy={copy}", flush=True)
+        page.goto(URL+"projects/aqui/?layout-check="+str(time.time_ns()),wait_until="networkidle")
+        assert page.locator("#result img").count()==0
+        assert page.locator("#reflection .reflection-takeaway").evaluate("(el)=>parseFloat(getComputedStyle(el).fontSize)")<=20.1
+        page.locator("#result").screenshot(path=f"/tmp/aqui-public-result-{width}.png",animations="disabled")
+        page.locator("#reflection").screenshot(path=f"/tmp/aqui-public-reflection-{width}.png",animations="disabled")
         context.close()
     browser.close()

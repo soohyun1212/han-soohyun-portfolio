@@ -106,9 +106,9 @@ with tempfile.TemporaryDirectory() as temp:
             assert page.locator("#reflection .reflection-takeaway").count() == 1, slug
             if slug in ("hanatour", "weverse"):
                 assert page.locator("#result .outcome-stat").count() >= 2, slug
-            else:
-                assert page.locator("#result .outcome-preview img").count() == 1, slug
-                assert page.locator("#result .outcome-preview img").evaluate("(im) => { im.loading='eager'; return im.decode().then(()=>im.naturalWidth>0,()=>false); }"), slug
+            assert page.locator("#result img").count() == 0, slug
+            assert page.locator("#reflection .reflection-takeaway").evaluate("(el)=>parseFloat(getComputedStyle(el).fontSize)") <= 20.1, slug
+            assert page.locator("#result .outcome-headline").evaluate("(el)=>parseFloat(getComputedStyle(el).fontSize)") <= 24.1, slug
             assert page.locator(".case-article > #deliverables").count() == 1
             for width in (1440, 390):
                 page.set_viewport_size({"width": width, "height": 900})
