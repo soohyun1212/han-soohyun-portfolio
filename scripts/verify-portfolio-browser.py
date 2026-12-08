@@ -101,7 +101,12 @@ with tempfile.TemporaryDirectory() as temp:
             assert page.locator(".case-lead h1").count() == 1
             assert page.locator(".case-study .portfolio-icon").count() == 0, slug
             assert page.locator(".case-finale").count() == 0, slug
-            assert page.locator("#decisions .case-decision-columns").count() >= 1, slug
+            decisions = page.locator("#decisions .case-decision")
+            assert decisions.count() >= 1, slug
+            for row in decisions.all():
+                assert row.locator(".decision-reason").count() == 1
+                assert row.locator(".decision-response").count() == 1
+                assert row.locator("h3").evaluate("(el)=>parseFloat(getComputedStyle(el).fontSize)") <= 21.1
             assert page.locator(".case-article > #result").count() == 1
             assert page.locator(".case-article > #reflection").count() == 1
             assert page.locator("#result .outcome-headline").count() == 1, slug
@@ -119,6 +124,17 @@ with tempfile.TemporaryDirectory() as temp:
                 page.wait_for_function("document.querySelector('.case-jump-nav a[href=\"#decisions\"]').getAttribute('aria-current') === 'location'")
                 page.wait_for_function("document.querySelector('#decisions h2').getBoundingClientRect().top >= document.querySelector('.site-header').getBoundingClientRect().bottom - 1")
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), (slug, width)
+                for row in decisions.all():
+                    heading = row.locator(".case-decision-title").bounding_box()
+                    body = row.locator(".case-decision-columns").bounding_box()
+                    reason = row.locator(".decision-reason").bounding_box()
+                    response = row.locator(".decision-response").bounding_box()
+                    assert heading and body and reason and response, (slug,width)
+                    assert response["y"] >= reason["y"] + reason["height"] + 12, (slug,width)
+                    if width > 760:
+                        assert body["x"] >= heading["x"] + heading["width"] + 24, (slug,width)
+                    else:
+                        assert body["y"] >= heading["y"] + heading["height"] + 14, (slug,width)
             for step in page.locator("#process .evidence-step:has(.evidence-gallery)").all():
                 copy = step.locator(".evidence-step-copy").bounding_box()
                 gallery = step.locator(".evidence-gallery").bounding_box()

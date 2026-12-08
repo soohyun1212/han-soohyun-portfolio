@@ -58,6 +58,8 @@ with sync_playwright() as p:
         assert page.locator("#process .process-survey-row").count()==2
         page.locator("#process .evidence-step").nth(0).screenshot(path=f"/tmp/aqui-public-survey-{width}.png",animations="disabled")
         page.locator("#process .evidence-step").nth(1).screenshot(path=f"/tmp/aqui-public-process-{width}.png",animations="disabled")
+        assert page.locator("#decisions .decision-response").count() >= 1
+        page.locator("#decisions").screenshot(path=f"/tmp/aqui-public-decisions-{width}.png",animations="disabled")
         page.locator("#result").screenshot(path=f"/tmp/aqui-public-result-{width}.png",animations="disabled")
         page.locator("#reflection").screenshot(path=f"/tmp/aqui-public-reflection-{width}.png",animations="disabled")
         context.close()

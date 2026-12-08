@@ -85,8 +85,8 @@ export default async function ProjectDetail({ params }: { params: Promise<{ slug
           <div className="case-chapter-content case-design">{project.decisions.map((d,i) => <article className="case-decision" key={d.title}>
             <div className="case-decision-title"><span className="case-decision-index" aria-hidden="true">{String(i+1).padStart(2,'0')}</span><h3>{d.title}</h3></div>
             <div className="case-decision-columns">
-              <div><h4>기획 근거</h4><p>{d.evidence}</p></div>
-              <div><h4>설계에 반영한 내용</h4><p>{d.change}</p></div>
+              <div className="decision-reason"><h4>기획 근거</h4><p>{d.evidence}</p></div>
+              <div className="decision-response"><h4>설계 반영</h4><p>{d.change}</p></div>
             </div>
           </article>)}</div>
         </section>
