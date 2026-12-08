@@ -14,10 +14,18 @@ manifest = {}
 for slug, spec in specs.items():
     stages = []
     used = set()
-    with fitz.open(ROOT / "public/documents" / spec["file"]) as doc:
+    document = ROOT / "public/documents" / spec["file"]
+    latest = ROOT / "public/documents" / "aqui-latest.pdf"
+    if slug == "aqui" and latest.exists():
+        # Preserve the existing download URL; the new report adds its index on page 2.
+        import shutil
+        shutil.copyfile(latest, document)
+    with fitz.open(document) as doc:
+        offset = 1 if slug == "aqui" and len(doc) == 83 else 0
         for stage, entries in enumerate(reviewed[slug]):
             items = []
             for n, label in entries:
+                n += offset
                 assert 1 <= n <= len(doc) and n not in used, (slug, n)
                 p = doc[n-1]
                 z = min(3, 2400 / max(p.rect.width, p.rect.height))
