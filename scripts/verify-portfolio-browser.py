@@ -1,5 +1,4 @@
 """Browser regression checks on the actual static export, before deploying."""
-import contextlib
 import functools
 import http.server
 from pathlib import Path
@@ -47,7 +46,15 @@ with tempfile.TemporaryDirectory() as temp:
                 assert cover["y"] + cover["height"] <= heading["y"] + 2
             assert lead.locator("p").evaluate("(el) => getComputedStyle(el).textIndent") == "0px"
             assert page.locator(".copy-status").count() == 0
-            assert page.locator(".all-project-grid .project-card").count() == 5
+            other = page.locator(".all-project-grid .project-card")
+            assert other.count() == 5
+            hrefs = [card.get_attribute("href") for card in other.all()]
+            jeju = next(i for i, href in enumerate(hrefs) if "/jeju-emergency" in href)
+            weverse = next(i for i, href in enumerate(hrefs) if "/weverse" in href)
+            assert abs(jeju - weverse) == 1
+            assert not set(hrefs).intersection(card.get_attribute("href") for card in cards.all())
+            assert not any("," in title for title in page.locator(".project-card h3").all_text_contents())
+            assert page.locator(".project-card .card-honors").count() == 0
             print(f"Home layout verified at {width}px", flush=True)
         dialogs = []
         def on_dialog(dialog):
@@ -55,7 +62,8 @@ with tempfile.TemporaryDirectory() as temp:
             dialog.accept()
         page.on("dialog", on_dialog)
         for button, label in zip(page.locator(".contact-action").all(), ("이메일 주소", "전화번호")):
-            button.click()
+            with page.expect_event("dialog", timeout=10000):
+                button.click()
             assert dialogs[-1] == ("alert", label + " 복사 완료"), dialogs
         assert len(dialogs) == 2
         print("Both clipboard actions produce native browser alerts", flush=True)
