@@ -3,7 +3,7 @@ import { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 
 // Only animate elements that are actually present in the current layouts.
-const revealSelectors = '.portfolio-home .section-header, .portfolio-home .project-card, .portfolio-home .competency, .portfolio-home .planning-grid article, .case-study .case-chapter-label, .case-study .case-roles article, .case-study .evidence-step-copy, .case-study .evidence-figure, .case-study .case-design article, .case-study .case-learning';
+const revealSelectors = '.portfolio-home .section-header, .portfolio-home .project-card, .portfolio-home .competency-grid, .portfolio-home .planning-grid, .portfolio-home .tools-table, .portfolio-home .profile-grid, .portfolio-home .profile-history, .portfolio-home .contact-grid, .portfolio-home .contact-invitation, .case-study .case-chapter-label, .case-study .case-roles article, .case-study .evidence-step-copy, .case-study .evidence-figure, .case-study .case-design article, .case-study .case-learning';
 
 export function PortfolioInteractions() {
   const pathname = usePathname();
@@ -23,7 +23,7 @@ export function PortfolioInteractions() {
     if (hero) {
       ['.hero-topline', '.hero-masthead', '.hero-copy', '.hero-anatomy'].forEach((selector, i) => {
         const el = hero.querySelector(selector);
-        if (el) play(el, [{opacity:.35,transform:'translateY(16px)'},{opacity:1,transform:'translateY(0)'}], {duration:620,delay:i*65,easing:'cubic-bezier(.22,1,.36,1)'});
+        if (el) play(el, selector==='.hero-masthead' ? [{clipPath:'inset(0 100% 0 0)',opacity:.65},{clipPath:'inset(0 0% 0 0)',opacity:1}] : [{opacity:0,transform:'translateY(22px)'},{opacity:1,transform:'translateY(0)'}], {duration:760,delay:i*95,fill:'backwards',easing:'cubic-bezier(.22,1,.36,1)'});
       });
     }
     if (lead) {
@@ -37,7 +37,27 @@ export function PortfolioInteractions() {
       for (const { target, isIntersecting } of entries) {
         if (!isIntersecting) continue;
         observer?.unobserve(target);
-        play(target, [{ opacity: 0.5, transform: 'translateY(20px)' }, { opacity: 1, transform: 'translateY(0)' }], { duration: 560, delay:Math.min(index++,3)*45, easing: 'cubic-bezier(.22,1,.36,1)' });
+        const easing='cubic-bezier(.22,1,.36,1)';
+        if (target.matches('.planning-grid,.competency-grid,.tools-table')) {
+          Array.from(target.children).forEach((card,i)=>{
+            const delay=i*130;
+            play(card,[{opacity:0,transform:'translateY(30px)'},{opacity:1,transform:'translateY(0)'}],{duration:620,delay,fill:'backwards',easing});
+            const number=card.querySelector('.planning-number,.competency-number,.tool-number');
+            if(number) play(number,[{clipPath:'inset(100% 0 0 0)',transform:'translateY(24px)'},{clipPath:'inset(0 0 0 0)',transform:'translateY(0)'}],{duration:680,delay:delay+70,fill:'backwards',easing});
+            const icon=card.querySelector('.portfolio-icon');
+            if(icon) play(icon,[{opacity:0,transform:'scale(.65) rotate(-14deg)'},{opacity:1,transform:'scale(1) rotate(0deg)'}],{duration:640,delay:delay+180,fill:'backwards',easing});
+            const heading=card.querySelector('h3'), body=card.querySelector('p,ul');
+            if(heading) play(heading,[{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'translateY(0)'}],{duration:530,delay:delay+140,fill:'backwards',easing});
+            if(body) play(body,[{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'translateY(0)'}],{duration:510,delay:delay+230,fill:'backwards',easing});
+          });
+        } else if(target.matches('.section-header')) {
+          const kicker=target.querySelector('.section-kicker'), title=target.querySelector('h2'), copy=target.querySelector('p');
+          if(kicker) play(kicker,[{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'translateY(0)'}],{duration:450,easing});
+          if(title) play(title,[{opacity:0,clipPath:'inset(0 0 100% 0)',transform:'translateY(24px)'},{opacity:1,clipPath:'inset(0 0 0 0)',transform:'translateY(0)'}],{duration:760,delay:80,fill:'backwards',easing});
+          if(copy) play(copy,[{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'translateY(0)'}],{duration:520,delay:240,fill:'backwards',easing});
+        } else {
+          play(target,[{opacity:.15,transform:'translateY(24px)'},{opacity:1,transform:'translateY(0)'}],{duration:620,delay:Math.min(index++,3)*75,fill:'backwards',easing});
+        }
       }
     }, { threshold: 0.08 }) : null;
     function register() {
