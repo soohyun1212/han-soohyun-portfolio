@@ -46,9 +46,6 @@ jobs:
       - run: npm run build
       - name: Set readable Korean PDF titles in published files
         run: |
-          /tmp/portfolio-pdf-metadata/bin/python -m pip install --quiet playwright==1.56.0
-          /tmp/portfolio-pdf-metadata/bin/python -m playwright install chromium
-          /tmp/portfolio-pdf-metadata/bin/python scripts/prepare-personal-pdf.py
           /tmp/portfolio-pdf-metadata/bin/python scripts/set-pdf-titles.py out/documents
           /tmp/portfolio-pdf-metadata/bin/python scripts/optimize-public-images.py out/images
       - name: Verify static export
