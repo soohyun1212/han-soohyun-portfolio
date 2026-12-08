@@ -11,6 +11,6 @@ export type Project = {
 export const projects: Project[] = projectData;
 
 // Featured projects are listed only in the featured section.
-const featuredSlugs = ['aqui', 'medi-bridge', 'weverse'];
+const featuredSlugs = ['aqui', 'medi-bridge', 'hanatour'];
 export const featuredProjects = featuredSlugs.flatMap(slug => projects.filter(p => p.slug === slug));
 export const otherProjects = projects.filter(p => !featuredSlugs.includes(p.slug));
