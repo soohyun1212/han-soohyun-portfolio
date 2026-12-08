@@ -30,6 +30,25 @@ function Emphasis({text, phrases}:{text:string;phrases:string[]}) {
   });
   return <>{chunks}{text.slice(cursor)}</>;
 }
+
+const medicalJourney = [
+  {label:'진료 전', functions:['증상 기반 병원 추천','번역 문진표 작성','예상 비용 안내']},
+  {label:'진료 중', functions:['내 진료 일정 확인','진료 과정 가시화','번역하기']},
+  {label:'진료 후', functions:['진료 내용 번역본 확인','QR 복약 안내']},
+];
+
+function MedicalJourney({source}:{source?:string}) {
+  return <figure className="medical-journey" aria-label="진료 전후의 핵심 기능 8가지">
+    <figcaption className="medical-journey-heading"><span>진료 전후의 핵심 기능 8가지</span>{source && <a href={source} target="_blank" rel="noreferrer">원본 ↗</a>}</figcaption>
+    <div className="medical-journey-grid">
+      {medicalJourney.map((stage,i)=><div className="medical-journey-stage" key={stage.label}>
+        <h4><span aria-hidden="true">{String(i+1).padStart(2,'0')}</span>{stage.label}</h4>
+        <ul>{stage.functions.map(name=><li key={name}>{name}</li>)}</ul>
+      </div>)}
+    </div>
+  </figure>;
+}
+
 function CareSurvey() {
   return <figure className="process-survey" aria-label="보호자 64명 대상 설문 결과">
     <figcaption>보호자 64명 대상 설문조사</figcaption>
@@ -49,7 +68,7 @@ export function ProcessEvidence({ slug = '', steps, evidence, gallery = [] }: { 
     return (Array.isArray(stage) ? stage : stage ? [stage] : []).filter(item => !failed.includes(item.image));
   });
   const standalone = [...gallery].sort((a,b) => a.page - b.page).filter(item => !failed.includes(item.image));
-  const all = [...groups.flat(), ...standalone];
+  const all = [...groups.flatMap((items,i)=>slug==='medi-bridge' && i===2 ? [] : items), ...standalone];
   const sourceUrl = (item: Evidence) => item.source === 'web' ? item.document : withBasePath(item.document) + '#page=' + item.page;
   const sourceLabel = (item: Evidence) => item.source === 'web' ? '웹사이트 캡처' : 'PDF ' + item.page + '쪽';
   const active = selected ? all.findIndex(item => item.image === selected.image) : -1;
@@ -66,6 +85,7 @@ export function ProcessEvidence({ slug = '', steps, evidence, gallery = [] }: { 
     <div className="evidence-process">
       {steps.map((step, i) => {
         const items = groups[i];
+        const medical = slug==='medi-bridge' && i===2;
         const art=editorial[slug];
         const layout=items.length===1 && art?.side.includes(i) ? 'side' : items.length===2 && art?.pair.includes(i) ? 'pair' : 'full';
         const survey=slug==='aqui' && i===0;
@@ -77,7 +97,8 @@ export function ProcessEvidence({ slug = '', steps, evidence, gallery = [] }: { 
             {survey && <CareSurvey/>}
             <p><Emphasis text={body} phrases={art?.emphasis[i]??[]}/></p>
           </div>
-          {items.length > 0 && <div className="evidence-gallery" data-count={items.length}>
+          {medical && <MedicalJourney source={items[0] ? sourceUrl(items[0]) : undefined}/>}
+          {!medical && items.length > 0 && <div className="evidence-gallery" data-count={items.length}>
             {items.map((item, j) => <figure className="evidence-figure" key={item.image}>
               <button className="evidence-image-button" type="button" aria-label={step.title + ' 자료 ' + (j + 1) + ' 확대 보기'} onClick={e => show(item, e.currentTarget)}>
                 <img src={withBasePath(item.image)} width={item.width} height={item.height} alt={(item.heading || step.title) + ' · ' + sourceLabel(item)} loading="lazy" decoding="async" onError={() => setFailed(old => [...old, item.image])}/>

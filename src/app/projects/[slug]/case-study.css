@@ -310,3 +310,29 @@ html:has(.case-study) { scroll-padding-top:calc(var(--portfolio-header-height,76
   .case-study #decisions .case-decision-title { display:flex; align-items:baseline; gap:10px; }
   .case-study #decisions .case-decision-columns { gap:16px; }
 }
+
+/* Subtle row dividers; preserve the existing overview columns and typography. */
+.case-study #overview .case-roles { gap:0; border-top:1px solid var(--line); }
+.case-study #overview .case-roles article { padding:18px 0; border-bottom:1px solid var(--line); }
+.case-study #overview .case-role-title { margin-bottom:14px; }
+/* MEDI-BRIDGE: eight original feature names, read directly instead of a large slide. */
+.case-study #process .medical-journey { margin:0; border-top:1px solid var(--ink); }
+.case-study #process .medical-journey-heading { display:flex; align-items:baseline; justify-content:space-between; gap:12px; padding:13px 0; font-size:13px; color:var(--muted); border-bottom:1px solid var(--line); }
+.case-study #process .medical-journey-heading a { flex:none; color:var(--muted); }
+.case-study #process .medical-journey-heading a:hover { color:var(--coral); }
+.case-study #process .medical-journey-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); border-bottom:1px solid var(--line); }
+.case-study #process .medical-journey-stage { min-width:0; padding:22px clamp(12px,2vw,24px) 24px; }
+.case-study #process .medical-journey-stage:first-child { padding-left:0; }
+.case-study #process .medical-journey-stage:last-child { padding-right:0; }
+.case-study #process .medical-journey-stage + .medical-journey-stage { border-left:1px solid var(--line); }
+.case-study #process .medical-journey-stage h4 { display:flex; align-items:baseline; gap:9px; margin:0 0 16px; font-size:18px; line-height:1.5; font-weight:600; }
+.case-study #process .medical-journey-stage h4 span { color:var(--coral); font-size:12px; font-variant-numeric:tabular-nums; }
+.case-study #process .medical-journey-stage ul { display:grid; gap:9px; margin:0; padding:0; list-style:none; }
+.case-study #process .medical-journey-stage li { font-size:15px; line-height:1.7; color:var(--muted); word-break:keep-all; overflow-wrap:anywhere; }
+@media(max-width:760px) {
+  .case-study #overview .case-roles article { padding:15px 0; }
+  .case-study #process .medical-journey-grid { grid-template-columns:minmax(0,1fr); }
+  .case-study #process .medical-journey-stage { padding:18px 0; }
+  .case-study #process .medical-journey-stage + .medical-journey-stage { border-left:0; border-top:1px solid var(--line); }
+  .case-study #process .medical-journey-stage h4 { margin-bottom:10px; }
+}

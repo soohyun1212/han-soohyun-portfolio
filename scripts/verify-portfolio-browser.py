@@ -146,6 +146,14 @@ with tempfile.TemporaryDirectory() as temp:
                 assert "12.5%" in page.locator("#process .process-survey").inner_text()
             images = page.locator("#process .evidence-figure img")
             assert images.count() >= 4, slug
+            for row in page.locator("#overview .case-roles article").all():
+                assert row.evaluate("(el)=>parseFloat(getComputedStyle(el).borderBottomWidth)") >= 1, slug
+            if slug == "medi-bridge":
+                assert page.locator(".medical-journey-stage").count() == 3
+                assert page.locator(".medical-journey-stage li").count() == 8
+                assert "타운워칭" not in page.locator("main").inner_text()
+                assert "타운왓칭" in page.locator("#process").inner_text()
+                assert page.locator(".medical-journey-heading a").get_attribute("href").endswith("#page=43")
             for img in images.all():
                 assert img.evaluate("(im) => { im.loading='eager'; return im.decode().then(()=>im.naturalWidth>0,()=>false); }"), slug
             if slug == "weverse":
