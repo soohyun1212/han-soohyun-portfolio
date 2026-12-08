@@ -3,7 +3,7 @@ import { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 
 // Only animate elements that are actually present in the current layouts.
-const revealSelectors = '.portfolio-home .section-header, .portfolio-home .project-card, .portfolio-home .aqui-feature, .portfolio-home .competency-grid, .portfolio-home .planning-grid, .portfolio-home .tools-table, .portfolio-home .profile-grid, .portfolio-home .profile-history, .portfolio-home .contact-grid, .portfolio-home .contact-invitation, .case-study .case-chapter-label, .case-study .case-roles article, .case-study .evidence-step-copy, .case-study .evidence-figure, .case-study .case-design article, .case-study #result .case-chapter-content, .case-study #reflection .case-chapter-content, .case-study #deliverables .case-chapter-content';
+const revealSelectors = '.portfolio-home .section-header, .portfolio-home .project-card, .portfolio-home .aqui-feature, .portfolio-home .competency-grid, .portfolio-home .planning-grid, .portfolio-home .tools-table, .portfolio-home .profile-grid, .portfolio-home .profile-history, .portfolio-home .contact-grid, .portfolio-home .contact-invitation, .case-study .case-chapter-label, .case-study .case-roles article, .case-study .evidence-step-copy, .case-study .evidence-figure, .case-study .case-design article, .case-study .outcome-headline, .case-study .outcome-output, .case-study .outcome-stats, .case-study .outcome-preview, .case-study .reflection-takeaway, .case-study .reflection-body, .case-study #deliverables .case-chapter-content';
 
 export function PortfolioInteractions() {
   const pathname = usePathname();

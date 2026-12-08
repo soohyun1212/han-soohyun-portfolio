@@ -6,7 +6,7 @@ import { Header, Footer } from '@/components/site-chrome';
 import { ProjectCover } from '@/components/project-card';
 import { MetadataList } from '@/components/metadata-list';
 import { DownloadButton } from '@/components/download-button';
-import { Arrow } from '@/components/icons';
+import { CaseOutcome, CaseReflection } from '@/components/case-outcome';
 import { ProcessEvidence } from '@/components/process-evidence';
 import evidenceData from '@/data/project-evidence.json';
 import type { EvidenceManifest } from '@/components/process-evidence';
@@ -93,13 +93,12 @@ export default async function ProjectDetail({ params }: { params: Promise<{ slug
           <section className="case-chapter" id="result">
             <div className="case-chapter-label"><h2>프로젝트 결과</h2></div>
             <div className="case-chapter-content">
-              {slug === 'weverse' && <div className="case-result-metric"><div><span>1차 UT 성공률</span><strong>55%</strong></div><Arrow/><div><span>2차 UT 성공률</span><strong>92%</strong></div></div>}
-              <p className="case-outcome">{project.result}</p>
+              <CaseOutcome slug={slug} result={project.result} evidence={evidence}/>
             </div>
           </section>
           <section className="case-chapter" id="reflection">
             <div className="case-chapter-label"><h2>프로젝트 회고</h2></div>
-            <div className="case-chapter-content"><p>{project.reflection}</p></div>
+            <div className="case-chapter-content"><CaseReflection slug={slug} reflection={project.reflection}/></div>
           </section>
           {documents.length > 0 && <section className="case-chapter case-files" id="deliverables">
             <div className="case-chapter-label"><h2>프로젝트 자료</h2></div>
