@@ -27,11 +27,11 @@ def content_ok(page, title, body):
     if any(x in norm(body[:120]) for x in ("목차","tableofcontents","contents")):
         return False
     # Avoid almost-empty section dividers even when their title matches.
-    area=page.rect.get_area()
+    area=abs(page.rect)
     imgs=page.get_image_info()
-    substantial=[i for i in imgs if (fitz.Rect(i["bbox"]) & page.rect).get_area() > area*.025]
+    substantial=[i for i in imgs if abs(fitz.Rect(i["bbox"]) & page.rect) > area*.025]
     try:
-        shapes=sum(1 for d in page.get_drawings() if d.get("rect") and area*.001 < d["rect"].get_area() < area*.85)
+        shapes=sum(1 for d in page.get_drawings() if d.get("rect") and area*.001 < abs(d["rect"]) < area*.85)
     except Exception:
         shapes=0
     return len(norm(body)) >= 95 or (len(norm(body)) >= 30 and (len(substantial)>=1 or shapes>=6)) or (len(substantial)>=2)
