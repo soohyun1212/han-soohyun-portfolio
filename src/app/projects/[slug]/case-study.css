@@ -261,3 +261,32 @@ html:has(.case-study) { scroll-padding-top:calc(var(--portfolio-header-height,76
   .case-study .outcome-editorial { gap:20px; }
   .case-study .reflection-editorial { gap:20px; }
 }
+
+/* Process-only editorial treatment: preserve the existing hero and page identity. */
+.case-study #process .evidence-step-copy > p { max-width:46em; color:#515151; }
+.case-study #process .evidence-step-copy > p strong { font-weight:600; color:var(--ink); }
+.case-study #process .evidence-gallery .evidence-image-button { box-shadow:none; }
+.case-study #process .evidence-figure figcaption { line-height:1.6; gap:12px; }
+.case-study #process .process-survey { margin:0 0 24px; max-width:640px; display:grid; gap:15px; padding-block:18px; border-block:1px solid var(--line); }
+.case-study #process .process-survey > figcaption { font-size:13px; font-weight:550; color:var(--muted); margin:0 0 2px; }
+.case-study #process .process-survey-row { display:grid; grid-template-columns:minmax(0,1fr) minmax(60px,1fr) 64px; align-items:center; gap:14px; }
+.case-study #process .process-survey-row > span { font-size:14px; line-height:1.6; word-break:keep-all; }
+.case-study #process .process-survey-row strong { text-align:right; font-size:21px; font-weight:600; font-variant-numeric:tabular-nums; }
+.case-study #process .process-survey-row:first-of-type strong { color:var(--coral); }
+.case-study #process .process-survey-track { height:7px; background:#efedeb; }
+.case-study #process .process-survey-track > span { display:block; height:100%; background:#999; }
+.case-study #process .process-survey-track > .process-survey-accent { background:var(--coral); }
+@media(min-width:1200px) {
+  .case-study #process .evidence-step[data-layout="side"] {
+    display:grid; grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr); align-items:start;
+    gap:clamp(28px,3vw,42px);
+  }
+  .case-study #process .evidence-step[data-layout="side"] .evidence-step-copy { margin:0; }
+  .case-study #process .evidence-step[data-layout="pair"] .evidence-gallery { grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; }
+  .case-study #process .evidence-step[data-layout="pair"] .evidence-figure { grid-column:auto; }
+}
+@media(max-width:640px) {
+  .case-study #process .process-survey-row { grid-template-columns:minmax(0,1fr) minmax(45px,.8fr) 52px; gap:9px; }
+  .case-study #process .process-survey-row > span { font-size:13px; }
+  .case-study #process .process-survey-row strong { font-size:18px; }
+}

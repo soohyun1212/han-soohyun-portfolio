@@ -54,7 +54,9 @@ with sync_playwright() as p:
         for step in page.locator("#process .evidence-step:has(.evidence-gallery)").all():
             copy=step.locator(".evidence-step-copy").bounding_box()
             gallery=step.locator(".evidence-gallery").bounding_box()
-            assert copy and gallery and gallery["y"]-copy["y"]-copy["height"]>=26
+            assert copy and gallery and (gallery["y"]-copy["y"]-copy["height"]>=26 or gallery["x"]-copy["x"]-copy["width"]>=26)
+        assert page.locator("#process .process-survey-row").count()==2
+        page.locator("#process .evidence-step").nth(0).screenshot(path=f"/tmp/aqui-public-survey-{width}.png",animations="disabled")
         page.locator("#process .evidence-step").nth(1).screenshot(path=f"/tmp/aqui-public-process-{width}.png",animations="disabled")
         page.locator("#result").screenshot(path=f"/tmp/aqui-public-result-{width}.png",animations="disabled")
         page.locator("#reflection").screenshot(path=f"/tmp/aqui-public-reflection-{width}.png",animations="disabled")

@@ -122,7 +122,12 @@ with tempfile.TemporaryDirectory() as temp:
             for step in page.locator("#process .evidence-step:has(.evidence-gallery)").all():
                 copy = step.locator(".evidence-step-copy").bounding_box()
                 gallery = step.locator(".evidence-gallery").bounding_box()
-                assert copy and gallery and gallery["y"] - copy["y"] - copy["height"] >= 26, (slug, width, copy, gallery)
+                assert copy and gallery, (slug,width)
+                assert gallery["y"] - copy["y"] - copy["height"] >= 26 or gallery["x"] - copy["x"] - copy["width"] >= 26, (slug, width, copy, gallery)
+            if slug == "aqui":
+                assert page.locator("#process .process-survey-row").count() == 2
+                assert "65.6%" in page.locator("#process .process-survey").inner_text()
+                assert "12.5%" in page.locator("#process .process-survey").inner_text()
             images = page.locator("#process .evidence-figure img")
             assert images.count() >= 4, slug
             for img in images.all():

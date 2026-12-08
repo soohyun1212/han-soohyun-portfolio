@@ -16,7 +16,7 @@ const outcomes: Record<string,Outcome> = {
   aqui:{
     headline:'돌봄 기록에서 이별 이후의 추억까지 이어지는 경험을 설계했습니다.',
     outputs:[
-      {label:'디지털 서비스',title:'웹사이트 · 모바일 앱',detail:'사별 전후 앱 기능을 스토리텔링과 프로토타입으로 전달'},
+      {label:'디지털 서비스',title:'웹사이트 · 모바일 앱',detail:'서비스 소개 웹사이트와 모바일 앱 화면설계서 완성'},
       {label:'실물 연계 기획',title:'NFC 키링 · 인식표',detail:'보호자와 반려동물을 위한 디바이스 기획'},
       {label:'전시 경험',title:'참여형 아카이브',detail:'실제 보호자의 반려동물 기록을 전시장에 배치'},
     ],
@@ -97,16 +97,28 @@ export function CaseOutcome({slug, result}:{slug:string; result:string}) {
         <span className="outcome-output-label">{output.label}</span><h4>{output.title}</h4><p>{output.detail}</p>
       </article>)}
     </div>
-    <p className="outcome-context">{result}</p>
+    {slug==='jeju-emergency' && <p className="outcome-context">데이터가 만료되거나 연계가 중단되는 상황까지 고려한 제안서입니다. 실제 구축 및 현장 검증은 완료하지 않았습니다.</p>}
+    {slug==='hanatour' && <p className="outcome-context">유사 메뉴를 구분하는 설명은 추가 개선이 필요했습니다.</p>}
   </div>;
 }
+
+const conciseReflections: Record<string,string> = {
+  "aqui": "설문을 통해 장례 준비보다 일상의 돌봄을 우선했고, 수의사 인터뷰를 바탕으로 AI의 역할을 관찰 기록 정리로 제한했습니다. 보호자의 상황에 따라 기능의 우선순위와 개입 범위를 정하는 기준을 세웠습니다.",
+  "medi-bridge": "현장 조사에서 의료기관 선택과 비용, 진료 절차에 대한 불확실성까지 확인했습니다. 개별 기능의 편의성보다 사용자가 다음 단계로 넘어가지 못하는 원인을 파악해 서비스 범위를 확장했습니다.",
+  "hanatour": "사후 인터뷰에서도 유사 메뉴를 구분하는 데 한계가 남았습니다. 분류 체계와 레이블뿐 아니라 메뉴에 대한 사용자의 기대와 실제 제공 상품의 범위가 일치하는지 확인할 필요가 있었습니다.",
+  "jeju-emergency": "갱신 지연과 데이터 만료 상황까지 화면설계에 포함하면서 정보의 신뢰성을 UX 요구사항으로 다루었습니다.",
+  "weverse": "1차 UT의 태스크 수행 데이터와 아이트래킹을 함께 분석해 메뉴 명칭뿐 아니라 탐색 구조와 필터 피드백의 문제를 확인했습니다. 동일 과업으로 개선 전후를 비교해 설계의 타당성을 검토했습니다.",
+  "momoa": "약속 준비 시점별로 필요한 정보를 기준으로 기능의 우선순위를 정했습니다. 지각 관리 방식도 긍정적인 참여 경험이라는 서비스 콘셉트에 맞는지 검토했습니다.",
+  "rocket-fresh": "실제 이용 행태와 설문 결과를 바탕으로 초기 타깃을 수정했습니다. 카테고리와 추천 영역을 장보기 목적과 이용 상황에 맞게 재구성했습니다.",
+  "kaywon": "재학생은 필요한 정보에 접근하고 입시생은 학교의 특성을 이해할 수 있도록, 정보 탐색 기능과 학교 정체성을 전달하는 콘텐츠의 역할을 구분했습니다."
+};
 
 export function CaseReflection({slug,reflection}:{slug:string; reflection:string}) {
   const item=outcomes[slug];
   if(!item) return <p>{reflection}</p>;
   return <div className="reflection-editorial">
     <h3 className="reflection-takeaway">{item.takeaway}</h3>
-    <div className="reflection-body"><p>{reflection}</p>
+    <div className="reflection-body"><p>{conciseReflections[slug]??reflection}</p>
       {item.next && <div className="reflection-next"><h4>추가 검증 과제</h4><p>{item.next}</p></div>}
     </div>
   </div>;

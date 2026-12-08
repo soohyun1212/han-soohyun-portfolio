@@ -78,7 +78,7 @@ export default async function ProjectDetail({ params }: { params: Promise<{ slug
         </section>
         <section className="case-chapter" id="process">
           <div className="case-chapter-label"><h2>{processTitle}</h2></div>
-          <div className="case-chapter-content"><ProcessEvidence steps={project.process} evidence={evidence}/></div>
+          <div className="case-chapter-content"><ProcessEvidence slug={slug} steps={project.process} evidence={evidence}/></div>
         </section>
         <section className="case-chapter" id="decisions">
           <div className="case-chapter-label"><h2>{designTitle}</h2></div>
