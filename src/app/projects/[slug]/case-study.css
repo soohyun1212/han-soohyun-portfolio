@@ -366,16 +366,9 @@ html:has(.case-study) { scroll-padding-top:calc(var(--portfolio-header-height,76
 .case-study .detail-contact .contact-grid { gap:32px; grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
 .case-study .detail-contact .contact-value { font-size:clamp(20px,2.2vw,30px); }
 .case-study .detail-contact .contact-action:hover { color:var(--coral); }
-.case-study .detail-contact-docs { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:20px 32px; border-top:1px solid #666; padding:28px 0; margin-top:32px; }
-.case-study .detail-contact-docs h3 { font-size:20px; font-weight:500; margin:8px 0 0; }
-.case-study .detail-contact-doc-actions { display:flex; flex-wrap:wrap; align-items:center; gap:12px 26px; min-width:0; }
-.case-study .detail-contact-doc-actions .personal-download { color:var(--paper); font-size:16px; }
-.case-study .detail-contact-doc-actions .personal-download:hover { color:var(--coral); }
-.case-study .detail-download-link { display:inline-flex; gap:14px; align-items:center; }
-.case-study .detail-footer .site-footer { border-color:#666; margin-top:0; }
+.case-study .detail-footer .site-footer { border-color:#666; margin-top:58px; }
 @media(max-width:760px) {
   .case-study .detail-contact { padding-top:36px; }
+  .case-study .detail-footer .site-footer { margin-top:42px; }
   .case-study .detail-contact .contact-grid { grid-template-columns:minmax(0,1fr); gap:22px; }
-  .case-study .detail-contact-docs { align-items:flex-start; flex-direction:column; gap:12px; }
-  .case-study .detail-contact-doc-actions .personal-download { font-size:14px; }
 }

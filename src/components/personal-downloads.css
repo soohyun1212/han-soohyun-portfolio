@@ -38,3 +38,8 @@
   .personal-download { font-size: 14px; }
   .image-credits-visible, .image-credits-heading { font-size: 12px; }
 }
+
+.site-footer > .personal-downloads { align-items:center; }
+.site-footer .personal-download { color:inherit; }
+.site-footer .personal-download:hover { color:var(--coral); }
+.personal-save svg { width:20px; height:20px; flex:none; }

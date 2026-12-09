@@ -4,9 +4,6 @@ import { notFound } from 'next/navigation';
 import { projects, featuredProjects, otherProjects } from '@/data/projects';
 import { Header, Footer } from '@/components/site-chrome';
 import { ContactActions } from '@/components/contact';
-import { PersonalDownloads } from '@/components/personal-downloads';
-import { personalDocument } from '@/data/documents';
-import { withBasePath } from '@/lib/site-path';
 import { ProjectCover } from '@/components/project-card';
 import { MetadataList } from '@/components/metadata-list';
 import { DownloadButton } from '@/components/download-button';
@@ -117,10 +114,6 @@ export default async function ProjectDetail({ params }: { params: Promise<{ slug
       <div className="page-wrap detail-contact">
         <div className="detail-contact-heading"><div><span className="detail-contact-kicker">CONTACT / PORTFOLIO</span><h2>한수현</h2><p>프로젝트 및 협업 문의</p></div></div>
         <ContactActions/>
-        <div className="detail-contact-docs">
-          <div><span className="detail-contact-kicker">RESUME & COVER LETTER</span><h3>이력서 및 자기소개서</h3></div>
-          <div className="detail-contact-doc-actions"><PersonalDownloads/>{personalDocument.href && <a className="personal-download detail-download-link" href={withBasePath(personalDocument.href)} download>PDF 다운로드 <span aria-hidden="true">↓</span></a>}</div>
-        </div>
         <Footer detail/>
       </div>
     </div></div>;
