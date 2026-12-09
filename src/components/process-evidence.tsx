@@ -47,7 +47,7 @@ export function ProcessEvidence({ slug = '', steps, evidence, gallery = [] }: { 
   const groups = steps.map((_, i) => {
     const stage = evidence[i];
     const items: Evidence[] = Array.isArray(stage) ? [...stage] : stage ? [stage] : [];
-    if (slug === 'aqui' && i === 3) items.push({image:'/images/aqui-archive-exhibition.webp', document:'/images/aqui-archive-exhibition.webp', page:0, width:400, height:225, heading:'참여형 아카이브 전시장 적용 모습', source:'photo'});
+    if (slug === 'aqui' && i === 3) items.push({image:'/images/aqui-archive-exhibition-hq.webp', document:'/images/aqui-archive-exhibition-hq.webp', page:0, width:1152, height:648, heading:'참여형 아카이브 전시장 적용 모습', source:'photo'});
     return items.filter(item => !failed.includes(item.image));
   });
   const standalone = [...gallery].sort((a,b) => a.page - b.page).filter(item => !failed.includes(item.image));
