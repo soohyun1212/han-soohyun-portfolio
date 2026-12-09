@@ -289,11 +289,11 @@
     "team": "3인 팀 프로젝트",
     "period": "2026.09.03 ~ 2026.12.10",
     "materials": [
-      "발표자료",
+      "발표 자료",
       "제안서"
     ],
     "downloads": {
-      "발표자료": "/documents/jeju-emergency-presentation.pdf",
+      "발표 자료": "/documents/jeju-emergency-presentation.pdf",
       "제안서": "/documents/jeju-emergency-proposal.download.json"
     },
     "award": false,
