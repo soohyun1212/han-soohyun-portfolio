@@ -99,7 +99,11 @@ with tempfile.TemporaryDirectory() as temp:
         for slug in ("aqui", "medi-bridge", "hanatour", "jeju-emergency", "weverse", "momoa", "rocket-fresh", "kaywon"):
             page.goto(origin + BASE + "projects/" + slug + "/", wait_until="networkidle")
             assert page.locator(".case-lead h1").count() == 1
-            assert page.locator(".case-study .portfolio-icon").count() == 0, slug
+            assert page.locator(".case-study main .portfolio-icon").count() == 0, slug
+            assert page.locator(".detail-footer .contact-action").count() == 2, slug
+            assert page.locator(".detail-footer .personal-downloads a").count() == 1, slug
+            assert page.locator(".detail-footer a[download]").count() == 1, slug
+            assert page.locator(".detail-footer a[download]").get_attribute("href").endswith("/documents/han-soohyun-resume-and-cover-letter.pdf"), slug
             assert page.locator(".case-finale").count() == 0, slug
             decisions = page.locator("#decisions .case-decision")
             assert decisions.count() >= 1, slug

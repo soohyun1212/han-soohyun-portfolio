@@ -7,13 +7,13 @@ export function Header({ detail = false }: { detail?: boolean }) {
   const prefix = detail ? withBasePath('/') : '';
   return <header className="site-header"><div className="header-inner">
     <Link className="wordmark" href={detail ? '/' : '#top'} aria-label="한수현 포트폴리오 홈">한수현<span className="wordmark-small">PORTFOLIO</span></Link>
-    <nav aria-label="주요 메뉴"><a href={`${prefix}#about`}>About</a><a href={`${prefix}#projects`}>Projects</a><a href={`${prefix}#contact`}>Contact</a></nav>
+    <nav aria-label="주요 메뉴"><a href={`${prefix}#about`}>About</a><a href={`${prefix}#projects`}>Projects</a><a href="#contact">Contact</a></nav>
   </div></header>;
 }
 
 export function Footer({ detail = false }: { detail?: boolean }) {
   const prefix = detail ? withBasePath('/') : '';
-  return <footer className="site-footer"><a className="footer-brand" href={detail ? withBasePath('/') : '#top'}>한수현<span>LOBSTER / 2026</span></a><nav aria-label="하단 메뉴"><a href={`${prefix}#projects`}>Projects</a><a href={`${prefix}#about`}>About</a><a href={`${prefix}#contact`}>Contact</a><a href="#top">↑ Top</a></nav><span className="copyright">© 2026 한수현</span>
+  return <footer className="site-footer"><a className="footer-brand" href={detail ? withBasePath('/') : '#top'}>한수현<span>LOBSTER / 2026</span></a><nav aria-label="하단 메뉴"><a href={`${prefix}#projects`}>Projects</a><a href={`${prefix}#about`}>About</a><a href="#contact">Contact</a><a href="#top">↑ Top</a></nav><span className="copyright">© 2026 한수현</span>
     {!detail && <PersonalDownloads/>}
     <div className="image-credits-visible" aria-label="이미지 출처"><p className="image-credits-heading">Image Credits</p>
       <div className="image-credits-content">
