@@ -28,9 +28,9 @@
 .portfolio-home .tools-table .tool-row { grid-template-columns: minmax(60px,80px) minmax(160px,235px) minmax(0,1fr); }
 .portfolio-home .profile-history h3 .profile-heading-name { display:inline-flex; align-items:center; gap:10px; color:inherit; font:inherit; }
 .portfolio-home .profile-heading-name .portfolio-icon { width:22px; height:22px; }
-.portfolio-home .contact-label { display:flex; align-items:center; gap:10px; }
-.portfolio-home .contact-label .portfolio-icon,.portfolio-home .contact-action .portfolio-icon { width:18px; height:18px; }
-.portfolio-home .contact-action .portfolio-icon { color:var(--coral); }
+.contact-section .contact-label { display:flex; align-items:center; gap:10px; }
+.contact-section .contact-label .portfolio-icon,.contact-section .contact-action .portfolio-icon { width:18px; height:18px; }
+.contact-section .contact-action .portfolio-icon { color:var(--coral); }
 .portfolio-home .planning-grid article,.portfolio-home .competency-grid article,.portfolio-home .tool-row { position:relative; }
 .portfolio-home .planning-grid article::after,.portfolio-home .competency-grid article::after { content:''; position:absolute; top:-1px; left:0; height:2px; width:100%; background:var(--coral); transform:scaleX(0); transform-origin:left; pointer-events:none; }
 @media (hover:hover) and (prefers-reduced-motion:no-preference) {
