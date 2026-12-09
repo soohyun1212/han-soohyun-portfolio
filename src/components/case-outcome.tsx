@@ -16,7 +16,7 @@ const outcomes: Record<string,Outcome> = {
     takeaway:'현장 조사로 의료 이용의 장벽을 발견하고 서비스 범위를 구체화했습니다.',
   },
   aqui:{
-    headline:'돌봄 기록에서 이별 이후의 추억까지 이어지는 경험을 설계했습니다.',
+    headline:'사별 전 마지막 돌봄부터 이별 이후의 추억까지 이어지는 경험을 설계했습니다.',
     outputs:[
       {label:'디지털 서비스',title:'웹사이트 · 모바일 앱',detail:'서비스 소개 웹사이트와 모바일 앱 화면설계서 완성'},
       {label:'실물 연계 기획',title:'NFC 키링 · 인식표',detail:'보호자와 반려동물을 위한 디바이스 기획'},

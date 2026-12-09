@@ -11,7 +11,7 @@ export type EvidenceManifest = Record<string, EvidenceStage[]>;
 // Art direction follows the reviewed evidence headings, rather than alternating
 // every slide mechanically. Dense IA and final screen specifications stay full width.
 const editorial: Record<string, {side:number[]; pair:number[]; emphasis:string[][]}> = {
-  aqui:{side:[1],pair:[3],emphasis:[['보호자 64명','일상 기록과 돌봄'],['AI는 보호자가 입력한 사실만 정리','최근 7일 기록'],['사별 전','사별 후','스토리텔링과 프로토타입'],['참여형 아카이브','사진, 이름, 함께한 시간과 전하고 싶은 한마디']]},
+  aqui:{side:[1],pair:[3],emphasis:[['보호자 64명','사별 전 마지막 돌봄과 기록'],['AI는 보호자가 입력한 사실만 정리','최근 7일 기록'],['사별 전','사별 후','스토리텔링과 프로토타입'],['참여형 아카이브','사진, 이름, 함께한 시간과 전하고 싶은 한마디']]},
   'medi-bridge':{side:[0,1],pair:[],emphasis:[['국제진료센터','실제 진료 환경과 이용 절차'],['병원 방문 전후의 안내'],['8개 핵심 기능'],['Flow Chart','상세 화면설계서']]},
   hanatour:{side:[0],pair:[],emphasis:[['2030을 핵심 타깃'],['국내숙박 진입 성공률 50%','항공 진입 성공률 85%'],['국내·해외를 먼저 구분','항공권 단독 예약','TO-BE IA'],['모두 95%','이해도는 40%'],['5명 전원','16명 전원'],['결제/적립 혜택','화면설계서']]},
   'jeju-emergency':{side:[],pair:[],emphasis:[['실제 수용 가능 여부'],['구급대원을 핵심 사용자'],['데이터 출처와 갱신·만료 시각','확인 필요'],['핵심 화면']]},
@@ -71,7 +71,7 @@ export function ProcessEvidence({ slug = '', steps, evidence, gallery = [] }: { 
         const art=editorial[slug];
         const layout=items.length===1 && art?.side.includes(i) ? 'side' : items.length===2 && art?.pair.includes(i) ? 'pair' : 'full';
         const survey=slug==='aqui' && i===0;
-        const body=survey ? '사별 이전부터 겪는 불안과 돌봄 부담에 주목해 일상 기록과 돌봄을 서비스의 시작점으로 삼았습니다.' : step.body;
+        const body=survey ? '사별 이전부터 겪는 불안과 돌봄 부담에 주목해 사별 전 마지막 돌봄과 기록을 서비스의 시작점으로 삼았습니다.' : step.body;
         return <article className="evidence-step" id={slug==='aqui' && i===3 ? 'archive' : undefined} data-layout={layout} key={step.title}>
           <div className="evidence-step-copy">
             
