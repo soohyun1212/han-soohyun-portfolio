@@ -6,22 +6,22 @@ const stages = [
   {
     name: 'PLAN',
     lead: 'CHATGPT',
-    description: '요구사항과 레퍼런스를 분석해 정보 구조와 화면별 실행 프롬프트를 설계했습니다.',
+    description: '요구사항과 레퍼런스를 분석해 정보 구조와 화면별 구현 요구사항을 프롬프트로 작성했습니다.',
   },
   {
     name: 'BUILD',
     lead: 'CODEX',
-    description: '기존 코드베이스를 바탕으로 페이지와 컴포넌트를 구현하고 기능과 스타일을 수정했습니다.',
+    description: '기존 코드를 바탕으로 페이지와 컴포넌트를 구현하고 기능과 스타일을 수정했습니다.',
   },
   {
     name: 'REVIEW',
     lead: 'CREATIVE DIRECTION',
-    description: '브라우저에서 결과를 검수하고 레이아웃·타이포그래피·반응형을 반복 개선했습니다.',
+    description: '브라우저에서 결과를 검수하고 레이아웃, 글자 크기와 배치, 반응형 화면을 반복해서 수정했습니다.',
   },
   {
     name: 'PUBLISH',
     lead: 'GITHUB PAGES',
-    description: 'GitHub Pages로 사이트를 배포하고 화면별 렌더링과 주요 링크의 정상 작동을 검증했습니다.',
+    description: 'GitHub Pages로 사이트를 배포하고 각 화면의 표시 상태와 주요 링크의 작동 여부를 확인했습니다.',
   },
 ];
 
@@ -31,7 +31,7 @@ export function AiProduction() {
       <header className="section-header">
         <div className="section-kicker"><span>06</span><span aria-hidden="true">/</span><span>BUILT WITH AI</span></div>
         <h2 id="ai-production-title"><span className="section-title-en">WALKING LEGS</span>{' '}<span className="section-anatomy-name">걷는다리</span></h2>
-        <p>ChatGPT를 활용해 기획을 구조화하고, Codex로 구현한 뒤 직접 검수·개선하여 GitHub Pages에 배포했습니다.</p>
+        <p>ChatGPT를 활용해 기획 내용을 정리하고, Codex로 구현한 뒤 직접 검수·개선하여 GitHub Pages에 배포했습니다.</p>
       </header>
       <div className="ai-production-spread">
         <figure className={hasAiWalkingLegs ? "ai-production-plate ai-production-plate--noir" : "ai-production-plate"}>

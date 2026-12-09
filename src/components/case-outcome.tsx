@@ -22,7 +22,7 @@ const outcomes: Record<string,Outcome> = {
       {label:'실물 연계 기획',title:'NFC 키링 · 인식표',detail:'보호자와 반려동물을 위한 디바이스 기획'},
       {label:'전시 경험',title:'참여형 아카이브',detail:'실제 보호자의 반려동물 기록을 전시장에 배치'},
     ],
-    takeaway:'사용자 상황에 맞는 기능과 서비스의 역할을 설계했습니다.',
+    takeaway:'사별 전후 보호자의 상태에 맞춰 서비스의 기능과 역할을 정했습니다.',
   },
   hanatour:{
     headline:'숙박·항공 메뉴 진입 성공률을 모두 95%로 높였습니다.',
@@ -35,7 +35,7 @@ const outcomes: Record<string,Outcome> = {
     takeaway:'문제의 유형에 맞춰 평가 방법을 설계하고 개선 효과를 검증했습니다.',
   },
   'jeju-emergency':{
-    headline:'병상 수를 넘어 실제 수용 가능 여부를 판단하는 상황판을 제안했습니다.',
+    headline:'환자의 수용 가능 여부를 판단할 수 있는 응급의료 상황판을 제안했습니다.',
     outputs:[
       {label:'개선 대상',title:'기존 화면 문제 5가지',detail:'정보 갱신 여부와 의료기관별 수용 조건 개선'},
       {label:'최종 산출물',title:'핵심 화면 5종',detail:'전체 현황 · 기관 상세 · 질환별 진료 · 기관 비교 · 데이터 알림'},
@@ -44,21 +44,21 @@ const outcomes: Record<string,Outcome> = {
     takeaway:'정보의 신뢰성을 이송 판단을 위한 핵심 UX 요구사항으로 정의했습니다.',
   },
   weverse:{
-    headline:'동일한 미디어 탐색 과업에서 성공률을 55%에서 92%로 높였습니다.',
+    headline:'동일한 미디어 탐색 태스크의 성공률을 55%에서 92%로 높였습니다.',
     outputs:[
       {label:'탐색 구조',title:'카테고리 · 게시물 통합',detail:'화면 이동과 탐색 단계 축소'},
       {label:'상세 필터',title:'선택 조건 · 결과 수 표시',detail:'필터 적용 전 콘텐츠 수를 확인하도록 설계'},
       {label:'사용성 평가',title:'중도 포기자 0명',detail:'2차 UT에서 모든 참가자가 과업 완료'},
     ],
-    stats:{title:'동일 탐색 과업 · 사용성 평가 성공률',values:[{label:'1차 UT',value:55},{label:'2차 UT',value:92}],note:'성공률 37%p 상승 · 중도 포기자 2명에서 0명으로 감소'},
+    stats:{title:'동일 탐색 태스크 · 사용성 평가 성공률',values:[{label:'1차 UT',value:55},{label:'2차 UT',value:92}],note:'성공률 37%p 상승 · 중도 포기자 2명에서 0명으로 감소'},
     takeaway:'사용자의 시선과 탐색 행동을 연결해 설계 방향을 검증했습니다.',
   },
   momoa:{
-    headline:'기능을 한곳에 모으는 것에서 다음 행동을 알려주는 약속 관리로 전환했습니다.',
+    headline:'약속 준비에 필요한 정보와 다음 행동을 한눈에 확인하도록 설계했습니다.',
     outputs:[
-      {label:'핵심 경험 01',title:'약속 진행률',detail:'현재 준비 상태를 한눈에 확인'},
-      {label:'핵심 경험 02',title:'오늘 약속 체크리스트',detail:'준비해야 할 항목과 다음 행동 파악'},
-      {label:'핵심 경험 03',title:'친구 도착 현황',detail:'서로의 상태를 확인하며 함께 준비'},
+      {label:'핵심 기능 01',title:'약속 진행률',detail:'현재 준비 상태를 한눈에 확인'},
+      {label:'핵심 기능 02',title:'오늘 약속 체크리스트',detail:'준비해야 할 항목과 다음 행동 파악'},
+      {label:'핵심 기능 03',title:'친구 도착 현황',detail:'서로의 상태를 확인하며 함께 준비'},
     ],
     takeaway:'사용자의 다음 행동을 기준으로 기능의 우선순위를 설계했습니다.',
   },
@@ -67,18 +67,18 @@ const outcomes: Record<string,Outcome> = {
     outputs:[
       {label:'탐색 구조',title:'간소화한 카테고리',detail:'대분류 중심의 TO-BE IA'},
       {label:'콘텐츠 구성',title:'추천 테마 · 퀵메뉴 · 리뷰',detail:'사용자별 상품 추천과 배송 상담, 실시간 리뷰'},
-      {label:'최종 산출물',title:'3개 기기별 스토리보드',detail:'PC · 태블릿 · 모바일'},
+      {label:'최종 산출물',title:'기기별 스토리보드',detail:'PC · 태블릿 · 모바일'},
     ],
-    takeaway:'사용자 조사 결과를 타깃과 콘텐츠 우선순위에 연결했습니다.',
+    takeaway:'사용자 조사 결과를 타깃 선정과 콘텐츠 구성에 반영했습니다.',
   },
   kaywon:{
-    headline:'재학생의 정보 탐색과 입시생의 학교 이해를 모두 고려한 화면을 설계했습니다.',
+    headline:'재학생과 입시생의 방문 목적을 고려해 웹사이트를 설계했습니다.',
     outputs:[
       {label:'정보 접근성',title:'검색 · 퀵메뉴 · 챗봇',detail:'공지와 행사 정보 등 필요한 콘텐츠에 접근'},
       {label:'학교 정체성',title:'학생 작품 콘텐츠',detail:'학생 포트폴리오와 학교 소식을 활용한 정보 구성'},
       {label:'최종 산출물',title:'기기별 화면설계서',detail:'PC · 태블릿 · 모바일'},
     ],
-    takeaway:'방문 목적에 따라 정보 접근성과 학교 정체성을 함께 설계했습니다.',
+    takeaway:'방문 목적에 맞춰 정보 접근성을 개선하고 학교의 특성을 보여주는 콘텐츠를 기획했습니다.',
   },
 };
 
