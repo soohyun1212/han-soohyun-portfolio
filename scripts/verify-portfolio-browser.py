@@ -215,7 +215,7 @@ with tempfile.TemporaryDirectory() as temp:
                 assert page.locator('#process a[href$="#page=67"]').count() == 0
             if slug == "weverse":
                 assert images.count() == 5
-                assert all("위버스_발표자료.pdf#page=" in a.get_attribute("href") for a in page.locator("#process .evidence-figure figcaption a").all())
+                assert all("사용성 평가를 통한 위버스 미디어 탐색 경로 개선 보고서 (발표자료).pdf#page=" in a.get_attribute("href") for a in page.locator("#process .evidence-figure figcaption a").all())
             print(f"Project images and route verified: {slug}", flush=True)
         browser.close()
     server.shutdown()

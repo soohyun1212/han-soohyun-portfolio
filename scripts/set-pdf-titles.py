@@ -15,16 +15,16 @@ from PIL import Image, ImageChops, ImageStat
 
 DOCUMENT_TITLES = {
     "han-soohyun-resume-and-cover-letter.pdf": "한수현 | 이력서 · 자기소개서",
-    "medi-bridge-plan-and-wireframes.pdf": "메디브릿지 | 기획서 및 화면설계서",
-    "aqui-planning-and-wireframes.pdf": "아키 | 기획서 및 화면설계서",
-    "hanatour-report-and-wireframes.pdf": "하나투어 앱 UX/UI 개선 | 보고서 및 화면설계서",
-    "jeju-emergency-proposal.pdf": "제주형 차세대 응급의료 정보시스템 | 제안서",
-    "jeju-emergency-presentation.pdf": "제주형 차세대 응급의료 정보시스템 | 발표자료",
-    "weverse-presentation.pdf": "위버스 미디어 탐색 경로 개선 | 발표자료",
-    "weverse-report-and-wireframes.pdf": "위버스 미디어 탐색 경로 개선 | 보고서 및 화면설계서",
-    "momoa-planning.pdf": "모모아 | 기획서",
-    "rocket-fresh-report.pdf": "쿠팡 로켓프레시 메인화면 리뉴얼 | 기획서",
-    "kaywon-renewal-report.pdf": "계원예술대학교 웹사이트 리뉴얼 | 기획서",
+    "medi-bridge-plan-and-wireframes.pdf": "지역 특화 서비스 기획 - 안산 다문화가정 의료 도우미 서비스",
+    "aqui-planning-and-wireframes.pdf": "펫로스 전후 통합 지원 서비스 - 아키",
+    "hanatour-report-and-wireframes.pdf": "하나투어 앱 UX/UI 개선 보고서",
+    "jeju-emergency-proposal.pdf": "제주형 차세대 응급의료 정보시스템 구축사업(1차년도) 제안서",
+    "jeju-emergency-presentation.pdf": "제주형 차세대 응급의료 정보시스템 구축사업 (1차년도) 제안 발표",
+    "weverse-presentation.pdf": "사용성 평가를 통한 위버스 미디어 탐색 경로 개선 보고서 (발표자료)",
+    "weverse-report-and-wireframes.pdf": "사용성 평가를 통한 위버스 미디어 탐색 경로 개선 보고서",
+    "momoa-planning.pdf": "MOMOA! 약속의 모든 것을 한 번에",
+    "rocket-fresh-report.pdf": "쿠팡로켓프레시 메인화면 리뉴얼",
+    "kaywon-renewal-report.pdf": "계원예술대학교 웹사이트 리뉴얼",
 }
 
 
