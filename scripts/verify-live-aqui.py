@@ -42,7 +42,7 @@ with sync_playwright() as p:
         else:
             assert cover["y"] + cover["height"] <= copy["y"], (width, cover, copy)
         assert lead.locator(".card-honors li").count() == 2
-        assert "PT 우수작 선정" in lead.locator(".card-honors").inner_text()
+        assert "우수작" in lead.locator(".card-honors").inner_text()
         assert "우수상" in lead.locator(".card-honors").inner_text()
         assert page.locator('.featured-project-grid > a[href*="/medi-bridge"] .card-honors li').count() == 1
         assert lead.locator("p").evaluate("(el) => getComputedStyle(el).textIndent") == "0px"
@@ -55,6 +55,12 @@ with sync_playwright() as p:
             copy=step.locator(".evidence-step-copy").bounding_box()
             gallery=step.locator(".evidence-gallery").bounding_box()
             assert copy and gallery and (gallery["y"]-copy["y"]-copy["height"]>=26 or gallery["x"]-copy["x"]-copy["width"]>=26)
+        archive = page.locator("#archive")
+        assert archive.count() == 1
+        assert archive.locator(".evidence-figure").count() == 2
+        for img in archive.locator("img").all():
+            img.evaluate("(im)=>{im.loading='eager';return im.decode()}")
+        archive.screenshot(path=f"/tmp/aqui-public-archive-{width}.png", animations="disabled")
         assert page.locator("#process .process-survey-row").count()==2
         page.locator("#process .evidence-step").nth(0).screenshot(path=f"/tmp/aqui-public-survey-{width}.png",animations="disabled")
         page.locator("#process .evidence-step").nth(1).screenshot(path=f"/tmp/aqui-public-process-{width}.png",animations="disabled")

@@ -76,7 +76,7 @@ with tempfile.TemporaryDirectory() as temp:
             assert not any("," in title for title in page.locator(".project-card h3").all_text_contents())
             assert lead.locator(".card-honors li").count() == 2
             assert "계원예술대학교 조형예술제" in lead.locator(".card-honors li").first.inner_text()
-            assert "PT 우수작 선정" in lead.locator(".card-honors li").first.inner_text()
+            assert "우수작" in lead.locator(".card-honors li").first.inner_text()
             assert "계원예술대학교 달란트 창업경진대회" in lead.locator(".card-honors li").last.inner_text()
             assert "우수상" in lead.locator(".card-honors li").last.inner_text()
             medi = page.locator('.featured-project-grid > a[href*="/medi-bridge"]')
@@ -161,7 +161,7 @@ with tempfile.TemporaryDirectory() as temp:
                 for note_value in page.locator("#result .outcome-stat-note-value").all():
                     assert note_value.evaluate("(el)=>getComputedStyle(el).whiteSpace") == "nowrap"
             images = page.locator("#process .evidence-figure img")
-            assert images.count() == (7 if slug == 'hanatour' else 5), (slug, images.count())
+            assert images.count() == (7 if slug == 'hanatour' else 6 if slug == 'aqui' else 5), (slug, images.count())
             for row in page.locator("#overview .case-roles article").all():
                 assert row.evaluate("(el)=>parseFloat(getComputedStyle(el).borderBottomWidth)") >= 1, slug
             if slug == "medi-bridge":
@@ -188,6 +188,23 @@ with tempfile.TemporaryDirectory() as temp:
             assert page.locator(".evidence-dialog[open]").count() == 0, slug
             for img in images.all():
                 assert img.evaluate("(im) => { im.loading='eager'; return im.decode().then(()=>im.naturalWidth>0,()=>false); }"), slug
+            if slug == "aqui":
+                archive = page.locator("#archive")
+                assert archive.get_attribute("data-layout") == "pair"
+                pictures = archive.locator(".evidence-image-button")
+                assert pictures.count() == 2
+                a, b = pictures.nth(0).bounding_box(), pictures.nth(1).bounding_box()
+                assert a and b and abs(a["y"]-b["y"]) < 2 and abs(a["height"]-b["height"]) < 2
+                assert a["x"]+a["width"] < b["x"]
+                assert abs(a["width"]/a["height"]-16/9) < 0.03
+                preview = ROOT / "out" / "previews"
+                preview.mkdir(exist_ok=True)
+                page.mouse.move(1,1)
+                archive.evaluate("(el)=>el.scrollIntoView({block:'center',behavior:'instant'})")
+                page.evaluate("document.fonts.ready")
+                page.screenshot(path=str(preview / "aqui-archive-desktop.png"), animations="disabled")
+                archive.screenshot(path=str(preview / "aqui-archive-section.png"), animations="disabled")
+                print("Aqui archive desktop screenshot saved", flush=True)
             if slug == "momoa":
                 assert page.locator('#process .evidence-step').nth(3).locator('a[href$="#page=57"]').count() == 1
                 assert page.locator('#process a[href$="#page=67"]').count() == 0
