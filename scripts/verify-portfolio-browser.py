@@ -76,7 +76,7 @@ with tempfile.TemporaryDirectory() as temp:
             assert not any("," in title for title in page.locator(".project-card h3").all_text_contents())
             assert lead.locator(".card-honors li").count() == 2
             assert "계원예술대학교 조형예술제" in lead.locator(".card-honors li").first.inner_text()
-            assert "우수작" in lead.locator(".card-honors li").first.inner_text()
+            assert "PT 우수작" in lead.locator(".card-honors li").first.inner_text()
             assert "계원예술대학교 달란트 창업경진대회" in lead.locator(".card-honors li").last.inner_text()
             assert "우수상" in lead.locator(".card-honors li").last.inner_text()
             medi = page.locator('.featured-project-grid > a[href*="/medi-bridge"]')

@@ -42,7 +42,7 @@ with sync_playwright() as p:
         else:
             assert cover["y"] + cover["height"] <= copy["y"], (width, cover, copy)
         assert lead.locator(".card-honors li").count() == 2
-        assert "우수작" in lead.locator(".card-honors").inner_text()
+        assert "PT 우수작" in lead.locator(".card-honors").inner_text()
         assert "우수상" in lead.locator(".card-honors").inner_text()
         assert page.locator('.featured-project-grid > a[href*="/medi-bridge"] .card-honors li').count() == 1
         assert lead.locator("p").evaluate("(el) => getComputedStyle(el).textIndent") == "0px"
