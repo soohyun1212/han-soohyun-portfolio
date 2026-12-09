@@ -103,7 +103,8 @@ with tempfile.TemporaryDirectory() as temp:
             assert page.locator(".detail-footer .contact-action").count() == 2, slug
             assert page.locator(".detail-footer .site-footer .personal-downloads a").count() == 2, slug
             assert page.locator(".detail-footer a[download]").count() == 1, slug
-            assert page.locator(".detail-footer a[download]").get_attribute("href").endswith("/documents/han-soohyun-resume-and-cover-letter.pdf"), slug
+            assert page.locator(".detail-footer a[download]").get_attribute("download") == "한수현_이력서 및 자기소개서.pdf", slug
+            assert page.locator(".detail-footer a[download]").get_attribute("href").endswith("/documents/한수현_이력서 및 자기소개서.pdf"), slug
             assert page.locator(".case-finale").count() == 0, slug
             decisions = page.locator("#decisions .case-decision")
             assert decisions.count() >= 1, slug
@@ -214,7 +215,7 @@ with tempfile.TemporaryDirectory() as temp:
                 assert page.locator('#process a[href$="#page=67"]').count() == 0
             if slug == "weverse":
                 assert images.count() == 5
-                assert all("weverse-presentation.pdf#page=" in a.get_attribute("href") for a in page.locator("#process .evidence-figure figcaption a").all())
+                assert all("위버스_발표자료.pdf#page=" in a.get_attribute("href") for a in page.locator("#process .evidence-figure figcaption a").all())
             print(f"Project images and route verified: {slug}", flush=True)
         browser.close()
     server.shutdown()

@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { readFile, readdir, writeFile } from 'node:fs/promises';
+import { readFile, readdir, writeFile, copyFile } from 'node:fs/promises';
 import path from 'node:path';
 
 const publicRoot = path.resolve('public');
@@ -21,4 +21,10 @@ for (const name of manifests) {
   const filename = name.replace(/\.download\.json$/, '.pdf');
   await writeFile(path.join(documents, filename), pdf);
   console.log(`Prepared ${filename}: ${pdf.length} bytes; original SHA256 verified`);
+}
+
+// Use the same names for local viewing and for the published PDF viewer.
+const filenames = JSON.parse(await readFile(new URL('../src/data/pdf-filenames.json', import.meta.url), 'utf8'));
+for (const [source, filename] of Object.entries(filenames)) {
+  await copyFile(path.join(documents, source), path.join(documents, filename));
 }

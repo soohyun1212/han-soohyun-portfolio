@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 import sys
+import json
+import shutil
 import tempfile
 import subprocess
 from concurrent.futures import ThreadPoolExecutor
@@ -125,6 +127,16 @@ def main() -> None:
     # Keep title updates sequential; optimization workers operate on distinct files.
     with ThreadPoolExecutor(max_workers=3) as pool:
         list(pool.map(optimize, paths))
+    # Publish the verified, optimized bytes under the same filename used by the browser.
+    filenames = json.loads((Path(__file__).resolve().parent.parent / 'src/data/pdf-filenames.json').read_text(encoding='utf-8'))
+    assert set(filenames) == set(DOCUMENT_TITLES)
+    for source, filename in filenames.items():
+        target = documents_dir / filename
+        shutil.copyfile(documents_dir / source, target)
+        assert target.stat().st_size == (documents_dir / source).stat().st_size
+        with fitz.open(target) as pdf:
+            assert pdf.metadata.get('title') == DOCUMENT_TITLES[source]
+        print(f'[PDF filename] {source} -> {filename}', flush=True)
 
 
 if __name__ == "__main__":

@@ -1,6 +1,7 @@
 'use client';
 import { Fragment, useRef, useState } from 'react';
 import { withBasePath } from '@/lib/site-path';
+import { publishedPdfPath } from '@/lib/pdf-path';
 import { StatChart } from './stat-chart';
 
 export type Evidence = { image: string; document: string; page: number; width: number; height: number; heading?: string; source?: 'web' | 'photo' };
@@ -52,7 +53,7 @@ export function ProcessEvidence({ slug = '', steps, evidence, gallery = [] }: { 
   });
   const standalone = [...gallery].sort((a,b) => a.page - b.page).filter(item => !failed.includes(item.image));
   const all = [...groups.flat(), ...standalone];
-  const sourceUrl = (item: Evidence) => item.source === 'web' ? item.document : item.source === 'photo' ? withBasePath(item.image) : withBasePath(item.document) + '#page=' + item.page;
+  const sourceUrl = (item: Evidence) => item.source === 'web' ? item.document : item.source === 'photo' ? withBasePath(item.image) : withBasePath(publishedPdfPath(item.document)) + '#page=' + item.page;
   const sourceLabel = (item: Evidence) => item.source === 'web' ? '웹사이트 캡처' : item.source === 'photo' ? '현장 사진' : 'PDF ' + item.page + '쪽';
   const active = selected ? all.findIndex(item => item.image === selected.image) : -1;
   function move(delta: number) {
