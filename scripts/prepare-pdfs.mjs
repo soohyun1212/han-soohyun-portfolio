@@ -23,6 +23,14 @@ for (const name of manifests) {
   console.log(`Prepared ${filename}: ${pdf.length} bytes; original SHA256 verified`);
 }
 
+// Reconstruct the approved resume from its lossless, text-safe source.
+const resumePdf = Buffer.from(await readFile(new URL('./resume-final-pdf.b64', import.meta.url), 'utf8'), 'base64');
+if (resumePdf.length !== 265288 || createHash('sha256').update(resumePdf).digest('hex') !== 'dbcbf12d07ba89699758b47ef358359a86efdaa41df2661ad6fdffc9e260ce75') {
+  throw new Error('Final resume PDF integrity check failed');
+}
+await writeFile(path.join(documents, 'han-soohyun-resume-and-cover-letter.pdf'), resumePdf);
+console.log('Prepared final resume PDF: SHA256 verified');
+
 // Use the same names for local viewing and for the published PDF viewer.
 const filenames = JSON.parse(await readFile(new URL('../src/data/pdf-filenames.json', import.meta.url), 'utf8'));
 for (const [source, filename] of Object.entries(filenames)) {
