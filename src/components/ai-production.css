@@ -113,7 +113,7 @@
 .ai-stage-heading h3 { margin:0; }
 .ai-stage-role { color:var(--muted); font-size:14px; font-weight:500; line-height:1.5; }
 .ai-stage-human .ai-stage-role, .ai-stage-human .ai-stage-marker .portfolio-icon { color:var(--coral); }
-.ai-stage-human .ai-stage-heading h3 { font-family:var(--font-body),sans-serif; font-size:clamp(21px,1.8vw,27px); font-weight:650; }
+.ai-stage-human .ai-stage-heading h3 { font-family:var(--font-display),sans-serif; }
 .ai-production-evidence { display:flex; flex-wrap:wrap; justify-content:space-between; gap:18px 30px; align-items:center; border-top:1px solid var(--line); margin-top:32px; padding-top:20px; }
 .ai-production-evidence .ai-production-stack { margin:0; padding:0; border:0; gap:9px 24px; }
 .ai-history-link { display:inline-flex; gap:12px; align-items:center; font-size:15px; font-weight:550; text-decoration:none; border-bottom:1px solid currentColor; padding:5px 0; transition:color .2s ease; }
