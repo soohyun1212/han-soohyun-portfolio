@@ -57,6 +57,6 @@ export default function Home() {
     <AiProduction/>
 
     <PrintBand inverse/>
-    <section id="contact" className="contact-section"><div className="page-wrap section"><SectionHeader index="07" label="CONTACT" title="ANTENNAE" koreanTitle="더듬이" description="프로젝트 또는 협업에 관한 연락은 아래 연락처로 부탁드립니다." variant="contact"/><p className="contact-invitation">새로운 기회와 만남을,<br/>기다리고 있습니다.</p><ContactActions/><Footer/></div></section>
+    <section id="contact" className="contact-section"><div className="page-wrap section"><SectionHeader index="07" label="CONTACT" title="ANTENNAE" koreanTitle="더듬이" description="프로젝트와 협업에 관한 문의는 연락처 또는 아래 문의 양식을 이용해 주세요." variant="contact"/><p className="contact-invitation">새로운 기회와 만남을,<br/>기다리고 있습니다.</p><ContactActions/><Footer/></div></section>
   </main></div>;
 }

@@ -67,6 +67,19 @@ with tempfile.TemporaryDirectory() as temp:
                 assert cover["y"] + cover["height"] <= heading["y"] + 2
             assert lead.locator("p").evaluate("(el) => getComputedStyle(el).textIndent") == "0px"
             assert page.locator(".copy-status").count() == 0
+            form = page.locator("#contact .contact-form")
+            assert form.count() == 1
+            assert form.locator("input[required]").count() == 2
+            assert form.locator("textarea[required]").count() == 1
+            assert form.evaluate("(el)=>el.checkValidity()") is False
+            assert page.locator('#contact a[href^="tel:"]').count() == 1
+            assert page.locator('#contact a[href^="mailto:"]').count() == 1
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), width
+            field = form.locator("#contact-email")
+            field.fill("not-an-email")
+            assert not field.evaluate("(el)=>el.validity.valid")
+            field.fill("")
+            assert form.locator("button[type=submit]").bounding_box()["height"] >= 44
             other = page.locator(".all-project-grid .project-card")
             assert other.count() == 5
             hrefs = [card.get_attribute("href") for card in other.all()]
@@ -86,6 +99,22 @@ with tempfile.TemporaryDirectory() as temp:
             assert "기획서 부문 입선" in medi.locator(".card-honors").inner_text()
             assert page.locator(".featured-project-grid .card-honors li").count() == 3
             print(f"Home layout verified at {width}px", flush=True)
+        # Validate the composed message without sending a real email.
+        form = page.locator("#contact .contact-form")
+        form.locator("#contact-name").fill("테스트 담당자")
+        form.locator("#contact-email").fill("test@example.com")
+        form.locator("#contact-message").fill("문의 테스트 & 확인")
+        assert form.evaluate("(el)=>el.checkValidity()")
+        form.locator("button[type=submit]").click()
+        draft = form.locator('.contact-draft a')
+        draft.wait_for()
+        from urllib.parse import urlparse, parse_qs
+        mail = urlparse(draft.get_attribute("href"))
+        fields = parse_qs(mail.query)
+        assert mail.scheme == "mailto" and mail.path == "sky4194119@naver.com"
+        assert fields["subject"] == ["[포트폴리오 문의] 테스트 담당자"]
+        assert "test@example.com" in fields["body"][0] and "문의 테스트 & 확인" in fields["body"][0]
+        assert "전송해 주세요" in form.locator('[role=status]').inner_text()
         dialogs = []
         def on_dialog(dialog):
             dialogs.append((dialog.type, dialog.message))
@@ -107,6 +136,9 @@ with tempfile.TemporaryDirectory() as temp:
                 assert link.locator("strong").inner_text() == project_titles[target], (slug,target)
             assert page.locator(".case-study main .portfolio-icon").count() == 0, slug
             assert page.locator(".detail-footer .contact-action").count() == 2, slug
+            assert page.locator(".detail-footer .contact-form").count() == 1, slug
+            assert page.locator(".detail-footer .contact-form input[required]").count() == 2, slug
+            assert page.locator(".detail-footer .contact-form textarea[required]").count() == 1, slug
             assert page.locator(".detail-footer .site-footer .personal-downloads a").count() == 2, slug
             assert page.locator(".detail-footer a[download]").count() == 1, slug
             assert page.locator(".detail-footer a[download]").get_attribute("download") == "한수현_이력서 및 자기소개서.pdf", slug
