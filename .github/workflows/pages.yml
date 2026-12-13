@@ -53,6 +53,7 @@ jobs:
         run: |
           /tmp/portfolio-pdf-metadata/bin/python scripts/set-pdf-titles.py out/documents
           /tmp/portfolio-pdf-metadata/bin/python scripts/optimize-public-images.py out/images
+          /tmp/portfolio-pdf-metadata/bin/python scripts/verify-resume-momoa.py
       - name: Verify static export
         run: |
           test -f out/index.html && touch out/.nojekyll
