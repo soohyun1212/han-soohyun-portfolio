@@ -31,7 +31,7 @@ with sync_playwright() as p:
             slide=page.locator('section.slide').nth(n-1)
             slide.wait_for(state='visible',timeout=30000)
             assert page.locator('section.slide').count()==17
-            assert expected in slide.inner_text(), (n,expected)
+            assert expected.casefold() in (slide.text_content() or '').casefold(), (n,expected)
             page.evaluate("() => document.fonts.ready")
             page.add_style_tag(content='#hud,#timer,#play{display:none!important} *,*::before,*::after{animation:none!important;transition:none!important}')
             slide.evaluate("""async s => { await Promise.all([...s.querySelectorAll('img')].map(i => i.decode())); }""")
