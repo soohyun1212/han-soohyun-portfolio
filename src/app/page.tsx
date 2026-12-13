@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { Header, Footer } from '@/components/site-chrome';
 import { SectionHeader } from '@/components/section-header';
 import { Arrow, PortfolioIcon } from '@/components/icons';
@@ -23,9 +24,9 @@ const competencies = [
   ['사용성 평가 및 검증', '사용성 테스트 · 아이트래킹', '히트맵 · 게이즈 플롯 · 클러스터 분석', '평가 결과 기반 개선안 도출'],
 ];
 const planning = [
-  ['처음 세운 답보다, 확인한 근거를 믿습니다', '처음 정한 방향을 그대로 밀기보다 사용자 조사와 검증 과정에서 확인한 내용을 기준으로 문제와 해결 방향을 다시 조정합니다.'],
-  ['복잡한 정보를, 다음 단계가 보이는 구조로 정리합니다', '흩어진 정보와 요구사항을 우선순위와 판단 기준에 따라 정리하고, 이후 기획과 설계 과정으로 자연스럽게 이어지는 구조를 만듭니다.'],
-  ['역할을 나누고, 같은 방향으로 움직입니다', '팀 프로젝트에서는 역할과 진행 상황을 공유하고, 논의가 필요한 지점을 정리해 팀이 같은 목표를 기준으로 움직일 수 있도록 조율합니다.'],
+  { title:'처음 세운 답보다, 확인한 근거를 믿습니다', body:'사용자 조사와 검증 결과를 기준으로 문제와 해결 방향을 다시 조정합니다.', project:'하나투어', example:'상품명 이해도 검증 후 레이블 재설계', href:'/projects/hanatour#decisions' },
+  { title:'복잡한 정보를, 다음 단계가 보이는 구조로 정리합니다', body:'사용자의 판단에 필요한 정보를 우선순위에 따라 구조화합니다.', project:'제주 응급의료', example:'병상·인력·수용 조건을 함께 비교하는 상황판 설계', href:'/projects/jeju-emergency#decisions' },
+  { title:'역할을 나누고, 같은 방향으로 움직입니다', body:'팀원과 진행 상황을 공유하고 논의가 필요한 지점을 정리해 기획 방향을 조율합니다.', project:'아키', example:'6인 팀의 기획 방향 설정과 일정·업무 조율', href:'/projects/aqui#overview' },
 ];
 
 export default function Home() {
@@ -50,7 +51,7 @@ export default function Home() {
       <div className="all-projects"><div id="all-projects" className="subsection-heading"><div><h3>프로젝트</h3></div><span>PROJECTS / {String(otherProjects.length).padStart(2, '0')}</span></div><ProjectFilter/></div>
     </section>
 
-    <section id="planning-approach" className="section page-wrap planning-section"><SectionHeader index="04" label="PLANNING APPROACH" title="COMPOUND EYES" koreanTitle="겹눈" description="하나의 답을 고집하기보다, 확인한 근거를 바탕으로 방향을 조정합니다."/><div className="planning-grid">{planning.map(([title,body],i) => <article key={title}><div className="planning-mark"><span className="planning-number">0{i+1}</span><PortfolioIcon name={(['compass','hierarchy','handshake'] as const)[i]}/></div><h3>{title}</h3><p>{body}</p></article>)}</div></section>
+    <section id="planning-approach" className="section page-wrap planning-section"><SectionHeader index="04" label="PLANNING APPROACH" title="COMPOUND EYES" koreanTitle="겹눈" description="하나의 답을 고집하기보다, 확인한 근거를 바탕으로 방향을 조정합니다."/><div className="planning-grid">{planning.map(({title,body,project,example,href},i) => <article key={title}><div className="planning-mark"><span className="planning-number">0{i+1}</span><PortfolioIcon name={(['compass','hierarchy','handshake'] as const)[i]}/></div><h3>{title}</h3><p>{body}</p><Link className="planning-evidence" href={href} prefetch={false}><span className="planning-evidence-copy"><span className="planning-evidence-project">{project}</span><span className="planning-evidence-example">{example}</span></span><Arrow diagonal/></Link></article>)}</div></section>
 
     <section id="tools-and-skills" className="tools-section"><img className="tools-screen-transition" src={withBasePath('/graphics/screened-transition.svg')} width="1600" height="90" alt="" aria-hidden="true" loading="lazy" decoding="async"/><div className="page-wrap section"><SectionHeader index="05" label="TOOLS & SKILLS" title="TAIL FAN" koreanTitle="꼬리부채" description="기획부터 검증, 결과물 제작까지 업무의 목적에 맞춰 도구를 활용합니다."/><div className="tools-table tools-capabilities">{[
       {label:'기획·설계 및 협업',tools:['Figma','FigJam','Notion'],tasks:['정보구조 및 사용자 흐름 설계','와이어프레임 및 화면설계','팀 협업 및 기획 문서 관리']},
