@@ -248,3 +248,15 @@
   .portfolio-home .tools-capabilities .tool-application { font-size:14px; }
   .portfolio-home .tool-ai-link { font-size:13px; }
 }
+
+/* Keep the three editorial columns and add one grounded project reference per principle. */
+.portfolio-home .planning-grid > article { grid-row:span 4; grid-template-rows:subgrid; }
+.portfolio-home .planning-grid > article .planning-evidence { display:flex; align-items:center; justify-content:space-between; gap:12px; min-width:0; align-self:stretch; margin-top:24px; border-top:1px solid var(--line); padding:16px 0 0; transition:color .18s ease; }
+.portfolio-home .planning-evidence-copy { display:grid; gap:5px; min-width:0; }
+.portfolio-home .planning-evidence-project { font-size:14px; font-weight:650; color:var(--ink); }
+.portfolio-home .planning-evidence-example { font-size:14px; line-height:1.6; color:var(--muted); word-break:keep-all; }
+.portfolio-home .planning-evidence .arrow { width:18px; height:18px; transition:transform .18s ease; }
+.portfolio-home .planning-evidence:hover .planning-evidence-project { color:var(--coral); }
+@media(hover:hover) and (prefers-reduced-motion:no-preference) { .portfolio-home .planning-evidence:hover .arrow { transform:translate(3px,-3px); } }
+@media(max-width:760px) { .portfolio-home .planning-grid > article { grid-row:auto; grid-template-rows:auto auto auto auto; } .portfolio-home .planning-grid > article .planning-evidence { grid-row:4; margin-top:2px; padding-top:12px; } }
+@media(prefers-reduced-motion:reduce) { .portfolio-home .planning-evidence,.portfolio-home .planning-evidence .arrow { transition:none; } }
