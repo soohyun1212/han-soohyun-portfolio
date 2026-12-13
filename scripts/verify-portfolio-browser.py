@@ -23,7 +23,17 @@ with tempfile.TemporaryDirectory() as temp:
             page.set_viewport_size({"width": width, "height": 1080 if width > 1000 else 844})
             page.goto(origin + BASE, wait_until="networkidle")
             page.evaluate("document.fonts.ready")
-            semantic_icons = page.locator(".portfolio-home .portfolio-icon:not(.ai-stage-marker .portfolio-icon)")
+            examples = page.locator(".ai-work-examples")
+            assert examples.count() == 1
+            assert not examples.evaluate("(el) => el.open")
+            examples.locator("summary").click()
+            assert examples.evaluate("(el) => el.open")
+            assert examples.locator(".ai-examples-grid article").count() == 3
+            assert examples.locator(".ai-example-links a").count() == 6
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), width
+            examples.locator("summary").click()
+            assert not examples.evaluate("(el) => el.open")
+            semantic_icons = page.locator(".portfolio-home .portfolio-icon:not(.ai-stage-marker .portfolio-icon):not(.ai-work-examples .portfolio-icon)")
             names = semantic_icons.evaluate_all("(icons) => icons.map(icon => icon.dataset.icon)")
             paths = semantic_icons.evaluate_all("(icons) => icons.map(icon => icon.innerHTML)")
             assert len(names) == 30, names
