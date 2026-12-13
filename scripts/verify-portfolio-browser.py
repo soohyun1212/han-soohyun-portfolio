@@ -23,7 +23,7 @@ with tempfile.TemporaryDirectory() as temp:
             page.set_viewport_size({"width": width, "height": 1080 if width > 1000 else 844})
             page.goto(origin + BASE, wait_until="networkidle")
             page.evaluate("document.fonts.ready")
-            semantic_icons = page.locator(".portfolio-home .portfolio-icon")
+            semantic_icons = page.locator(".portfolio-home .portfolio-icon:not(.ai-stage-marker .portfolio-icon)")
             names = semantic_icons.evaluate_all("(icons) => icons.map(icon => icon.dataset.icon)")
             paths = semantic_icons.evaluate_all("(icons) => icons.map(icon => icon.innerHTML)")
             assert len(names) == 30, names
@@ -158,7 +158,8 @@ with tempfile.TemporaryDirectory() as temp:
             for link in page.locator(".project-pagination a:has(strong)").all():
                 target = link.get_attribute("href").rstrip("/").split("/")[-1]
                 assert link.locator("strong").inner_text() == project_titles[target], (slug,target)
-            assert page.locator(".case-study main .portfolio-icon").count() == 0, slug
+            assert page.locator(".case-study main .case-flow").count() == 1, slug
+            assert page.locator(".case-study main .case-flow .portfolio-icon").count() == 3, slug
             assert page.locator(".detail-footer .contact-action").count() == 2, slug
             assert page.locator(".detail-footer .contact-form").count() == 1, slug
             assert page.locator(".detail-footer .contact-form input[required]").count() == 2, slug
