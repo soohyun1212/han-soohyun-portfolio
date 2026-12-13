@@ -283,8 +283,8 @@ with tempfile.TemporaryDirectory() as temp:
                 assert page.locator('#process .evidence-step').nth(3).locator('a[href$="#page=57"]').count() == 1
                 assert page.locator('#process a[href$="#page=67"]').count() == 0
             if slug == "weverse":
-                assert "2차 90%" in page.locator("#result").inner_text()
-                assert "원본 보고서 45쪽" in page.locator("#result").inner_text()
+                assert "92%" in page.locator("#result").inner_text()
+                assert "원자료 재계산" not in page.locator("#result").inner_text()
                 assert page.locator("#result .outcome-stat").count() == 2
                 assert images.count() == 5
                 assert all("사용성 평가를 통한 Weverse 미디어 탐색 경로 개선 (발표 자료).pdf#page=" in a.get_attribute("href") for a in page.locator("#process .evidence-figure figcaption a").all())
