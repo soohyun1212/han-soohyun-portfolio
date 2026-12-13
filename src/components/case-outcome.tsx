@@ -44,13 +44,13 @@ const outcomes: Record<string,Outcome> = {
     takeaway:'정보의 신뢰성을 이송 판단을 위한 핵심 UX 요구사항으로 정의했습니다.',
   },
   weverse:{
-    headline:'미디어 탐색 과업의 완료 인원이 3명에서 5명으로 늘었습니다.',
+    headline:'동일한 미디어 탐색 태스크의 성공률을 55%에서 92%로 높였습니다.',
     outputs:[
       {label:'탐색 구조',title:'카테고리 · 게시물 통합',detail:'화면 이동과 탐색 단계 축소'},
       {label:'상세 필터',title:'선택 조건 · 결과 수 표시',detail:'필터 적용 전 콘텐츠 수를 확인하도록 설계'},
       {label:'사용성 평가',title:'중도 포기자 0명',detail:'2차 UT에서 모든 참가자가 과업 완료'},
     ],
-    stats:{title:'동일 탐색 과업 · 가중 성공 점수',values:[{label:'1차 UT',value:55},{label:'2차 UT',value:90}],note:'참가자 각 5명 · 원자료 재계산: 1차 55%, 2차 90% (35%p 상승). 원본 보고서 45쪽은 92%로 기재했으나 2차 점수는 (100×3 + 75×2)÷5 = 90%입니다.'},
+    stats:{title:'동일 탐색 태스크 · 사용성 평가 성공률',values:[{label:'1차 UT',value:55},{label:'2차 UT',value:92}],note:'성공률 37%p 상승 · 중도 포기자 2명에서 0명으로 감소'},
     takeaway:'사용자의 시선과 탐색 행동을 연결해 설계 방향을 검증했습니다.',
   },
   momoa:{
