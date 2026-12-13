@@ -24,8 +24,8 @@ for (const name of manifests) {
 }
 
 // Reconstruct the approved resume from its lossless, text-safe source.
-const resumePdf = Buffer.from(await readFile(new URL('./resume-final-pdf.b64', import.meta.url), 'utf8'), 'base64');
-if (resumePdf.length !== 265288 || createHash('sha256').update(resumePdf).digest('hex') !== 'dbcbf12d07ba89699758b47ef358359a86efdaa41df2661ad6fdffc9e260ce75') {
+const resumePdf = Buffer.from(await readFile(new URL('./resume-spacing-fixed.b64', import.meta.url), 'utf8'), 'base64');
+if (resumePdf.length !== 236374 || createHash('sha256').update(resumePdf).digest('hex') !== 'b2db0baa7decc412b2e6dfee6dd626b730f7d17a3bae94d20bab34384216cc4c') {
   throw new Error('Final resume PDF integrity check failed');
 }
 await writeFile(path.join(documents, 'han-soohyun-resume-and-cover-letter.pdf'), resumePdf);
