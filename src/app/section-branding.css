@@ -225,3 +225,26 @@
   .portfolio-home .tools-table > .tool-row { column-gap:12px; row-gap:12px; padding-block:24px; }
   .portfolio-home .contact-grid { row-gap:34px; }
 }
+
+/* Tool names stay prominent; the smaller second line explains their application.
+   Preserve the original editorial rows rather than introducing another card grid. */
+.portfolio-home .tools-capabilities > .tool-row { align-items:start; }
+.portfolio-home .tools-capabilities > .tool-row .tool-mark,
+.portfolio-home .tools-capabilities > .tool-row > h3 { align-self:start; margin-top:5px; }
+.portfolio-home .tool-capability { min-width:0; display:grid; gap:9px; }
+.portfolio-home .tool-names { display:flex; flex-wrap:wrap; align-items:baseline; column-gap:0; row-gap:2px; margin:0; padding:0; list-style:none; font-size:clamp(20px,2vw,29px); line-height:1.45; letter-spacing:-.035em; font-weight:500; }
+.portfolio-home .tool-names li { display:inline-flex; align-items:baseline; }
+.portfolio-home .tool-names li:not(:last-child)::after { content:'·'; color:var(--muted); margin-inline:10px; font-weight:400; }
+.portfolio-home .tools-capabilities .tool-application { margin:0; font-size:16px; line-height:1.75; letter-spacing:-.015em; color:var(--muted); word-break:keep-all; overflow-wrap:anywhere; }
+.portfolio-home .tool-ai-link { justify-self:start; display:inline-flex; align-items:center; gap:7px; margin-top:2px; font-size:14px; text-decoration:underline; text-underline-offset:4px; }
+.portfolio-home .tool-ai-link:hover { color:var(--coral); }
+.portfolio-home .tool-ai-link .arrow { width:15px; height:15px; }
+@media(max-width:760px) {
+  .portfolio-home .tools-capabilities > .tool-row { gap:8px 12px; }
+  .portfolio-home .tools-capabilities > .tool-row > h3 { align-self:center; margin-top:0; }
+  .portfolio-home .tool-capability { grid-column:2; gap:7px; }
+  .portfolio-home .tool-names { font-size:20px; }
+  .portfolio-home .tool-names li:not(:last-child)::after { margin-inline:7px; }
+  .portfolio-home .tools-capabilities .tool-application { font-size:14px; }
+  .portfolio-home .tool-ai-link { font-size:13px; }
+}
