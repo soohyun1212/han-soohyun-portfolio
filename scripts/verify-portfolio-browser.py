@@ -23,6 +23,12 @@ with tempfile.TemporaryDirectory() as temp:
             page.set_viewport_size({"width": width, "height": 1080 if width > 1000 else 844})
             page.goto(origin + BASE, wait_until="networkidle")
             page.evaluate("document.fonts.ready")
+            for section, menu in (("about", "about"), ("projects", "projects"), ("planning-approach", "about"), ("contact", "contact")):
+                page.locator("#" + section).evaluate("(el) => el.scrollIntoView({behavior:'instant',block:'start'})")
+                page.wait_for_function("(menu) => document.querySelector('.site-header nav a[aria-current]')?.hash === '#' + menu", arg=menu)
+                assert page.locator(".site-header nav a[aria-current]").count() == 1
+            page.evaluate("window.scrollTo({top:0,behavior:'instant'})")
+            page.wait_for_function("!document.querySelector('.site-header nav a[aria-current]')")
             examples = page.locator(".ai-work-examples")
             assert examples.count() == 1
             assert not examples.evaluate("(el) => el.open")
@@ -159,6 +165,7 @@ with tempfile.TemporaryDirectory() as temp:
         print("Both clipboard actions produce native browser alerts", flush=True)
         for slug in ("aqui", "medi-bridge", "hanatour", "jeju-emergency", "weverse", "momoa", "rocket-fresh", "kaywon"):
             page.goto(origin + BASE + "projects/" + slug + "/", wait_until="networkidle")
+            page.wait_for_function("document.querySelector('.site-header nav a[aria-current]')?.hash === '#projects'")
             assert page.locator(".case-lead h1").count() == 1
             assert page.locator(".case-highlight").count() == 0, slug
             project_data = next(p for p in json.loads((ROOT/'src/data/projects.json').read_text(encoding='utf-8')) if p['slug']==slug)
