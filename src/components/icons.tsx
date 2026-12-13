@@ -7,7 +7,7 @@ export function Arrow({ diagonal = false, className = '' }: { diagonal?: boolean
 
 // Original Lucide SVG geometries, upstream commit e284334dbe0a2d4ec1d6656f829b9c86355b9d8a.
 // License: docs/LUCIDE-LICENSE.txt.
-export type IconName = 'search' | 'target' | 'users' | 'network' | 'layout' | 'scan' | 'layers' | 'document' | 'sparkles' | 'education' | 'award' | 'mail' | 'phone' | 'copy' | 'check' | 'calendar' | 'smartphone' | 'atsign' | 'pin' | 'compass' | 'hierarchy' | 'handshake' | 'penruler' | 'presentation' | 'paw' | 'medical' | 'plane' | 'ambulance' | 'play' | 'calendarcheck' | 'basket' | 'campus' | 'clipboard';
+export type IconName = 'search' | 'target' | 'users' | 'network' | 'layout' | 'scan' | 'layers' | 'document' | 'sparkles' | 'education' | 'award' | 'mail' | 'phone' | 'copy' | 'check' | 'calendar' | 'smartphone' | 'atsign' | 'pin' | 'compass' | 'hierarchy' | 'handshake' | 'penruler' | 'presentation' | 'paw' | 'medical' | 'plane' | 'ambulance' | 'play' | 'calendarcheck' | 'basket' | 'campus' | 'clipboard' | 'stethoscope' | 'filter' | 'pill' | 'archive' | 'clock';
 const shapes: Record<IconName, ReactNode> = {
   search: <><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></>,
   target: <><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></>,
@@ -35,7 +35,12 @@ const shapes: Record<IconName, ReactNode> = {
   presentation: <><path d="M2 3h20"/><path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3"/><path d="m7 21 5-5 5 5"/></>,
   // Rounded, symmetrical four-toe outline based on the supplied visual reference.
   paw: <><ellipse cx="8.5" cy="5.2" rx="2.3" ry="2.65"/><ellipse cx="15.5" cy="5.2" rx="2.3" ry="2.65"/><ellipse cx="3.65" cy="10.3" rx="1.9" ry="2.15"/><ellipse cx="20.35" cy="10.3" rx="1.9" ry="2.15"/><path d="M12 11.6 C9.2 11.6 5.9 15.2 5.9 18.4 C5.9 20.6 7.5 21.5 9.5 20.8 C10.5 20.4 11.2 20 12 20 C12.8 20 13.5 20.4 14.5 20.8 C16.5 21.5 18.1 20.6 18.1 18.4 C18.1 15.2 14.8 11.6 12 11.6 Z"/></>,
-  medical: <><path d="M12 11v4"/><path d="M14 13h-4"/><path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M18 6v14"/><path d="M6 6v14"/><rect width="20" height="14" x="2" y="6" rx="2"/></>,
+  medical: <><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78Z"/><path d="M3.5 12h4.2l2-3.2 2.8 6.4 2-3.2h6"/></>,
+  stethoscope: <><path d="M6 3H4v5a6 6 0 0 0 12 0V3h-2M10 14v3a5 5 0 0 0 10 0v-2"/><circle cx="20" cy="12.5" r="2.5"/></>,
+  filter: <><path d="M3 4h18l-7 8v6l-4 2v-8Z"/></>,
+  pill: <><path d="M10.5 3.8a5.7 5.7 0 0 1 8 8l-7 7a5.7 5.7 0 0 1-8-8Z"/><path d="m8 8 8 8"/></>,
+  archive: <><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v12h14V8M10 12h4"/></>,
+  clock: <><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></>,
   plane: <><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2"/></>,
   ambulance: <><path d="M10 10H6"/><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.28a1 1 0 0 0-.684-.948l-1.923-.641a1 1 0 0 1-.578-.502l-1.539-3.076A1 1 0 0 0 16.382 8H14"/><path d="M8 8v4"/><path d="M9 18h6"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></>,
   play: <><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 3v18"/><path d="M3 7.5h4"/><path d="M3 12h18"/><path d="M3 16.5h4"/><path d="M17 3v18"/><path d="M17 7.5h4"/><path d="M17 16.5h4"/></>,
@@ -45,5 +50,5 @@ const shapes: Record<IconName, ReactNode> = {
   clipboard: <><path d="m15 11-3 3 3 3"/><path d="M16 4h2a2 2 0 0 1 2 2v4"/><path d="M20 14h-8"/><path d="M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/><rect x="8" y="2" width="8" height="4" rx="1"/></>,
 };
 export function PortfolioIcon({name,className=''}:{name:IconName;className?:string}) {
-  return <svg className={`portfolio-icon ${className}`} data-icon={name} data-icon-source={name==='paw'?'rounded-paw':'lucide'} viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">{shapes[name]}</svg>;
+  return <svg className={`portfolio-icon ${className}`} data-icon={name} data-icon-source={name==='paw'?'rounded-paw':name==='medical'?'heart-pulse': 'lucide'} viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">{shapes[name]}</svg>;
 }
