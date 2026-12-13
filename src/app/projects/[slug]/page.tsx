@@ -28,7 +28,7 @@ export function generateStaticParams() { return projects.map(p => ({ slug: p.slu
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const p = projects.find(p => p.slug === slug);
-  return { title: p ? `${p.name} | 한수현 포트폴리오` : '한수현 포트폴리오', description: p?.summary };
+  return { title: p ? `${p.title} | 한수현 포트폴리오` : '한수현 포트폴리오', description: p?.summary };
 }
 
 export default async function ProjectDetail({ params }: { params: Promise<{ slug: string }> }) {
@@ -108,7 +108,7 @@ export default async function ProjectDetail({ params }: { params: Promise<{ slug
       </div>
       </div>
     </div>
-    <nav className="project-pagination page-wrap" aria-label="프로젝트 이동">{index>0 ? <Link prefetch={false} href={`/projects/${ordered[index-1].slug}`}><span>← 이전 프로젝트</span><strong>{ordered[index-1].name}</strong></Link> : <span aria-hidden="true"/>}<Link className="project-list-link" href="/#projects">프로젝트 목록<span>↗</span></Link>{index<ordered.length-1 ? <Link prefetch={false} className="next-project" href={`/projects/${ordered[index+1].slug}`}><span>다음 프로젝트 →</span><strong>{ordered[index+1].name}</strong></Link> : <span aria-hidden="true"/>}</nav>
+    <nav className="project-pagination page-wrap" aria-label="프로젝트 이동">{index>0 ? <Link prefetch={false} href={`/projects/${ordered[index-1].slug}`}><span>← 이전 프로젝트</span><strong>{ordered[index-1].title}</strong></Link> : <span aria-hidden="true"/>}<Link className="project-list-link" href="/#projects">프로젝트 목록<span>↗</span></Link>{index<ordered.length-1 ? <Link prefetch={false} className="next-project" href={`/projects/${ordered[index+1].slug}`}><span>다음 프로젝트 →</span><strong>{ordered[index+1].title}</strong></Link> : <span aria-hidden="true"/>}</nav>
   </main>
     <div id="contact" className="detail-footer contact-section">
       <div className="page-wrap detail-contact">

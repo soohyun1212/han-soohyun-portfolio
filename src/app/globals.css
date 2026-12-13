@@ -767,3 +767,11 @@ html:has(.detail-page) { scroll-padding-top: 94px; }
   .detail-page .case-reading-body .detail-section { padding-block: 32px 42px; }
   .detail-page .case-reading-body .detail-section-label { margin-bottom: 22px; }
 }
+
+/* Full project titles in navigation: allow natural wrapping on narrow screens. */
+.project-pagination { grid-template-columns: minmax(0,1fr) minmax(0,.72fr) minmax(0,1fr); }
+.project-pagination > a { min-width: 0; }
+.project-pagination strong { line-height: 1.5; white-space: normal; word-break: keep-all; overflow-wrap: anywhere; }
+@media (max-width:760px) {
+  .project-pagination { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}

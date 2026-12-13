@@ -1,5 +1,6 @@
 """Browser regression checks on the actual static export, before deploying."""
 import functools
+import json
 import http.server
 from pathlib import Path
 import tempfile
@@ -99,6 +100,11 @@ with tempfile.TemporaryDirectory() as temp:
         for slug in ("aqui", "medi-bridge", "hanatour", "jeju-emergency", "weverse", "momoa", "rocket-fresh", "kaywon"):
             page.goto(origin + BASE + "projects/" + slug + "/", wait_until="networkidle")
             assert page.locator(".case-lead h1").count() == 1
+            project_titles = {p['slug']:p['title'] for p in json.loads((ROOT/'src/data/projects.json').read_text(encoding='utf-8'))}
+            assert page.title() == project_titles[slug] + " | 한수현 포트폴리오", slug
+            for link in page.locator(".project-pagination a:has(strong)").all():
+                target = link.get_attribute("href").rstrip("/").split("/")[-1]
+                assert link.locator("strong").inner_text() == project_titles[target], (slug,target)
             assert page.locator(".case-study main .portfolio-icon").count() == 0, slug
             assert page.locator(".detail-footer .contact-action").count() == 2, slug
             assert page.locator(".detail-footer .site-footer .personal-downloads a").count() == 2, slug
