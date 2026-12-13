@@ -8,7 +8,6 @@ import { ProjectCover } from '@/components/project-card';
 import { MetadataList } from '@/components/metadata-list';
 import { DownloadButton } from '@/components/download-button';
 import { CaseOutcome, CaseReflection } from '@/components/case-outcome';
-import { CaseHighlight } from '@/components/case-highlight';
 import { ProcessEvidence } from '@/components/process-evidence';
 import evidenceData from '@/data/project-evidence.json';
 import type { EvidenceManifest } from '@/components/process-evidence';
@@ -55,7 +54,6 @@ export default async function ProjectDetail({ params }: { params: Promise<{ slug
       </header>
       <dl className="case-meta">{[['담당 역할',project.role],['팀 구성',project.team],['기간',project.period],['산출물',project.materials.join(' · ')]].map(([label,value]) => <div key={label} className={label==='산출물' && documents.length>0 ? 'case-meta-deliverables' : undefined}><dt>{label}</dt><dd>{label==='산출물' && documents.length>0 ? <a className="case-meta-deliverables-link" href="#deliverables" aria-label={value+' · 프로젝트 자료로 이동'}><MetadataList value={value}/><span className="case-meta-deliverables-arrow" aria-hidden="true">↓</span></a> : <MetadataList value={value}/>}</dd></div>)}</dl>
       {project.awards?.length ? <div className="case-awards"><span className="case-awards-label">수상 및 선정</span><div>{project.awards.map(a => <p key={a.name}><span>{a.name} <strong>{a.distinction}</strong></span>{a.date && <small>{a.date}</small>}</p>)}</div></div> : null}
-      <CaseHighlight slug={slug}/>
       <div className="case-reading-grid">
       <nav className="case-jump-nav" aria-label="프로젝트 목차">
         <p className="case-toc-heading">목차</p>

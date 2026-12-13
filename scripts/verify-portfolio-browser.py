@@ -150,18 +150,9 @@ with tempfile.TemporaryDirectory() as temp:
         for slug in ("aqui", "medi-bridge", "hanatour", "jeju-emergency", "weverse", "momoa", "rocket-fresh", "kaywon"):
             page.goto(origin + BASE + "projects/" + slug + "/", wait_until="networkidle")
             assert page.locator(".case-lead h1").count() == 1
-            highlight = page.locator(".case-highlight")
-            assert highlight.count() == (1 if slug in ("aqui", "hanatour") else 0), slug
-            if slug in ("aqui", "hanatour"):
-                assert highlight.locator(".case-highlight-metric").count() == 3
-                assert highlight.locator('a[href="#overview"]').count() == 1
-                assert highlight.evaluate("(el)=>el.compareDocumentPosition(document.querySelector('.case-reading-grid')) & Node.DOCUMENT_POSITION_FOLLOWING") == 4
-                assert highlight.locator(".case-highlight-bars").count() == (2 if slug=="hanatour" else 0)
-                values = highlight.locator(".case-highlight-value").all_text_contents()
-                assert values == (["64명","사별 전후","앱 · 웹 · 전시"] if slug=="aqui" else ["50% → 95%","85% → 95%","16명 전원 선택"]), values
-                for w in (1440,390):
-                    page.set_viewport_size({"width":w,"height":900})
-                    assert highlight.evaluate("(el)=>el.scrollWidth <= el.clientWidth + 1"), (slug,w)
+            assert page.locator(".case-highlight").count() == 0, slug
+            project_data = next(p for p in json.loads((ROOT/'src/data/projects.json').read_text(encoding='utf-8')) if p['slug']==slug)
+            assert page.locator("#process .evidence-step h3").all_text_contents() == [step["title"] for step in project_data["process"]], slug
             project_titles = {p['slug']:p['title'] for p in json.loads((ROOT/'src/data/projects.json').read_text(encoding='utf-8'))}
             assert page.title() == project_titles[slug] + " | 한수현 포트폴리오", slug
             for link in page.locator(".project-pagination a:has(strong)").all():

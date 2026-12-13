@@ -372,38 +372,3 @@ html:has(.case-study) { scroll-padding-top:calc(var(--portfolio-header-height,76
   .case-study .detail-footer .site-footer { margin-top:42px; }
   .case-study .detail-contact .contact-grid { grid-template-columns:minmax(0,1fr); gap:22px; }
 }
-
-/* Phase 1: a compact, evidence-led overview for Aqui and HANATOUR only. */
-.case-study .case-highlight { margin-top:32px; padding:28px 0 0; border-top:1px solid var(--ink); }
-.case-study .case-highlight-heading { display:flex; justify-content:space-between; align-items:flex-end; gap:24px; margin-bottom:24px; }
-.case-study .case-highlight-heading > div { min-width:0; }
-.case-study .case-highlight-kicker { display:block; font-size:12px; letter-spacing:.08em; color:var(--muted); margin-bottom:8px; }
-.case-study .case-highlight h2 { font-size:clamp(22px,2.15vw,32px); font-weight:650; line-height:1.4; letter-spacing:-.035em; word-break:keep-all; margin:0; }
-.case-study .case-highlight-link { display:inline-flex; align-items:center; gap:8px; flex-shrink:0; font-size:14px; font-weight:500; min-height:44px; }
-.case-study .case-highlight-link .arrow { width:17px; height:17px; }
-.case-study .case-highlight-link:hover { color:var(--coral); text-decoration:underline; text-underline-offset:4px; }
-.case-study .case-highlight-metrics { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); border-block:1px solid var(--line); }
-.case-study .case-highlight-metric { min-width:0; padding:22px 24px; border-inline-start:1px solid var(--line); }
-.case-study .case-highlight-metric:first-child { padding-inline-start:0; border-inline-start:0; }
-.case-study .case-highlight-metric:last-child { padding-inline-end:0; }
-.case-study .case-highlight-metric dt { font-size:14px; color:var(--muted); line-height:1.5; word-break:keep-all; margin-bottom:10px; }
-.case-study .case-highlight-metric dd { margin:0; }
-.case-study .case-highlight-value { display:block; font-size:clamp(24px,2.65vw,38px); font-weight:650; line-height:1.3; letter-spacing:-.045em; font-variant-numeric:tabular-nums; word-break:keep-all; overflow-wrap:anywhere; }
-.case-study .case-highlight-detail { display:block; font-size:14px; line-height:1.6; color:var(--muted); margin-top:10px; word-break:keep-all; }
-.case-study .case-highlight-bars { display:grid; gap:5px; max-width:250px; margin-top:12px; }
-.case-study .case-highlight-bars > span { display:block; height:7px; background:#eee; }
-.case-study .case-highlight-bars i { display:block; height:100%; background:#aaa; }
-.case-study .case-highlight-bars > span:last-child i { background:var(--coral); }
-.case-study .case-highlight-note { font-size:13px; color:var(--muted); line-height:1.65; margin:12px 0 0; word-break:keep-all; }
-.case-study .case-highlight-contribution { display:grid; grid-template-columns:100px minmax(0,1fr) auto; align-items:center; gap:18px; padding:20px 0; margin-top:14px; border-bottom:1px solid var(--line); }
-.case-study .case-highlight-contribution h3 { font-size:16px; font-weight:600; }
-.case-study .case-highlight-contribution p { font-size:15px; line-height:1.7; word-break:keep-all; }
-@media(max-width:760px) {
-  .case-study .case-highlight { margin-top:24px; padding-top:22px; }
-  .case-study .case-highlight-heading { display:block; margin-bottom:12px; }
-  .case-study .case-highlight-heading .case-highlight-link { margin-top:4px; }
-  .case-study .case-highlight-metrics { grid-template-columns:minmax(0,1fr); }
-  .case-study .case-highlight-metric,.case-study .case-highlight-metric:first-child,.case-study .case-highlight-metric:last-child { padding:16px 0; border-inline-start:0; border-top:1px solid var(--line); }
-  .case-study .case-highlight-metric:first-child { border-top:0; }
-  .case-study .case-highlight-contribution { grid-template-columns:minmax(0,1fr); gap:6px; }
-}
