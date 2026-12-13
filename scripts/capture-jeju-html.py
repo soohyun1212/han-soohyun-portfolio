@@ -35,7 +35,12 @@ with sync_playwright() as p:
             page.evaluate("() => document.fonts.ready")
             page.add_style_tag(content='#hud,#timer,#play{display:none!important} *,*::before,*::after{animation:none!important;transition:none!important}')
             slide.evaluate("""async s => { await Promise.all([...s.querySelectorAll('img')].map(i => i.decode())); }""")
-            page.wait_for_timeout(150)
+            # The original deck animates its numeric counters for 1.6s after a 350ms delay.
+            if slide.locator('[data-count]').count():
+                page.wait_for_timeout(2300)
+                assert slide.locator('[data-count]').evaluate_all("els => els.every(el => el.textContent === Number(el.dataset.count).toLocaleString('ko-KR', {minimumFractionDigits: +(el.dataset.dec||0), maximumFractionDigits: +(el.dataset.dec||0)}) + (el.dataset.suffix||''))"), f'Incomplete counter animation on slide {n}'
+            else:
+                page.wait_for_timeout(150)
             assert slide.evaluate("(s)=>s.classList.contains('on')"), n
             box=slide.bounding_box()
             assert box and abs(box['width']-1920)<2 and abs(box['height']-1080)<2, box
