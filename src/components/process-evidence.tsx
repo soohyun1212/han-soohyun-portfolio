@@ -2,6 +2,7 @@
 import { Fragment, useRef, useState } from 'react';
 import { withBasePath } from '@/lib/site-path';
 import { publishedPdfPath } from '@/lib/pdf-path';
+import { CaseFlow } from './case-flow';
 import { StatChart } from './stat-chart';
 
 export type Evidence = { image: string; document: string; page: number; width: number; height: number; heading?: string; source?: 'web' | 'photo' | 'html' };
@@ -79,6 +80,7 @@ export function ProcessEvidence({ slug = '', steps, evidence, gallery = [] }: { 
             <h3>{step.title}</h3>
             {survey && <CareSurvey/>}
             <p><Emphasis text={body} phrases={art?.emphasis[i]??[]}/></p>
+            {slug==='aqui' && i===1 && <CaseFlow id="aqui-ai"/>}
           </div>
           {items.length > 0 && <div className="evidence-gallery" data-count={items.length}>
             {items.map((item, j) => <figure className="evidence-figure" key={item.image}>
