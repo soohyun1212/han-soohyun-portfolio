@@ -73,7 +73,6 @@ export function ContactActions() {
   return <div className="contact-workspace">
     <section className="contact-details" aria-labelledby="contact-details-title">
       <h3 id="contact-details-title">연락처</h3>
-      <p className="contact-details-intro">채용, 프로젝트 및 협업에 관한 연락을 기다립니다.</p>
       <div className="contact-grid">
         <div>
           <span className="contact-label"><PortfolioIcon name="mail"/>E-MAIL</span>
