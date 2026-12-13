@@ -133,3 +133,29 @@
   #built-with-ai .section-header.section-header h2 { flex-wrap:wrap; }
 }
 @media (prefers-reduced-motion:reduce) { .ai-history-link,.ai-history-link .arrow,.ai-production-stage { transition:none; } }
+
+/* Real implementation examples remain compact until intentionally expanded. */
+.ai-work-examples { margin-top:clamp(26px,3vw,42px); border-top:1px solid var(--ink); border-bottom:1px solid var(--line); }
+.ai-work-examples > summary { display:flex; align-items:center; justify-content:space-between; gap:20px; cursor:pointer; list-style:none; padding:20px 0; }
+.ai-work-examples > summary::-webkit-details-marker { display:none; }
+.ai-examples-title { display:grid; gap:3px; }
+.ai-examples-title > span { font-size:12px; letter-spacing:.055em; color:var(--muted); }
+.ai-examples-title > strong { font-size:clamp(18px,1.5vw,22px); line-height:1.45; font-weight:600; }
+.ai-examples-toggle { display:flex; align-items:center; gap:10px; font-size:14px; flex:none; }
+.ai-examples-toggle svg { transition:transform .2s ease; }
+.ai-examples-close,.ai-work-examples[open] .ai-examples-open { display:none; }
+.ai-work-examples[open] .ai-examples-close { display:inline; }
+.ai-work-examples[open] .ai-examples-toggle svg { transform:rotate(180deg); }
+.ai-examples-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(18px,2.5vw,36px); padding:6px 0 26px; }
+.ai-examples-grid > article { min-width:0; display:flex; flex-direction:column; border-top:1px solid var(--line); padding-top:16px; }
+.ai-example-mark { display:flex; align-items:center; gap:10px; color:var(--muted); font-size:13px; }
+.ai-example-mark .portfolio-icon { width:23px;height:23px; stroke-width:1.5; color:var(--ink); }
+.ai-examples-grid h3 { font-size:18px; font-weight:600; margin:12px 0 8px; }
+.ai-examples-grid p { font-size:15px; line-height:1.75; color:var(--muted); word-break:keep-all; margin-bottom:18px; }
+.ai-example-links { margin-top:auto; display:flex; flex-wrap:wrap; gap:8px 18px; }
+.ai-example-links a { font-size:13px; text-decoration:underline; text-underline-offset:4px; }
+.ai-example-links a:hover { color:var(--coral); }
+.ai-example-links .arrow { width:14px; height:14px; }
+.ai-work-examples + .ai-production-evidence { border-top:0; margin-top:0; }
+@media(max-width:760px) { .ai-examples-grid { grid-template-columns:minmax(0,1fr); gap:22px; } .ai-work-examples > summary { gap:12px; } .ai-examples-toggle { font-size:12px; gap:5px; } .ai-examples-grid p { font-size:14px; } }
+@media(prefers-reduced-motion:reduce) { .ai-examples-toggle svg { transition:none; } }
