@@ -8,6 +8,7 @@ import { ProjectCover } from '@/components/project-card';
 import { MetadataList } from '@/components/metadata-list';
 import { DownloadButton } from '@/components/download-button';
 import { CaseOutcome, CaseReflection } from '@/components/case-outcome';
+import { CaseFlow } from '@/components/case-flow';
 import { ProcessEvidence } from '@/components/process-evidence';
 import evidenceData from '@/data/project-evidence.json';
 import type { EvidenceManifest } from '@/components/process-evidence';
@@ -87,7 +88,7 @@ export default async function ProjectDetail({ params }: { params: Promise<{ slug
             <div className="case-decision-title"><span className="case-decision-index" aria-hidden="true">{String(i+1).padStart(2,'0')}</span><h3>{d.title}</h3></div>
             <div className="case-decision-columns">
               <div className="decision-reason"><h4>기획 근거</h4><p>{d.evidence}</p></div>
-              <div className="decision-response"><h4>설계 반영</h4><p>{d.change}</p></div>
+              <div className="decision-response"><h4>설계 반영</h4><p>{d.change}</p><CaseFlow id={slug+'-'+i}/></div>
             </div>
           </article>)}</div>
         </section>
