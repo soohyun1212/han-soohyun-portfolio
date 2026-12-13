@@ -775,3 +775,7 @@ html:has(.detail-page) { scroll-padding-top: 94px; }
 @media (max-width:760px) {
   .project-pagination { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
+
+/* Shared viewport recommendation, on both home and project detail footers. */
+.site-footer .footer-resolution { flex: 0 0 100%; margin: 0; color: inherit; opacity: .75; font-size: 14px; line-height: 1.65; word-break: keep-all; }
+@media (max-width: 760px) { .site-footer .footer-resolution { font-size: 13px; } }
