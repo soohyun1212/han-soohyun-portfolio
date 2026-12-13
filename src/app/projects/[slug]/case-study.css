@@ -385,3 +385,23 @@ html:has(.case-study) { scroll-padding-top:calc(var(--portfolio-header-height,76
  .case-study .case-flow-item { font-size:12px; gap:6px; }
  .case-study .case-flow-item .portfolio-icon { width:23px; height:23px; }
 }
+
+/* Vertically balance the compact AI explanation against the interview slide.
+   The caption belongs to the figure, not the optical center of the image. */
+@media (min-width:1200px) {
+  .case-study #process .evidence-step[data-layout="side"] .evidence-step-copy:has(.case-flow) {
+    align-self:center;
+    padding-bottom:clamp(22px,2vw,34px);
+  }
+  .case-study #process .evidence-step[data-layout="side"] .evidence-step-copy:has(.case-flow) > h3 {
+    margin-bottom:clamp(12px,1.1vw,18px);
+  }
+  .case-study #process .evidence-step[data-layout="side"] .case-flow {
+    margin-top:clamp(18px,1.65vw,26px);
+    padding-top:clamp(18px,1.65vw,26px);
+  }
+}
+/* No extra spacer when the evidence stacks underneath the copy on mobile. */
+@media (max-width:1199px) {
+  .case-study #process .evidence-step-copy:has(.case-flow) { padding-bottom:0; }
+}
