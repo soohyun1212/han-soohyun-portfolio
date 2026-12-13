@@ -25,13 +25,13 @@ const outcomes: Record<string,Outcome> = {
     takeaway:'사별 전후 보호자의 상태에 맞춰 서비스의 기능과 역할을 정했습니다.',
   },
   hanatour:{
-    headline:'숙박·항공 메뉴 진입 성공률을 모두 95%로 높였습니다.',
+    headline:'프로토타입 평가에서 숙박·항공 메뉴 진입 성공 점수가 모두 95%로 상승했습니다.',
     outputs:[
       {label:'레이블 검증 인터뷰',title:'5명 전원 이해',detail:'보험 항공+호텔의 상품 구성을 정확히 예상'},
       {label:'화면 비교 설문',title:'16명 전원 선택',detail:'국내·해외 전환 영역 개선안 v.2 선택'},
       {label:'설계 산출물',title:'화면설계서',detail:'사용자 검증 결과 반영 · IA 및 운영 정의 구체화'},
     ],
-    stats:{title:'1·2차 사용성 평가 · 메뉴 진입 성공률',values:[{label:'숙박 기존',value:50},{label:'숙박 개선',value:95},{label:'항공 기존',value:85},{label:'항공 개선',value:95}],note:'동일 참가자 5명 · 보고서의 가중 성공 점수 기준',noteDetails:['평균 진입 시간','국내숙박 26초 → 5.2초','항공 10.8초 → 7초']},
+    stats:{title:'1·2차 사용성 평가 · 메뉴 진입 성공 점수',values:[{label:'숙박 기존',value:50},{label:'숙박 개선',value:95},{label:'항공 기존',value:85},{label:'항공 개선',value:95}],note:'동일 참가자 5명 · 성공 정도에 따른 가중 점수 · 1차 국내숙박 평균 시간은 진입 실패자 제외',noteDetails:['평균 진입 시간','국내숙박 26초 → 5.2초','항공 10.8초 → 7초']},
     takeaway:'문제의 유형에 맞춰 평가 방법을 설계하고 개선 효과를 검증했습니다.',
   },
   'jeju-emergency':{
@@ -44,21 +44,21 @@ const outcomes: Record<string,Outcome> = {
     takeaway:'정보의 신뢰성을 이송 판단을 위한 핵심 UX 요구사항으로 정의했습니다.',
   },
   weverse:{
-    headline:'동일한 미디어 탐색 태스크의 성공률을 55%에서 92%로 높였습니다.',
+    headline:'미디어 탐색 과업의 완료 인원이 3명에서 5명으로 늘었습니다.',
     outputs:[
       {label:'탐색 구조',title:'카테고리 · 게시물 통합',detail:'화면 이동과 탐색 단계 축소'},
       {label:'상세 필터',title:'선택 조건 · 결과 수 표시',detail:'필터 적용 전 콘텐츠 수를 확인하도록 설계'},
       {label:'사용성 평가',title:'중도 포기자 0명',detail:'2차 UT에서 모든 참가자가 과업 완료'},
     ],
-    stats:{title:'동일 탐색 태스크 · 사용성 평가 성공률',values:[{label:'1차 UT',value:55},{label:'2차 UT',value:92}],note:'성공률 37%p 상승 · 중도 포기자 2명에서 0명으로 감소'},
+    stats:{title:'동일 탐색 과업 · 가중 성공 점수',values:[{label:'1차 UT',value:55},{label:'2차 UT',value:90}],note:'참가자 각 5명 · 원자료 재계산: 1차 55%, 2차 90% (35%p 상승). 원본 보고서 45쪽은 92%로 기재했으나 2차 점수는 (100×3 + 75×2)÷5 = 90%입니다.'},
     takeaway:'사용자의 시선과 탐색 행동을 연결해 설계 방향을 검증했습니다.',
   },
   momoa:{
     headline:'약속 준비에 필요한 정보와 다음 행동을 한눈에 확인하도록 설계했습니다.',
     outputs:[
-      {label:'핵심 기능 01',title:'약속 진행률',detail:'현재 준비 상태를 한눈에 확인'},
-      {label:'핵심 기능 02',title:'오늘 약속 체크리스트',detail:'준비해야 할 항목과 다음 행동 파악'},
-      {label:'핵심 기능 03',title:'친구 도착 현황',detail:'서로의 상태를 확인하며 함께 준비'},
+      {label:'서비스 소개 01',title:'약속 진행률',detail:'현재 준비 상태를 한눈에 확인'},
+      {label:'서비스 소개 02',title:'오늘 약속 체크리스트',detail:'준비해야 할 항목과 다음 행동 파악'},
+      {label:'서비스 소개 03',title:'친구 도착 현황',detail:'서로의 상태를 확인하며 함께 준비'},
     ],
     takeaway:'사용자의 다음 행동을 기준으로 기능의 우선순위를 설계했습니다.',
   },
@@ -94,7 +94,7 @@ export function CaseOutcome({slug, result}:{slug:string; result:string}) {
       </article>)}
     </div>
     {slug==='jeju-emergency' && <p className="outcome-context">데이터 갱신·만료 및 연계 중단 상황을 고려한 화면설계와 업무 시나리오 기반 검증 계획을 제안서에 담았습니다.</p>}
-    {slug==='hanatour' && <p className="outcome-context">프로토타입 사용성 평가와 인터뷰·트리 테스트·화면 비교 설문 결과를 화면설계서에 반영했습니다.</p>}
+    {slug==='hanatour' && <p className="outcome-context">프로토타입 평가 결과를 화면설계서에 반영했습니다. 12주차 화면 연결 테스트의 실패 4건은 수정 후 재테스트에서 모두 통과했으며, 실제 운영 환경이 필요한 6건은 미검증으로 남겼습니다.</p>}
   </div>;
 }
 
