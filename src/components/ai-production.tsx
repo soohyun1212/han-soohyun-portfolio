@@ -7,7 +7,7 @@ import Link from 'next/link';
 const stages: { name: string; lead: string; role: string; description: string; icon: IconName }[] = [
   { name: 'PLAN', lead: 'ChatGPT', role: '기획 보조', description: '직접 정한 기획 방향과 레퍼런스를 바탕으로 구현 요구사항과 수정 프롬프트를 구체화했습니다.', icon: 'document' },
   { name: 'BUILD', lead: 'Codex', role: '구현 보조', description: '페이지와 컴포넌트를 구현하고 인터랙션과 반응형 화면을 수정했습니다.', icon: 'layout' },
-  { name: 'REVIEW', lead: '한수현', role: '직접 검수', description: '실제 화면을 확인하며 레이아웃, 인터랙션, 정보 정확성을 검수하고 수정 방향을 결정했습니다.', icon: 'scan' },
+  { name: 'REVIEW', lead: 'Creative Direction', role: '기획 및 검수', description: '실제 화면을 확인하며 레이아웃, 인터랙션, 정보 정확성을 검수하고 수정 방향을 결정했습니다.', icon: 'scan' },
   { name: 'PUBLISH', lead: 'GitHub Pages', role: '배포 및 검증', description: '사이트를 배포하고 주요 링크와 산출물의 접근성을 확인했습니다.', icon: 'network' },
 ];
 
