@@ -372,3 +372,16 @@ html:has(.case-study) { scroll-padding-top:calc(var(--portfolio-header-height,76
   .case-study .detail-footer .site-footer { margin-top:42px; }
   .case-study .detail-contact .contact-grid { grid-template-columns:minmax(0,1fr); gap:22px; }
 }
+
+/* Compact, three-step visual summaries, anchored under the relevant explanation. */
+.case-study .case-flow { display:grid; grid-template-columns:repeat(2,minmax(0,1.23fr)) minmax(0,1fr); list-style:none; padding:16px 0 0; margin:16px 0 0; border-top:1px solid var(--line); gap:3px; }
+.case-study .case-flow > li { min-width:0; display:grid; grid-template-columns:minmax(0,1fr) 18px; align-items:center; margin:0; padding:0; }
+.case-study .case-flow > li:last-child { grid-template-columns:minmax(0,1fr); }
+.case-study .case-flow-item { display:flex; flex-direction:column; gap:8px; align-items:center; justify-content:center; text-align:center; font-size:14px; font-weight:500; line-height:1.45; word-break:keep-all; overflow-wrap:anywhere; color:var(--ink); }
+.case-study .case-flow-item .portfolio-icon { display:block; width:24px; height:24px; flex:none; stroke-width:1.7; }
+.case-study .case-flow .case-flow-arrow { display:block; width:16px; height:16px; color:var(--muted); justify-self:center; }
+@media(max-width:760px) {
+ .case-study .case-flow { margin-top:13px; padding-top:14px; }
+ .case-study .case-flow-item { font-size:12px; gap:6px; }
+ .case-study .case-flow-item .portfolio-icon { width:23px; height:23px; }
+}
