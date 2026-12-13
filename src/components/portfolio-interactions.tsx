@@ -52,6 +52,34 @@ export function PortfolioInteractions() {
     const links = Array.from(nav?.querySelectorAll<HTMLAnchorElement>('a[href^="#"]') ?? []);
     const header = document.querySelector<HTMLElement>('.site-header');
     const anatomy = document.querySelector('.hero-anatomy');
+    const home = document.querySelector('.portfolio-home');
+    const detail = document.querySelector('.case-study');
+    const primaryLinks = Array.from(header?.querySelectorAll<HTMLAnchorElement>('nav a') ?? []);
+    const homeSections = [
+      ['about','about'], ['competencies','about'], ['projects','projects'],
+      ['planning-approach','about'], ['tools-and-skills','about'],
+      ['built-with-ai','about'], ['contact','contact'],
+    ].map(([id,key])=>({section:home ? document.getElementById(id) : null,key}));
+    const detailContact = detail ? document.getElementById('contact') : null;
+    let previousPrimary: HTMLAnchorElement | undefined;
+    function updatePrimary() {
+      if (!header || !primaryLinks.length || (!home && !detail)) return;
+      const threshold = header.getBoundingClientRect().bottom + 32;
+      let key = detail ? 'projects' : '';
+      if (home) {
+        for (const entry of homeSections) {
+          if (entry.section && entry.section.getBoundingClientRect().top <= threshold) key = entry.key;
+        }
+      }
+      if (detailContact && detailContact.getBoundingClientRect().top <= threshold) key = 'contact';
+      if (window.scrollY > 0 && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 12) key = 'contact';
+      const active = primaryLinks.find(link => link.hash === '#' + key);
+      if (active !== previousPrimary) {
+        previousPrimary?.removeAttribute('aria-current');
+        active?.setAttribute('aria-current', detail && key === 'projects' ? 'true' : 'location');
+        previousPrimary = active;
+      }
+    }
     function highlight(e: Event) {
       const target = e.target;
       const link = target instanceof Element ? target.closest('a[href^="#"]') : null;
@@ -82,6 +110,7 @@ export function PortfolioInteractions() {
     if(nav) resizeObserver?.observe(nav);
     function update() {
       frame = 0;
+      updatePrimary();
       if (!nav || !header) return;
       const compact = window.innerWidth<=950;
       const threshold = measuredHeader + (compact ? measuredNav : 0) + 65;
@@ -101,13 +130,17 @@ export function PortfolioInteractions() {
     function onMotion() { if (motion.matches) { observer?.disconnect(); animations.forEach(a => a.cancel()); } else { document.querySelectorAll(revealSelectors).forEach(el=>{if(!observed.has(el)){observed.add(el);observer?.observe(el);}}); } }
     motion.addEventListener('change', onMotion);
     function onResize(){measure();schedule();}
-    if(nav) window.addEventListener('scroll', schedule, {passive:true});
+    if(nav || home || detail) window.addEventListener('scroll', schedule, {passive:true});
+    window.addEventListener('hashchange', schedule);
+    window.addEventListener('pageshow', schedule);
     window.addEventListener('resize', onResize);
     measure();update();
     return () => {
       observer?.disconnect(); mutations.disconnect(); resizeObserver?.disconnect(); animations.forEach(a => a.cancel());
       motion.removeEventListener('change', onMotion);
       window.removeEventListener('scroll', schedule); window.removeEventListener('resize', onResize);
+      window.removeEventListener('hashchange', schedule); window.removeEventListener('pageshow', schedule);
+      previousPrimary?.removeAttribute('aria-current');
       anatomy?.removeEventListener('pointerover',highlight);
       anatomy?.removeEventListener('pointerout',clearHighlight);
       anatomy?.removeEventListener('focusin',highlight);
