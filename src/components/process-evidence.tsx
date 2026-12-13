@@ -4,7 +4,7 @@ import { withBasePath } from '@/lib/site-path';
 import { publishedPdfPath } from '@/lib/pdf-path';
 import { StatChart } from './stat-chart';
 
-export type Evidence = { image: string; document: string; page: number; width: number; height: number; heading?: string; source?: 'web' | 'photo' };
+export type Evidence = { image: string; document: string; page: number; width: number; height: number; heading?: string; source?: 'web' | 'photo' | 'html' };
 export type EvidenceStage = Evidence | Evidence[] | null;
 export type EvidenceManifest = Record<string, EvidenceStage[]>;
 
@@ -53,8 +53,8 @@ export function ProcessEvidence({ slug = '', steps, evidence, gallery = [] }: { 
   });
   const standalone = [...gallery].sort((a,b) => a.page - b.page).filter(item => !failed.includes(item.image));
   const all = [...groups.flat(), ...standalone];
-  const sourceUrl = (item: Evidence) => item.source === 'web' ? item.document : item.source === 'photo' ? withBasePath(item.image) : withBasePath(publishedPdfPath(item.document)) + '#page=' + item.page;
-  const sourceLabel = (item: Evidence) => item.source === 'web' ? '웹사이트 캡처' : item.source === 'photo' ? '현장 사진' : 'PDF ' + item.page + '쪽';
+  const sourceUrl = (item: Evidence) => item.source === 'html' ? withBasePath(item.document) + '#' + item.page + 'a' : item.source === 'web' ? item.document : item.source === 'photo' ? withBasePath(item.image) : withBasePath(publishedPdfPath(item.document)) + '#page=' + item.page;
+  const sourceLabel = (item: Evidence) => item.source === 'html' ? 'HTML 발표 자료 ' + item.page + '장' : item.source === 'web' ? '웹사이트 캡처' : item.source === 'photo' ? '현장 사진' : 'PDF ' + item.page + '쪽';
   const active = selected ? all.findIndex(item => item.image === selected.image) : -1;
   function move(delta: number) {
     const next = all[active + delta];
@@ -108,7 +108,7 @@ export function ProcessEvidence({ slug = '', steps, evidence, gallery = [] }: { 
       {selected && <div className="evidence-dialog-content">
         <header><span>프로젝트 자료 · {active + 1} / {all.length} · {sourceLabel(selected)}</span><button type="button" onClick={() => dialog.current?.close()} aria-label="자료 닫기" autoFocus>닫기 ×</button></header>
         <img src={withBasePath(selected.image)} width={selected.width} height={selected.height} alt={selected.heading || "확대한 프로젝트 자료"}/>
-        <footer><div className="evidence-controls"><button type="button" disabled={active <= 0} onClick={() => move(-1)}>← 이전</button><button type="button" disabled={active >= all.length - 1} onClick={() => move(1)}>다음 →</button></div><a href={sourceUrl(selected)} target="_blank" rel="noreferrer">{selected.source === 'web' ? '웹사이트 보기' : selected.source === 'photo' ? '사진 보기' : 'PDF 원본 보기'} ↗</a></footer>
+        <footer><div className="evidence-controls"><button type="button" disabled={active <= 0} onClick={() => move(-1)}>← 이전</button><button type="button" disabled={active >= all.length - 1} onClick={() => move(1)}>다음 →</button></div><a href={sourceUrl(selected)} target="_blank" rel="noreferrer">{selected.source === 'html' ? 'HTML 발표 자료 보기' : selected.source === 'web' ? '웹사이트 보기' : selected.source === 'photo' ? '사진 보기' : 'PDF 원본 보기'} ↗</a></footer>
       </div>}
     </dialog>
   </>;

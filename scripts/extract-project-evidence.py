@@ -12,6 +12,10 @@ reviewed = json.loads((ROOT / "src/data/reviewed-evidence.json").read_text(encod
 assert set(specs) == set(reviewed), "Every project needs a reviewed page list"
 manifest = {}
 for slug, spec in specs.items():
+    if slug == "jeju-emergency":
+        # The final deck is captured by capture-jeju-html.py after browser setup.
+        manifest[slug] = []
+        continue
     stages = []
     used = set()
     document = ROOT / "public/documents" / spec["file"]
