@@ -172,7 +172,14 @@ with tempfile.TemporaryDirectory() as temp:
                 for note_value in page.locator("#result .outcome-stat-note-value").all():
                     assert note_value.evaluate("(el)=>getComputedStyle(el).whiteSpace") == "nowrap"
             images = page.locator("#process .evidence-figure img")
-            assert images.count() == (7 if slug == 'hanatour' else 6 if slug == 'aqui' else 5), (slug, images.count())
+            assert images.count() == (7 if slug == 'hanatour' else 6 if slug in ('aqui', 'jeju-emergency') else 5), (slug, images.count())
+            if slug == "jeju-emergency":
+                expected_pages = [3, 4, 5, 6, 8, 9]
+                assert [img.get_attribute("src").rsplit("/", 1)[-1] for img in images.all()] == [f"jeju-html-{n:02d}.webp" for n in expected_pages]
+                links = page.locator("#process .evidence-figure figcaption a").all()
+                assert [link.get_attribute("href").rsplit("#", 1)[-1] for link in links] == [f"{n}a" for n in expected_pages]
+                assert all(".html#" in link.get_attribute("href") for link in links)
+                assert "HTML 발표 자료 구현" not in page.locator("#overview").inner_text()
             for row in page.locator("#overview .case-roles article").all():
                 assert row.evaluate("(el)=>parseFloat(getComputedStyle(el).borderBottomWidth)") >= 1, slug
             if slug == "medi-bridge":
