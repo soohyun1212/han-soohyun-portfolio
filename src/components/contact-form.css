@@ -31,9 +31,11 @@
 .contact-section .contact-send .arrow {width:18px;height:18px;}
 .contact-section .contact-form-notice:empty {display:none;}
 .contact-section .contact-form-notice:not(:empty) {margin-top:16px;}
-.contact-section .contact-draft {margin-top:16px;}
-.contact-section .contact-draft-actions {display:flex;flex-wrap:wrap;gap:12px 24px;margin-bottom:12px;}
-.contact-section .contact-draft-actions :is(a,button) {min-height:44px;display:inline-flex;align-items:center;color:#fff;font-size:14px;text-decoration:underline;text-underline-offset:4px;background:none;border:0;padding:0;}
+.contact-section .contact-form-bottom p a {text-decoration:underline;text-underline-offset:3px;}
+.contact-section .contact-send:disabled {opacity:.65;cursor:wait;}
+.contact-section .contact-send:disabled:hover {background:#fff;border-color:#fff;color:#111;}
+.contact-section .contact-form-notice[data-status="success"] {color:#b7efc8;}
+.contact-section .contact-form-notice[data-status="error"],.contact-section .contact-form-notice[data-status="activation"] {color:#ffaaa6;}
 @media(max-width:900px) {
  .contact-section .contact-workspace {grid-template-columns:minmax(0,1fr);gap:30px;margin-bottom:36px;}
  .contact-section .contact-workspace .contact-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;}

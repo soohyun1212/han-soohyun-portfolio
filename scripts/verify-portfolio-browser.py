@@ -99,22 +99,43 @@ with tempfile.TemporaryDirectory() as temp:
             assert "기획서 부문 입선" in medi.locator(".card-honors").inner_text()
             assert page.locator(".featured-project-grid .card-honors li").count() == 3
             print(f"Home layout verified at {width}px", flush=True)
-        # Validate the composed message without sending a real email.
+        # Mock the real third-party endpoint; never send test messages to the owner in CI.
+        endpoint = "https://formsubmit.co/ajax/sky4194119@naver.com"
         form = page.locator("#contact .contact-form")
+        status = form.locator('[role=status]')
+        submit = form.locator("button[type=submit]")
         form.locator("#contact-name").fill("테스트 담당자")
         form.locator("#contact-email").fill("test@example.com")
         form.locator("#contact-message").fill("문의 테스트 & 확인")
         assert form.evaluate("(el)=>el.checkValidity()")
-        form.locator("button[type=submit]").click()
-        draft = form.locator('.contact-draft a')
-        draft.wait_for()
-        from urllib.parse import urlparse, parse_qs
-        mail = urlparse(draft.get_attribute("href"))
-        fields = parse_qs(mail.query)
-        assert mail.scheme == "mailto" and mail.path == "sky4194119@naver.com"
-        assert fields["subject"] == ["[포트폴리오 문의] 테스트 담당자"]
-        assert "test@example.com" in fields["body"][0] and "문의 테스트 & 확인" in fields["body"][0]
-        assert "전송해 주세요" in form.locator('[role=status]').inner_text()
+        received = []
+        mode = ["activation"]
+        def mock_submit(route):
+            if route.request.method == "OPTIONS":
+                route.fulfill(status=204, headers={"access-control-allow-origin":"*", "access-control-allow-methods":"POST, OPTIONS", "access-control-allow-headers":"content-type, accept"})
+                return
+            received.append(route.request.post_data_json)
+            payload = {"success":"false","message":"This form needs Activation"} if mode[0]=="activation" else {"success":"false","message":"Unable to submit form"} if mode[0]=="error" else {"success":"true","message":"The form was submitted successfully."}
+            route.fulfill(status=200, content_type="application/json", headers={"access-control-allow-origin":"*"}, body=json.dumps(payload))
+        page.route(endpoint, mock_submit)
+        current_url = page.url
+        submit.click()
+        page.wait_for_function("document.querySelector('.contact-form-notice').dataset.status === 'activation'")
+        assert form.locator("#contact-message").input_value() == "문의 테스트 & 확인"
+        mode[0] = "error"
+        submit.click()
+        page.wait_for_function("document.querySelector('.contact-form-notice').dataset.status === 'error'")
+        assert form.locator("#contact-message").input_value() == "문의 테스트 & 확인"
+        mode[0] = "success"
+        submit.click()
+        page.wait_for_function("document.querySelector('.contact-form-notice').dataset.status === 'success'")
+        assert "문의가 접수되었습니다" in status.inner_text()
+        assert form.locator("#contact-message").input_value() == ""
+        assert page.url == current_url
+        assert len(received) == 3
+        assert all(r["email"] == "test@example.com" and r["name"] == "테스트 담당자" and r["message"] == "문의 테스트 & 확인" and r["_subject"] == "[포트폴리오 문의] 테스트 담당자" for r in received)
+        page.unroute(endpoint, mock_submit)
+        print("Contact AJAX success, activation and error behavior verified with mocked responses", flush=True)
         dialogs = []
         def on_dialog(dialog):
             dialogs.append((dialog.type, dialog.message))
