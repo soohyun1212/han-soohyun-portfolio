@@ -31,6 +31,19 @@ if (resumePdf.length !== 236374 || createHash('sha256').update(resumePdf).digest
 await writeFile(path.join(documents, 'han-soohyun-resume-and-cover-letter.pdf'), resumePdf);
 console.log('Prepared final resume PDF: SHA256 verified');
 
+// Restore the exact uploaded standalone final HTML deck from text chunks.
+const jejuHtmlParts = await Promise.all(Array.from({length: 11}, (_, i) => readFile(new URL('./jeju-html-parts/' + String(i).padStart(2, '0') + '.txt', import.meta.url))));
+const jejuHtml = Buffer.concat(jejuHtmlParts);
+if (jejuHtml.length !== 6930952 || createHash('sha256').update(jejuHtml).digest('hex') !== '43e95619489d59d00d02bf18515cd7c945e8a1a2d7d8bf24a9b49a47f1e1ed4a') throw new Error('Final Jeju HTML integrity check failed');
+await writeFile(path.join(documents, "제주형 차세대 응급의료 정보시스템 구축사업 (1차년도) (발표 자료).html"), jejuHtml);
+
+// Prefer the uploaded final proposal only after verifying its original bytes.
+try {
+  const finalJejuPdf = await readFile(path.join(documents, 'jeju-emergency-proposal-final.pdf'));
+  if (finalJejuPdf.length !== 17838040 || createHash('sha256').update(finalJejuPdf).digest('hex') !== 'e336433b81db7c297881e3ce05e709cb23c95ac012a176990263c859bb43683f') throw new Error('Final Jeju proposal integrity check failed');
+  await writeFile(path.join(documents, 'jeju-emergency-proposal.pdf'), finalJejuPdf);
+} catch (error) { if (error.code !== 'ENOENT') throw error; }
+
 // Use the same names for local viewing and for the published PDF viewer.
 const filenames = JSON.parse(await readFile(new URL('../src/data/pdf-filenames.json', import.meta.url), 'utf8'));
 for (const [source, filename] of Object.entries(filenames)) {

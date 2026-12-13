@@ -103,7 +103,7 @@ export default async function ProjectDetail({ params }: { params: Promise<{ slug
           </section>
           {documents.length > 0 && <section className="case-chapter case-files" id="deliverables">
             <div className="case-chapter-label"><h2>프로젝트 자료</h2></div>
-            <div className="case-chapter-content case-file-links">{documents.map(m => <div className="case-file-item" key={m}><span className="case-file-format" aria-hidden="true">PDF</span><DownloadButton label={m} href={project.downloads?.[m]} className="deliverable-button"/></div>)}</div>
+            <div className="case-chapter-content case-file-links">{documents.map(m => <div className="case-file-item" key={m}><span className="case-file-format" aria-hidden="true">{project.downloads?.[m]?.endsWith('.html') ? 'HTML' : 'PDF'}</span><DownloadButton label={m} href={project.downloads?.[m]} className="deliverable-button"/></div>)}</div>
           </section>}
       </div>
       </div>
