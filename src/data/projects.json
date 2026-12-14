@@ -186,10 +186,10 @@
     "team": "3인 팀 프로젝트",
     "period": "2026.09.10 ~ 2026.12.17",
     "materials": [
-      "완료보고서"
+      "완료보고서 및 화면설계서"
     ],
     "downloads": {
-      "완료보고서": "/documents/hanatour-report-and-wireframes.download.json"
+      "완료보고서 및 화면설계서": "/documents/hanatour-report-and-wireframes.download.json"
     },
     "award": false,
     "overview": "국내·해외와 여행 형태, 상품 유형이 혼재된 메뉴에서 2030 사용자의 숙박·항공 탐색 문제를 분석했습니다. 홈 화면과 전체 메뉴의 정보구조 및 레이블을 개선하고 사용자 검증 결과를 화면설계서에 반영했습니다.",
