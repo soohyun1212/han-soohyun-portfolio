@@ -307,8 +307,12 @@ with tempfile.TemporaryDirectory() as temp:
                 archive.screenshot(path=str(preview / "aqui-archive-section.png"), animations="disabled")
                 print("Aqui archive desktop screenshot saved", flush=True)
             if slug == "momoa":
-                assert page.locator('#process .evidence-step').nth(3).locator('a[href$="#page=57"]').count() == 1
-                assert page.locator('#process a[href$="#page=67"]').count() == 0
+                assert [a.get_attribute("href").rsplit("#page=",1)[-1] for a in page.locator("#process .evidence-figure figcaption a").all()] == ["16","33","28","35","67"]
+                assert page.locator('#process .evidence-step').nth(3).locator('a[href$="#page=67"]').count() == 1
+                assert "프로모션 전략" in page.locator("#process .evidence-step").nth(3).inner_text()
+                assert "모바일 앱" in page.locator("#process .evidence-step").nth(3).inner_text()
+                assert "소개 웹의 핵심 기능" not in page.locator("main").inner_text()
+                assert page.locator("#result .outcome-output-label").all_text_contents() == ["모바일 앱 01","모바일 앱 02","모바일 앱 03"]
             if slug == "weverse":
                 assert "92%" in page.locator("#result").inner_text()
                 assert "원자료 재계산" not in page.locator("#result").inner_text()
