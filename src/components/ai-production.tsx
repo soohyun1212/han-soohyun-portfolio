@@ -12,9 +12,9 @@ const stages: { name: string; lead: string; role: string; description: string; i
 ];
 
 const examples = [
-  { title: 'HTML 발표자료', description: 'PDF와 별도로 구현한 제주 응급의료 발표자료를 웹에서 확인할 수 있도록 연결했습니다.', icon: 'presentation', href: '/projects/jeju-emergency#deliverables', link: '발표자료 확인', commit: 'd78e5e3787186d4ef2a1c714a92d52feb0a331d9' },
-  { title: '기획 과정 시각화', description: '긴 설명을 보완하는 아이콘 흐름을 구성해 핵심 설계 내용을 빠르게 파악하도록 했습니다.', icon: 'hierarchy', href: '/projects/aqui#process', link: '시각화 확인', commit: 'f8dd4fe1a60137f37544c96b017095a5af4c1914' },
-  { title: '문의 기능', description: '메인과 상세페이지에서 문의를 작성할 수 있도록 공통 입력 양식과 전송 기능을 구현했습니다.', icon: 'mail', href: '#contact', link: '문의 양식 확인', commit: 'f45130c5c72826f1a2274747d1872d8e5c9c2b25' },
+  { title: 'HTML 발표자료', description: 'PDF와 별도로 구현한 제주 응급의료 발표자료를 웹에서 확인할 수 있도록 연결했습니다.', icon: 'presentation', href: '/projects/jeju-emergency#deliverables', link: '발표자료 확인' },
+  { title: '기획 과정 시각화', description: '긴 설명을 보완하는 아이콘 흐름을 구성해 핵심 설계 내용을 빠르게 파악하도록 했습니다.', icon: 'hierarchy', href: '/projects/aqui#process', link: '시각화 확인' },
+  { title: '문의 기능', description: '메인과 상세페이지에서 문의를 작성할 수 있도록 공통 입력 양식과 전송 기능을 구현했습니다.', icon: 'mail', href: '#contact', link: '문의 양식 확인' },
 ] as const;
 
 export function AiProduction() {
@@ -52,10 +52,10 @@ export function AiProduction() {
       <details className="ai-work-examples">
         <summary><span className="ai-examples-title"><span>WORK IN PRACTICE</span><strong>AI 협업으로 구현한 기능</strong></span><span className="ai-examples-toggle"><span className="ai-examples-open">사례 3개 보기</span><span className="ai-examples-close">접기</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/></svg></span></summary>
         <div className="ai-examples-grid">
-          {examples.map(({title, description, icon, href, link, commit}, i) => <article key={title}>
+          {examples.map(({title, description, icon, href, link}, i) => <article key={title}>
             <div className="ai-example-mark"><span>0{i+1}</span><PortfolioIcon name={icon}/></div>
             <h3>{title}</h3><p>{description}</p>
-            <div className="ai-example-links"><Link href={href} prefetch={false}>{link} <Arrow diagonal/></Link><a href={'https://github.com/soohyun1212/han-soohyun-portfolio/commit/'+commit} target="_blank" rel="noopener noreferrer">수정 기록 <Arrow diagonal/></a></div>
+            <div className="ai-example-links"><Link href={href} prefetch={false}>{link} <Arrow diagonal/></Link></div>
           </article>)}
         </div>
       </details>
@@ -64,7 +64,6 @@ export function AiProduction() {
           <div><dt>구현</dt><dd>Next.js · React · TypeScript · Tailwind CSS</dd></div>
           <div><dt>배포</dt><dd>GitHub Pages · GitHub Actions</dd></div>
         </dl>
-        <a className="ai-history-link" href="https://github.com/soohyun1212/han-soohyun-portfolio/commits/main/" target="_blank" rel="noopener noreferrer">제작 및 수정 기록 보기 <Arrow diagonal/></a>
       </div>
     </section>
   );
