@@ -7,6 +7,28 @@ import tempfile
 import threading
 from playwright.sync_api import sync_playwright
 
+def assert_contact_layout(page, context_label):
+    values = page.locator(".contact-workspace .contact-value")
+    assert values.count() == 2, context_label
+    for value in values.all():
+        result = value.evaluate("""el => {
+            const range = document.createRange();
+            range.selectNodeContents(el);
+            const rects = [...range.getClientRects()];
+            const parent = el.parentElement.getBoundingClientRect();
+            return {lines: new Set(rects.map(r => Math.round(r.top))).size,
+                    fits: rects.every(r => r.left >= parent.left - 1 && r.right <= parent.right + 1)};
+        }""")
+        assert result["lines"] == 1 and result["fits"], (context_label, result)
+    boxes = page.locator(".contact-workspace .contact-grid > div").evaluate_all("""els => els.map(el => ({
+        top:el.getBoundingClientRect().top,
+        value:el.querySelector('.contact-value').getBoundingClientRect().top,
+        action:el.querySelector('.contact-action').getBoundingClientRect().top
+    }))""")
+    if abs(boxes[0]["top"] - boxes[1]["top"]) < 2:
+        assert abs(boxes[0]["value"] - boxes[1]["value"]) < 2, (context_label, boxes)
+        assert abs(boxes[0]["action"] - boxes[1]["action"]) < 2, (context_label, boxes)
+
 ROOT = Path(__file__).resolve().parents[1]
 BASE = "/han-soohyun-portfolio/"
 with tempfile.TemporaryDirectory() as temp:
@@ -90,6 +112,7 @@ with tempfile.TemporaryDirectory() as temp:
             assert lead.locator("p").evaluate("(el) => getComputedStyle(el).textIndent") == "0px"
             assert page.locator(".copy-status").count() == 0
             form = page.locator("#contact .contact-form")
+            assert_contact_layout(page, ("home", width))
             assert form.count() == 1
             assert form.locator("input[required]").count() == 2
             assert form.locator("textarea[required]").count() == 1
@@ -221,6 +244,7 @@ with tempfile.TemporaryDirectory() as temp:
 
             for width in (1440, 390):
                 page.set_viewport_size({"width": width, "height": 900})
+                assert_contact_layout(page, (slug, width))
                 page.locator('.case-jump-nav a[href="#decisions"]').click()
                 page.wait_for_function("document.querySelector('.case-jump-nav a[href=\"#decisions\"]').getAttribute('aria-current') === 'location'")
                 page.wait_for_function("document.querySelector('#decisions h2').getBoundingClientRect().top >= document.querySelector('.site-header').getBoundingClientRect().bottom - 1")

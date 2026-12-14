@@ -6,10 +6,11 @@
 }
 .contact-section .contact-workspace h3 {font-size:22px;font-weight:600;line-height:1.4;letter-spacing:-.025em;}
 .contact-section .contact-details-intro,.contact-section .contact-message-heading p {font-size:15px;line-height:1.6;color:#c4c4c4;margin-top:8px;word-break:keep-all;}
+.contact-section .contact-details {min-width:0;container-type:inline-size;}
 .contact-section .contact-workspace .contact-grid {display:grid;grid-template-columns:minmax(0,1fr);gap:0;margin:24px 0 0;}
-.contact-section .contact-workspace .contact-grid > div {min-width:0;padding:22px 0;border-top:1px solid #454545;}
+.contact-section .contact-workspace .contact-grid > div {min-width:0;container-type:inline-size;padding:22px 0;border-top:1px solid #454545;}
 .contact-section .contact-workspace .contact-label {margin:0 0 10px;color:#c4c4c4;font-size:13px;}
-.contact-section .contact-workspace .contact-value {font-size:clamp(20px,2.05vw,29px);letter-spacing:-.02em;line-height:1.5;overflow-wrap:anywhere;}
+.contact-section .contact-workspace .contact-value {font-size:clamp(16px,6.8cqi,27px);letter-spacing:-.02em;line-height:1.5;white-space:nowrap;overflow-wrap:normal;word-break:normal;}
 .contact-section .contact-workspace .contact-value:hover {text-decoration:underline;text-underline-offset:4px;}
 .contact-section .contact-workspace .contact-action {min-height:44px;padding:8px 0 4px;gap:12px;font-size:14px;}
 .contact-section .contact-message {min-width:0;border:1px solid #505050;background:#181818;padding:clamp(20px,2.5vw,34px);}
@@ -38,6 +39,8 @@
 .contact-section .contact-form-notice[data-status="error"],.contact-section .contact-form-notice[data-status="activation"] {color:#ffaaa6;}
 @media(max-width:900px) {
  .contact-section .contact-workspace {grid-template-columns:minmax(0,1fr);gap:30px;margin-bottom:36px;}
+}
+@container (min-width:660px) {
  .contact-section .contact-workspace .contact-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;}
 }
 @media(max-width:560px) {
