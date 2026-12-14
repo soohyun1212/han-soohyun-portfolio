@@ -29,6 +29,11 @@ with tempfile.TemporaryDirectory() as temp:
                 assert page.locator(".site-header nav a[aria-current]").count() == 1
             page.evaluate("window.scrollTo({top:0,behavior:'instant'})")
             page.wait_for_function("!document.querySelector('.site-header nav a[aria-current]')")
+            project_titles_home = {p['slug']:p['title'] for p in json.loads((ROOT/'src/data/projects.json').read_text(encoding='utf-8'))}
+            assert page.locator(".planning-evidence-project").all_text_contents() == [project_titles_home[k] for k in ("hanatour", "jeju-emergency", "aqui")]
+            for card in page.locator(".featured-project-grid a.featured-card, .all-project-grid a.project-card").all():
+                slug = card.get_attribute("href").rstrip("/").rsplit("/", 1)[-1]
+                assert card.locator("h3").inner_text() == project_titles_home[slug], slug
             examples = page.locator(".ai-work-examples")
             assert examples.count() == 1
             assert not examples.evaluate("(el) => el.open")
