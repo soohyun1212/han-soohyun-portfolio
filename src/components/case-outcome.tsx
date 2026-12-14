@@ -25,13 +25,13 @@ const outcomes: Record<string,Outcome> = {
     takeaway:'사별 전후 보호자의 상태에 맞춰 서비스의 기능과 역할을 정했습니다.',
   },
   hanatour:{
-    headline:'프로토타입 평가에서 숙박·항공 메뉴 진입 성공 점수가 모두 95%로 상승했습니다.',
+    headline:'프로토타입 평가에서 국내숙박·항공 메뉴 진입 성공률가 모두 95%로 상승했습니다.',
     outputs:[
       {label:'레이블 검증 인터뷰',title:'5명 전원 이해',detail:'보험 항공+호텔의 상품 구성을 정확히 예상'},
       {label:'화면 비교 설문',title:'16명 전원 선택',detail:'국내·해외 전환 영역 개선안 v.2 선택'},
-      {label:'설계 산출물',title:'화면설계서',detail:'사용자 검증 결과 반영 · IA 및 운영 정의 구체화'},
+      {label:'테스트케이스 검증',title:'11건 통과',detail:'실패 4건 수정 후 재테스트 통과'},
     ],
-    stats:{title:'1·2차 사용성 평가 · 메뉴 진입 성공 점수',values:[{label:'숙박 기존',value:50},{label:'숙박 개선',value:95},{label:'항공 기존',value:85},{label:'항공 개선',value:95}],note:'동일 참가자 5명 · 성공 정도에 따른 가중 점수 · 1차 국내숙박 평균 시간은 진입 실패자 제외',noteDetails:['평균 진입 시간','국내숙박 26초 → 5.2초','항공 10.8초 → 7초']},
+    stats:{title:'1·2차 사용성 평가 · 메뉴 진입 성공률',values:[{label:'숙박 기존',value:50},{label:'숙박 개선',value:95},{label:'항공 기존',value:85},{label:'항공 개선',value:95}],note:'동일 참가자 5명 · 1차 국내숙박 평균 시간은 진입 실패자 제외',noteDetails:['평균 진입 시간','국내숙박 26초 → 5.2초','항공 10.8초 → 7초']},
     takeaway:'문제의 유형에 맞춰 평가 방법을 설계하고 개선 효과를 검증했습니다.',
   },
   'jeju-emergency':{
@@ -94,7 +94,7 @@ export function CaseOutcome({slug, result}:{slug:string; result:string}) {
       </article>)}
     </div>
     {slug==='jeju-emergency' && <p className="outcome-context">데이터 갱신·만료 및 연계 중단 상황을 고려한 화면설계와 업무 시나리오 기반 검증 계획을 제안서에 담았습니다.</p>}
-    {slug==='hanatour' && <p className="outcome-context">프로토타입 평가 결과를 화면설계서에 반영했습니다. 12주차 화면 연결 테스트의 실패 4건은 수정 후 재테스트에서 모두 통과했으며, 실제 운영 환경이 필요한 6건은 미검증으로 남겼습니다.</p>}
+    {slug==='hanatour' && <p className="outcome-context">사용자 검증과 프로토타입 테스트 결과를 최종 화면설계서 v.0.4 및 운영 정의서에 정리했습니다. 실제 운영 환경이 필요한 6건은 실행 불가로 구분했습니다.</p>}
   </div>;
 }
 
