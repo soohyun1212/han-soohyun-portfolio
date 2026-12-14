@@ -35,7 +35,8 @@ with tempfile.TemporaryDirectory() as temp:
             examples.locator("summary").click()
             assert examples.evaluate("(el) => el.open")
             assert examples.locator(".ai-examples-grid article").count() == 3
-            assert examples.locator(".ai-example-links a").count() == 6
+            assert examples.locator(".ai-example-links a").count() == 3
+            assert page.locator('#built-with-ai a[href*="github.com"]').count() == 0
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), width
             examples.locator("summary").click()
             assert not examples.evaluate("(el) => el.open")
