@@ -24,8 +24,8 @@ const competencies = [
   ['사용성 평가 및 검증', '사용성 테스트 · 아이트래킹', '히트맵 · 게이즈 플롯 · 클러스터 분석', '평가 결과 기반 개선안 도출'],
 ];
 const planning = [
-  { title:'처음 세운 답보다, 확인한 근거를 믿습니다', body:'사용자 조사와 검증 결과를 기준으로 문제와 해결 방향을 다시 조정합니다.', slug:'hanatour', example:'상품명 이해도 검증 후 레이블 재설계', href:'/projects/hanatour#decisions' },
-  { title:'복잡한 정보를, 다음 단계가 보이는 구조로 정리합니다', body:'사용자의 판단에 필요한 정보를 우선순위에 따라 구조화합니다.', slug:'jeju-emergency', example:'병상·인력·수용 조건을 함께 비교하는 상황판 설계', href:'/projects/jeju-emergency#decisions' },
+  { title:'처음 세운 답보다 확인한 근거를 믿습니다', body:'사용자 조사와 검증 결과를 기준으로 문제와 해결 방향을 다시 조정합니다.', slug:'hanatour', example:'상품명 이해도 검증 후 레이블 재설계', href:'/projects/hanatour#decisions' },
+  { title:'복잡한 정보를 다음 단계가 보이는 구조로 정리합니다', body:'사용자의 판단에 필요한 정보를 우선순위에 따라 구조화합니다.', slug:'jeju-emergency', example:'병상·인력·수용 조건을 함께 비교하는 상황판 설계', href:'/projects/jeju-emergency#decisions' },
   { title:'역할을 나누고, 같은 방향으로 움직입니다', body:'팀원과 진행 상황을 공유하고 논의가 필요한 지점을 정리해 기획 방향을 조율합니다.', slug:'aqui', example:'6인 팀의 기획 방향 설정과 일정·업무 조율', href:'/projects/aqui#overview' },
 ];
 

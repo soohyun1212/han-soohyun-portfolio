@@ -41,7 +41,7 @@ const outcomes: Record<string,Outcome> = {
       {label:'최종 산출물',title:'핵심 화면 5종',detail:'전체 현황 · 기관 상세 · 질환별 진료 · 기관 비교 · 데이터 알림'},
       {label:'검증 계획',title:'현장 검증 시나리오',detail:'구급대원 업무 흐름에 따른 사용성 평가 계획 수립'},
     ],
-    takeaway:'정보의 신뢰성을 이송 판단을 위한 핵심 UX 요구사항으로 정의했습니다.',
+    takeaway:'이송 판단에 필요한 핵심 UX 요구사항으로 정보의 신뢰성을 설정했습니다.',
   },
   weverse:{
     headline:'동일한 미디어 탐색 태스크의 성공률을 55%에서 92%로 높였습니다.',
@@ -60,7 +60,7 @@ const outcomes: Record<string,Outcome> = {
       {label:'모바일 앱 02',title:'오늘 약속 체크리스트',detail:'준비해야 할 항목과 다음 행동 파악'},
       {label:'모바일 앱 03',title:'친구 도착 현황',detail:'서로의 상태를 확인하며 함께 준비'},
     ],
-    takeaway:'사용자의 다음 행동을 기준으로 기능의 우선순위를 설계했습니다.',
+    takeaway:'사용자가 다음에 해야 할 일을 기준으로 기능의 우선순위를 정했습니다.',
   },
   'rocket-fresh':{
     headline:'시간이 부족한 사용자가 장보기 목적에 맞춰 상품을 탐색하도록 설계했습니다.',

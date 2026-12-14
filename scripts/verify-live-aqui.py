@@ -1,5 +1,7 @@
 """Check the deployed public page with a fresh browser and record actual screenshots."""
 import time
+import json
+from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 URL = "https://soohyun1212.github.io/han-soohyun-portfolio/"
@@ -17,8 +19,10 @@ with sync_playwright() as p:
         assert lead.count() == 1, "Public URL is not serving the new Aqui component"
         assert lead.locator('[data-icon-source="rounded-paw"] ellipse').count() == 4 and lead.locator('[data-icon-source="rounded-paw"] path').count() == 1, "Public page is still using the old paw"
         page.evaluate("document.fonts.ready")
-        names = page.locator(".portfolio-home .portfolio-icon").evaluate_all("(icons) => icons.map(icon => icon.dataset.icon)")
+        names = page.locator(".portfolio-home .portfolio-icon:not(.ai-stage-marker .portfolio-icon):not(.ai-work-examples .portfolio-icon)").evaluate_all("(icons) => icons.map(icon => icon.dataset.icon)")
         assert len(names) == 30 and len(set(names)) == 30, names
+        assert page.locator(".ai-stage-marker .portfolio-icon").count() == 4
+        assert page.locator(".ai-work-examples .portfolio-icon").count() == 3
         assert page.locator(".portfolio-home .portfolio-icon").evaluate_all("(icons) => icons.every(i => {const r=i.getBoundingClientRect();return Math.abs(r.width-r.height)<=1 && i.getAttribute('preserveAspectRatio')==='xMidYMid meet'})")
         for selector, section in (("#competencies", "competencies"), ("#planning-approach", "planning"), ("#tools-and-skills", "tools"), ("#about", "profile")):
             page.locator(selector).screenshot(path=f"/tmp/aqui-public-{section}-{width}.png", animations="disabled")
@@ -69,4 +73,27 @@ with sync_playwright() as p:
         page.locator("#result").screenshot(path=f"/tmp/aqui-public-result-{width}.png",animations="disabled")
         page.locator("#reflection").screenshot(path=f"/tmp/aqui-public-reflection-{width}.png",animations="disabled")
         context.close()
+    projects = json.loads((Path(__file__).resolve().parents[1] / "src/data/projects.json").read_text(encoding="utf-8"))
+    context = browser.new_context(viewport={"width":1920,"height":1080}, reduced_motion="reduce")
+    page = context.new_page()
+    page.goto(URL + "?content-check=" + str(time.time_ns()), wait_until="networkidle")
+    titles = {project["slug"]: project["title"] for project in projects}
+    assert page.locator(".planning-evidence-project").all_text_contents() == [titles[k] for k in ("hanatour","jeju-emergency","aqui")]
+    assert page.locator('#built-with-ai a[href*="github.com"]').count() == 0
+    for project in projects:
+        slug = project["slug"]
+        page.goto(URL + "projects/" + slug + "/?content-check=" + str(time.time_ns()), wait_until="networkidle")
+        assert page.locator(".case-lead h1").inner_text() == project["title"], slug
+        assert page.locator(".case-summary").inner_text() == project["summary"], slug
+        assert page.locator(".case-meta-deliverables-link .metadata-item > span:last-child").all_text_contents() == project["materials"], slug
+        assert page.locator("#deliverables .deliverable-button").count() == len(project["materials"]), slug
+        for material, button in zip(project["materials"], page.locator("#deliverables .deliverable-button").all()):
+            assert button.get_attribute("aria-label") == material + " 보기", (slug, material)
+            url = button.evaluate("(el) => el.href")
+            response = page.request.head(url, timeout=30000)
+            assert response.ok, (slug, material, response.status)
+        assert page.locator(".footer-resolution").inner_text() == "본 포트폴리오는 1920 × 1080 해상도에 최적화되어 있습니다.", slug
+        assert page.locator("#process .evidence-step h3").all_text_contents() == [step["title"] for step in project["process"]], slug
+        print("Published project text and document links verified: " + slug, flush=True)
+    context.close()
     browser.close()

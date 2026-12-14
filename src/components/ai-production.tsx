@@ -8,12 +8,12 @@ import { projects } from '@/data/projects';
 const stages: { name: string; lead: string; role: string; description: string; icon: IconName }[] = [
   { name: 'PLAN', lead: 'ChatGPT', role: '기획 보조', description: '직접 정한 기획 방향과 레퍼런스를 바탕으로 구현 요구사항과 수정 프롬프트를 구체화했습니다.', icon: 'document' },
   { name: 'BUILD', lead: 'Codex', role: '구현 보조', description: '페이지와 컴포넌트를 구현하고 인터랙션과 반응형 화면을 수정했습니다.', icon: 'layout' },
-  { name: 'REVIEW', lead: 'Creative Direction', role: '기획 및 검수', description: '실제 화면을 확인하며 레이아웃, 인터랙션, 정보 정확성을 검수하고 수정 방향을 결정했습니다.', icon: 'scan' },
+  { name: 'REVIEW', lead: 'Creative Direction', role: '기획 및 검수', description: '실제 화면을 확인하며 레이아웃, 인터랙션, 정보의 정확성을 검수하고 수정 방향을 결정했습니다.', icon: 'scan' },
   { name: 'PUBLISH', lead: 'GitHub Pages', role: '배포 및 검증', description: '사이트를 배포하고 주요 링크와 산출물의 접근성을 확인했습니다.', icon: 'network' },
 ];
 
 const examples = [
-  { title: 'HTML 발표자료', description: `‘${projects.find(p => p.slug === 'jeju-emergency')?.title}’의 HTML 발표자료를 웹에서 확인할 수 있도록 연결했습니다.`, icon: 'presentation', href: '/projects/jeju-emergency#deliverables', link: '발표자료 확인' },
+  { title: 'HTML 발표 자료', description: `‘${projects.find(p => p.slug === 'jeju-emergency')?.title}’의 HTML 발표 자료를 웹에서 확인할 수 있도록 연결했습니다.`, icon: 'presentation', href: '/projects/jeju-emergency#deliverables', link: '발표 자료 확인' },
   { title: '기획 과정 시각화', description: '긴 설명을 보완하는 아이콘 흐름을 구성해 핵심 설계 내용을 빠르게 파악하도록 했습니다.', icon: 'hierarchy', href: '/projects/aqui#process', link: '시각화 확인' },
   { title: '문의 기능', description: '메인과 상세페이지에서 문의를 작성할 수 있도록 공통 입력 양식과 전송 기능을 구현했습니다.', icon: 'mail', href: '#contact', link: '문의 양식 확인' },
 ] as const;
