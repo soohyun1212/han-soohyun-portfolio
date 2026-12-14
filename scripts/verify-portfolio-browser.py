@@ -209,6 +209,16 @@ with tempfile.TemporaryDirectory() as temp:
             assert page.locator("#reflection .reflection-takeaway").evaluate("(el)=>parseFloat(getComputedStyle(el).fontSize)") <= 20.1, slug
             assert page.locator("#result .outcome-headline").evaluate("(el)=>parseFloat(getComputedStyle(el).fontSize)") <= 24.1, slug
             assert page.locator(".case-article > #deliverables").count() == 1
+            project_materials = project_data["materials"]
+            meta_materials = page.locator(".case-meta-deliverables-link .metadata-item > span:last-child").all_text_contents()
+            assert meta_materials == project_materials, (slug, meta_materials, project_materials)
+            assert page.locator(".case-meta-deliverables-link").get_attribute("href") == "#deliverables", slug
+            material_buttons = page.locator("#deliverables .deliverable-button")
+            assert material_buttons.count() == len(project_materials), slug
+            for material, button in zip(project_materials, material_buttons.all()):
+                assert button.get_attribute("aria-label") == material + " 보기", (slug, material)
+                assert button.get_attribute("href"), (slug, material)
+
             for width in (1440, 390):
                 page.set_viewport_size({"width": width, "height": 900})
                 page.locator('.case-jump-nav a[href="#decisions"]').click()
@@ -246,7 +256,7 @@ with tempfile.TemporaryDirectory() as temp:
                 assert page.locator("#result .outcome-stat[data-accent='true']").count() == 2
                 assert page.locator("#result .outcome-track").first.evaluate("(el)=>getComputedStyle(el).height") == "13px"
                 assert [a.get_attribute("href").rsplit("#page=",1)[-1] for a in page.locator("#process .evidence-figure figcaption a").all()] == ["6","8","50","20","26","28","30","35"]
-                assert page.locator('#deliverables a[aria-label="완료보고서 보기"]').count() == 1
+                assert page.locator('#deliverables a[aria-label="완료 보고서 보기"]').count() == 1
                 assert "11건 통과" in page.locator("#result").inner_text()
                 assert "v.0.4" in page.locator("#result").inner_text()
                 assert "v.0.3" not in page.locator("main").inner_text()
