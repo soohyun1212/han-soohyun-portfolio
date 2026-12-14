@@ -239,14 +239,16 @@ with tempfile.TemporaryDirectory() as temp:
                 assert page.locator("#result .outcome-stat").count() == 4
                 assert page.locator("#result .outcome-stat[data-accent='true']").count() == 2
                 assert page.locator("#result .outcome-track").first.evaluate("(el)=>getComputedStyle(el).height") == "13px"
-                assert page.locator('#process a[href$="#page=98"]').count() >= 1
+                assert page.locator('#process a[href$="#page=35"]').count() == 1
+                assert "완료보고서" in page.locator("#deliverables").inner_text()
+                assert "11건 통과" in page.locator("#result").inner_text()
                 assert "v.0.3" not in page.locator("main").inner_text()
                 assert "화면설계서에 반영했습니다" in page.locator("#overview").inner_text()
                 assert page.locator("#result .outcome-stat-note-value").count() == 2
                 for note_value in page.locator("#result .outcome-stat-note-value").all():
                     assert note_value.evaluate("(el)=>getComputedStyle(el).whiteSpace") == "nowrap"
             images = page.locator("#process .evidence-figure img")
-            assert images.count() == (7 if slug == 'hanatour' else 6 if slug in ('aqui', 'jeju-emergency') else 5), (slug, images.count())
+            assert images.count() == (8 if slug == 'hanatour' else 6 if slug in ('aqui', 'jeju-emergency') else 5), (slug, images.count())
             if slug == "jeju-emergency":
                 expected_pages = [3, 4, 5, 6, 8, 9]
                 assert [img.get_attribute("src").rsplit("/", 1)[-1] for img in images.all()] == [f"jeju-html-{n:02d}.webp" for n in expected_pages]
