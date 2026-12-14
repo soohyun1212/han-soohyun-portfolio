@@ -19,7 +19,7 @@ const outcomes: Record<string,Outcome> = {
     headline:'사별 전 마지막 돌봄부터 이별 이후의 추억까지 이어지는 경험을 설계했습니다.',
     outputs:[
       {label:'디지털 서비스',title:'웹사이트 · 모바일 앱',detail:'서비스 소개 웹사이트와 모바일 앱 화면설계서 완성'},
-      {label:'실물 연계 기획',title:'NFC 키링 · 인식표',detail:'보호자와 반려동물을 위한 디바이스 기획'},
+      {label:'실물 연계 기획',title:'NFC 키링 · 목걸이',detail:'보호자와 반려동물을 위한 디바이스 기획'},
       {label:'전시 경험',title:'참여형 아카이브',detail:'실제 보호자의 반려동물 기록을 전시장에 배치'},
     ],
     takeaway:'사별 전후 보호자의 상태에 맞춰 서비스의 기능과 역할을 정했습니다.',
