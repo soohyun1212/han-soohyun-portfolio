@@ -179,17 +179,17 @@
     "name": "HANATOUR",
     "image": "/images/hanatour-cover.webp",
     "cardSummary": "여행 목적에 맞춰 상품 탐색 기준과 홈·카테고리 구조를 재설계한 여행 플랫폼 개선",
-    "title": "하나투어 앱 UX/UI 개선 보고서",
+    "title": "하나투어 앱 UX/UI 개선 완료보고서",
     "category": "서비스 개선",
     "summary": "흩어진 여행상품 정보를 여행 목적과 탐색 기준에 맞게 재구성해, 홈 화면과 카테고리 구조를 개선한 여행 플랫폼 리뉴얼 프로젝트",
     "role": "사용자 리서치 · UX 분석 · IA 설계",
     "team": "3인 팀 프로젝트",
     "period": "2026.09.10 ~ 2026.12.10",
     "materials": [
-      "보고서 및 화면설계서"
+      "완료보고서"
     ],
     "downloads": {
-      "보고서 및 화면설계서": "/documents/hanatour-report-and-wireframes.download.json"
+      "완료보고서": "/documents/hanatour-report-and-wireframes.download.json"
     },
     "award": false,
     "overview": "국내·해외, 여행 형태, 상품 유형이 혼재된 메뉴에서 2030 사용자의 숙박·항공 탐색 문제를 분석했습니다. 정보구조와 레이블을 개선하고 사용자 검증 결과를 화면설계서에 반영했습니다.",
