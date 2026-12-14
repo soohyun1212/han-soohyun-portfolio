@@ -13,7 +13,7 @@ const outcomes: Record<string,Outcome> = {
       {label:'서비스 구조',title:'IA 및 Flow Chart',detail:'진료 단계별 기능과 이용 순서 정의'},
       {label:'최종 산출물',title:'모바일 화면설계서',detail:'주요 기능별 화면 구성 및 동작 설계'},
     ],
-    takeaway:'현장 조사로 의료 이용의 장벽을 발견하고 서비스 범위를 구체화했습니다.',
+    takeaway:'현장 조사를 통해 의료 이용의 어려움을 파악하고 서비스 범위를 정했습니다.',
   },
   aqui:{
     headline:'사별 전 마지막 돌봄부터 이별 이후의 추억까지 이어지는 경험을 설계했습니다.',
@@ -25,7 +25,7 @@ const outcomes: Record<string,Outcome> = {
     takeaway:'사별 전후 보호자의 상태에 맞춰 서비스의 기능과 역할을 정했습니다.',
   },
   hanatour:{
-    headline:'프로토타입 평가에서 국내숙박·항공 메뉴 진입 성공률가 모두 95%로 상승했습니다.',
+    headline:'프로토타입 평가에서 국내숙박·항공 메뉴 진입 성공률이 모두 95%로 상승했습니다.',
     outputs:[
       {label:'레이블 검증 인터뷰',title:'5명 전원 이해',detail:'보험 항공+호텔의 상품 구성을 정확히 예상'},
       {label:'화면 비교 설문',title:'16명 전원 선택',detail:'국내·해외 전환 영역 개선안 v.2 선택'},
