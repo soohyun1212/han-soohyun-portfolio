@@ -186,10 +186,10 @@
     "team": "3인 팀 프로젝트",
     "period": "2026.09.10 ~ 2026.12.17",
     "materials": [
-      "완료 보고서"
+      "완료보고서 및 화면설계서"
     ],
     "downloads": {
-      "완료 보고서": "/documents/hanatour-report-and-wireframes.download.json"
+      "완료보고서 및 화면설계서": "/documents/hanatour-report-and-wireframes.download.json"
     },
     "award": false,
     "overview": "2030 사용자가 여행 목적에 맞는 숙박·항공 상품을 찾기 어려운 원인을 분석했습니다. 홈 화면과 전체 메뉴의 정보구조 및 레이블을 개선하고 사용자 검증 결과를 화면설계서에 반영했습니다.",
