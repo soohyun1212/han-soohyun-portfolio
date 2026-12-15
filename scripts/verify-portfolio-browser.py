@@ -290,7 +290,7 @@ with tempfile.TemporaryDirectory() as temp:
                 assert page.locator("#result .outcome-stat[data-accent='true']").count() == 2
                 assert page.locator("#result .outcome-track").first.evaluate("(el)=>getComputedStyle(el).height") == "13px"
                 assert [a.get_attribute("href").rsplit("#page=",1)[-1] for a in page.locator("#process .evidence-figure figcaption a").all()] == ["6","8","50","20","26","28","30","35"]
-                assert page.locator('#deliverables a[aria-label="완료 보고서 보기"]').count() == 1
+                assert page.locator('#deliverables a[aria-label="완료보고서 및 화면설계서 보기"]').count() == 1
                 assert "11건 통과" in page.locator("#result").inner_text()
                 assert "v.0.4" in page.locator("#result").inner_text()
                 assert "v.0.3" not in page.locator("main").inner_text()
