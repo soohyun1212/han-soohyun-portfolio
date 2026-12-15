@@ -260,3 +260,17 @@
 @media(hover:hover) and (prefers-reduced-motion:no-preference) { .portfolio-home .planning-evidence:hover .arrow { transform:translate(3px,-3px); } }
 @media(max-width:760px) { .portfolio-home .planning-grid > article { grid-row:auto; grid-template-rows:auto auto auto auto; } .portfolio-home .planning-grid > article .planning-evidence { grid-row:4; margin-top:2px; padding-top:12px; } }
 @media(prefers-reduced-motion:reduce) { .portfolio-home .planning-evidence,.portfolio-home .planning-evidence .arrow { transition:none; } }
+
+/* Home masthead: match the existing content register and fill the desktop
+   first viewport without scaling the title, illustration or buttons. */
+.portfolio-home .site-header { border-bottom-color:transparent; }
+.portfolio-home .header-inner { position:relative; }
+.portfolio-home .header-inner::after {
+  content:""; position:absolute; inset-inline:0; bottom:-1px;
+  border-bottom:1px solid var(--ink); pointer-events:none;
+}
+@media (min-width:1101px) {
+  .portfolio-home .hero { min-height:calc(100vh - 77px); min-height:calc(100svh - 77px); display:flex; flex-direction:column; }
+  .portfolio-home .hero-grid { flex:1 0 auto; align-content:center; }
+  .portfolio-home .hero-scroll { flex:none; }
+}

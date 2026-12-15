@@ -41,8 +41,8 @@ with tempfile.TemporaryDirectory() as temp:
         browser = p.chromium.launch()
         context = browser.new_context(reduced_motion="reduce", permissions=["clipboard-read", "clipboard-write"])
         page = context.new_page()
-        for width in (1920, 1440, 1024, 390):
-            page.set_viewport_size({"width": width, "height": 1080 if width > 1000 else 844})
+        for width in (1920, 1680, 1440, 1024, 390):
+            page.set_viewport_size({"width": width, "height": 1050 if width == 1680 else 1080 if width > 1000 else 844})
             page.goto(origin + BASE, wait_until="networkidle")
             page.evaluate("document.fonts.ready")
             for section, menu in (("about", "about"), ("projects", "projects"), ("planning-approach", "about"), ("contact", "contact")):
@@ -51,6 +51,16 @@ with tempfile.TemporaryDirectory() as temp:
                 assert page.locator(".site-header nav a[aria-current]").count() == 1
             page.evaluate("window.scrollTo({top:0,behavior:'instant'})")
             page.wait_for_function("!document.querySelector('.site-header nav a[aria-current]')")
+            if width > 1100:
+                geometry = page.evaluate("""() => {
+                    const rect = s => document.querySelector(s).getBoundingClientRect();
+                    const hero = rect('.hero'), header = rect('.header-inner'), next = rect('#about'), cue = rect('.hero-scroll');
+                    return {heroBottom:hero.bottom, nextTop:next.top, cueBottom:cue.bottom, height:innerHeight, left:hero.left, right:hero.right, headerLeft:header.left, headerRight:header.right};
+                }""")
+                assert abs(geometry["left"]-geometry["headerLeft"]) <= 1 and abs(geometry["right"]-geometry["headerRight"]) <= 1, (width,geometry)
+                assert abs(geometry["heroBottom"]-geometry["height"]) <= 1, (width,geometry)
+                assert geometry["nextTop"] >= geometry["height"]-1 and abs(geometry["cueBottom"]-geometry["heroBottom"]) <= 1, (width,geometry)
+
             project_titles_home = {p['slug']:p['title'] for p in json.loads((ROOT/'src/data/projects.json').read_text(encoding='utf-8'))}
             assert page.locator(".planning-evidence-project").all_text_contents() == [project_titles_home[k] for k in ("hanatour", "jeju-emergency", "aqui")]
             for card in page.locator(".featured-project-grid a.featured-card, .all-project-grid a.project-card").all():
